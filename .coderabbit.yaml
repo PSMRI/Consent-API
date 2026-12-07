@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit AI review for Consent-API (the AMRIT DPDPA consent manager).
+# CodeRabbit is installed for the PSMRI organisation and reviews every pull request, as in the other AMRIT
+# repositories; this file only adds the rules specific to this service.
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: false
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    # Pull requests into main and every release branch.
+    base_branches:
+      - "main"
+      - "release-.*"
+  path_filters:
+    - "!target/**"
+    - "!logs/**"
+    - "!**/*.war"
+  path_instructions:
+    - path: "src/main/java/**/*.java"
+      instructions: |
+        Consent-API stores and decides patient consent under the DPDP Act, 2023. Flag any change that breaks
+        these rules:
+        - Every response uses ApiResponse (success, statusCode equal to the HTTP status, message, data, error,
+          timestamp, traceId). Controllers never build error bodies: they throw ConsentApiException(ErrorCode)
+          or ConsentDeniedException. ErrorCode is additive only (never rename or reuse a code); never use the
+          legacy 5000-5010 codes.
+        - Never log tokens, the Authorization value, cookies, request bodies, exception messages or personal
+          data (names, phones, notice text, the service key); log exception class names only.
+        - Time comes from the injected java.time.Clock; no Instant.now() or System.currentTimeMillis().
+        - Personal fields (guardian and witness names and phones, OTP and notify phones, withdrawal remarks)
+          are stored only through FieldEncryptor; evidence files are encrypted on disk, never in the database.
+        - Consent rows are append-only: the only update is the supersede step in ConsentDecisionWriter. Every
+          consent change writes the hash-chained cm_audit_log in the same transaction.
+        - Every write endpoint takes an Idempotency-Key, and a replay returns the stored result.
+        - Every cm_ entity extends AuditColumns. A bulk JPQL update of a cm_ row must also set processed = 'N'
+          so the van sync uploads the change.
+        - /consent/v1/admin/** needs the user's login and the X-Consent-Service-Key header.
+        - Every .java file starts with the GPLv3 header and has a class Javadoc.
+    - path: "src/test/java/**/*.java"
+      instructions: |
+        Tests use mocks only: no real MySQL, Redis, network or file system outside a temporary folder. The
+        build fails below 99 % line and branch coverage (JaCoCo), so new branches need tests.
+    - path: "src/main/environment/**"
+      instructions: |
+        These files are committed. They must hold placeholders only: no real passwords, JWT secrets,
+        encryption keys, service keys or personal paths. common_local.properties is git-ignored and must never
+        be added.
+    - path: "src/main/resources/**/*.properties"
+      instructions: |
+        No real secrets. API docs (springdoc) stay disabled by default and are enabled per environment.
+    - path: ".github/workflows/**"
+      instructions: |
+        Workflows run for main and release-* branches. Keep the JaCoCo 99 % gate, CodeQL (sast.yml) and the
+        commit message check; never print secrets.
+
+chat:
+  auto_reply: true

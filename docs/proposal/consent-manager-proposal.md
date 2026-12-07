@@ -84,7 +84,9 @@ Consent screen rules:
 
 Consent-API is a new Spring Boot 3.2 / Java 17 service, built the same way as Common-API
 and Identity-API. It is the only place that stores or decides consent. It uses the same
-JWT login and returns the standard AMRIT OutputResponse.
+JWT login. Unlike legacy AMRIT services (always HTTP 200 with 200/5000 in the body), it
+returns correct HTTP status codes with one standard body shape (constitution v1.2.0, API
+Response Standard).
 
 #### 3.2.1 Consent-API modules
 
@@ -128,8 +130,8 @@ JWT login and returns the standard AMRIT OutputResponse.
   not cached.
 - If not allowed, the API returns 403 with a reason: CONSENT_NOT_FOUND, CONSENT_DENIED,
   CONSENT_WITHDRAWN, CONSENT_EXPIRED, RECONSENT_REQUIRED, GUARDIAN_REQUIRED.
-  (Implemented per constitution Principle III as OutputResponse `statusCode = 5403` +
-  `reasonCode`.)
+  (Implemented per constitution v1.2.0 as HTTP 403 with `error.code` = reason and
+  `error.purposeCode`.)
 - Every allowed or denied access is written to the data-access log (who, which patient,
   what action, when).
 - On any consent change, Consent-API clears the cached answer on all servers, so the next
