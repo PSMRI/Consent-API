@@ -221,7 +221,7 @@ class PreferenceCentreFlowTest {
 		otpAndRedis();
 		AuditLogEntry genesis = new AuditLogEntry();
 		genesis.setEntryHash("0".repeat(64));
-		when(auditLogRepository.findTopByOrderByIdDesc()).thenReturn(Optional.of(genesis));
+		when(auditLogRepository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.of(genesis));
 		Consent first = PrincipalFixtures.event("c-1", TestFixtures.NOW.minusSeconds(86400));
 		events.put("c-1", first);
 		rows.add(PrincipalFixtures.row("c-1", "P-REG", PurposeStatus.GRANTED, 1, null));

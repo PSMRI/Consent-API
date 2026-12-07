@@ -255,7 +255,7 @@ class CaptureFlowTest {
 				.thenReturn(ConsentFixtures.purposes());
 		AuditLogEntry genesis = new AuditLogEntry();
 		genesis.setEntryHash("0".repeat(64));
-		when(auditLogRepository.findTopByOrderByIdDesc()).thenReturn(Optional.of(genesis));
+		when(auditLogRepository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.of(genesis));
 		when(consentRepository.saveAndFlush(any())).thenAnswer(i -> {
 			Consent c = i.getArgument(0);
 			consents.put(c.getRequestKey(), c);

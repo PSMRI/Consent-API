@@ -164,7 +164,8 @@ class ApiDocsAvailabilityTest {
 					"/consent/v1/admin/projects/{projectId}/notices",
 					"/consent/v1/admin/projects/{projectId}/notices/{context}/draft",
 					"/consent/v1/admin/projects/{projectId}/notices/{context}/publish",
-					"/consent/v1/admin/legacy/batches", "/consent/v1/admin/legacy/batches/{batchId}/import");
+					"/consent/v1/admin/legacy/batches", "/consent/v1/admin/legacy/batches/{batchId}/import",
+					"/consent/v1/sync/evidence/{evidenceId}", "/consent/v1/sync/evidence/push");
 			assertThat(json).doesNotContain("_test").doesNotContain("/error");
 			assertThat(docs.at("/components/schemas/ErrorCode/enum").size()).isEqualTo(26);
 			assertThat(docs.at("/components/securitySchemes").size()).isEqualTo(3);

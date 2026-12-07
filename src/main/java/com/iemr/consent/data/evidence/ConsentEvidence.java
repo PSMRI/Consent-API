@@ -114,4 +114,16 @@ public class ConsentEvidence extends AuditColumns {
 	/** {@code true} when no declaration was published and the app's default wording was stored. */
 	@Column(name = "declaration_app_default")
 	private Boolean declarationAppDefault;
+
+	/** Van only (feature 011): the file has reached central. Not uploaded with the row. */
+	@Column(name = "FilePushed", insertable = false, updatable = false)
+	private Boolean filePushed;
+
+	/** Van only: when the file reached central. */
+	@Column(name = "FilePushedDate", insertable = false, updatable = false)
+	private Instant filePushedDate;
+
+	/** Van only: why the last push failed (an error code or exception class name, never personal data). */
+	@Column(name = "FilePushFailureReason", insertable = false, updatable = false)
+	private String filePushFailureReason;
 }

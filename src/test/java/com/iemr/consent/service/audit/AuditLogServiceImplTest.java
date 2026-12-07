@@ -37,7 +37,9 @@ import org.mockito.ArgumentCaptor;
 
 import com.iemr.consent.data.AuditColumns;
 import com.iemr.consent.data.audit.AuditLogEntry;
+import com.iemr.consent.config.SyncProperties;
 import com.iemr.consent.repository.audit.AuditLogRepository;
+import com.iemr.consent.service.sync.SyncOrigin;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.crypto.Sha256;
 
@@ -51,7 +53,7 @@ class AuditLogServiceImplTest {
 	void newEntryChainsToTheLockedLastEntry() {
 		AuditLogEntry last = new AuditLogEntry();
 		last.setEntryHash("a".repeat(64));
-		when(repository.findTopByOrderByIdDesc()).thenReturn(Optional.of(last));
+		when(repository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.of(last));
 
 		service.append(AuditLogService.CONSENT_CAPTURED, "c-1", 42L, "P-REG:GRANTED", "GRANTED", 7L, "10.0.0.1");
 
@@ -97,7 +99,7 @@ class AuditLogServiceImplTest {
 	void createdByIsTheInitiatorOrTheSystemUser() {
 		AuditLogEntry last = new AuditLogEntry();
 		last.setEntryHash("a".repeat(64));
-		when(repository.findTopByOrderByIdDesc()).thenReturn(Optional.of(last));
+		when(repository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.of(last));
 
 		service.append("X", null, null, null, null, 7L, null);
 		service.append("Y", null, null, null, null, null, null);
@@ -111,9 +113,42 @@ class AuditLogServiceImplTest {
 
 	@Test
 	void missingGenesisRowFails() {
-		when(repository.findTopByOrderByIdDesc()).thenReturn(Optional.empty());
+		when(repository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.empty());
 
 		assertThatIllegalStateException().isThrownBy(() -> service.append("X", null, null, null, null, 1L, null));
 		verify(repository, never()).save(org.mockito.ArgumentMatchers.any());
+	}
+
+	@Test
+	void centralChainsOnlyToItsOwnEntries() {
+		AuditLogEntry centralLast = new AuditLogEntry();
+		centralLast.setEntryHash("c".repeat(64));
+		when(repository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.of(centralLast));
+
+		service.append("X", null, null, null, null, 1L, null);
+
+		ArgumentCaptor<AuditLogEntry> saved = ArgumentCaptor.forClass(AuditLogEntry.class);
+		verify(repository).save(saved.capture());
+		assertThat(saved.getValue().getPrevHash()).isEqualTo("c".repeat(64));
+		verify(repository, never()).findTopByOrderByIdDesc();
+	}
+
+	@Test
+	void vanChainsToItsNewestEntry() {
+		SyncOrigin.use(new SyncProperties(7, 3, null, "", 200, 30000));
+		try {
+			AuditLogEntry vanLast = new AuditLogEntry();
+			vanLast.setEntryHash("v".repeat(64));
+			when(repository.findTopByOrderByIdDesc()).thenReturn(Optional.of(vanLast));
+
+			service.append("X", null, null, null, null, 1L, null);
+
+			ArgumentCaptor<AuditLogEntry> saved = ArgumentCaptor.forClass(AuditLogEntry.class);
+			verify(repository).save(saved.capture());
+			assertThat(saved.getValue().getPrevHash()).isEqualTo("v".repeat(64));
+			verify(repository, never()).findTopByVanIdIsNullOrderByIdDesc();
+		} finally {
+			SyncOrigin.use(null);
+		}
 	}
 }

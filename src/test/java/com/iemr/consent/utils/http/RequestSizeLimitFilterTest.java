@@ -168,6 +168,15 @@ class RequestSizeLimitFilterTest {
 	}
 
 	@Test
+	void evidenceFileSyncUsesTheEvidenceLimit() throws Exception {
+		FilterChain chain = mock(FilterChain.class);
+		MockHttpServletRequest push = post(new byte[1024 + 65536]);
+		push.setRequestURI("/consent/v1/sync/evidence/0f8fad5b-d9cb-469f-a165-70867728950e");
+		filter.doFilter(push, new MockHttpServletResponse(), chain);
+		verify(chain).doFilter(any(), any());
+	}
+
+	@Test
 	void getWithoutBodyPasses() throws Exception {
 		FilterChain chain = mock(FilterChain.class);
 		filter.doFilter(new MockHttpServletRequest("GET", "/consent/v1/x"), new MockHttpServletResponse(), chain);

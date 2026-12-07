@@ -39,4 +39,11 @@ public interface AuditLogRepository extends JpaRepository<AuditLogEntry, Long> {
 	/** The last entry, locked so appends are serialised and the chain stays linear. */
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	Optional<AuditLogEntry> findTopByOrderByIdDesc();
+
+	/**
+	 * Central (feature 011): the last entry of central's own chain, locked. Entries uploaded by vans keep their
+	 * {@code VanID} and their own chain, so they are never the predecessor of a central entry.
+	 */
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	Optional<AuditLogEntry> findTopByVanIdIsNullOrderByIdDesc();
 }

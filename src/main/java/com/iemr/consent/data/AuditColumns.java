@@ -25,13 +25,20 @@ package com.iemr.consent.data;
 import java.time.Instant;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * The common AMRIT audit and sync columns every cm_ table carries (features 009 and 011). The van sync owns
+ * {@code VanSerialNo}, {@code SyncedBy} and {@code SyncedDate}; {@link AuditColumnsListener} stamps the van columns on
+ * insert and sets {@code Processed='N'} on every update, so changed rows are uploaded again.
+ */
 @Getter
 @Setter
 @MappedSuperclass
+@EntityListeners(AuditColumnsListener.class)
 public abstract class AuditColumns {
 
 	public static final String SYSTEM_USER = "consent-system";
@@ -51,19 +58,19 @@ public abstract class AuditColumns {
 	@Column(name = "Deleted", nullable = false)
 	private boolean deleted;
 
-	@Column(name = "Processed", insertable = false, updatable = false)
+	@Column(name = "Processed", insertable = false)
 	private String processed;
 
 	@Column(name = "VanSerialNo", insertable = false, updatable = false)
 	private Long vanSerialNo;
 
-	@Column(name = "VanID", insertable = false, updatable = false)
+	@Column(name = "VanID", updatable = false)
 	private Integer vanId;
 
-	@Column(name = "VehicalNo", insertable = false, updatable = false)
+	@Column(name = "VehicalNo", updatable = false)
 	private String vehicalNo;
 
-	@Column(name = "ParkingPlaceID", insertable = false, updatable = false)
+	@Column(name = "ParkingPlaceID", updatable = false)
 	private Integer parkingPlaceId;
 
 	@Column(name = "SyncedBy", insertable = false, updatable = false)
