@@ -30,9 +30,13 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.Test;
+
+import com.iemr.consent.config.SyncProperties;
+import com.iemr.consent.service.sync.SyncOrigin;
 
 /** Consent ids: India date plus 5 random digits, retried when taken, and the accepted client forms. */
 class ConsentIdsTest {
@@ -44,6 +48,18 @@ class ConsentIdsTest {
 	void idIsTheIndiaDateAndFiveDigits() {
 		for (int i = 0; i < 1000; i++) {
 			assertThat(ConsentIds.next(LATE_EVENING, id -> false)).hasSize(11).matches("^261124[0-9]{5}$");
+		}
+	}
+
+	@Test
+	void vansDrawUuids() {
+		SyncOrigin.use(new SyncProperties(7, null, null, "", 200, 30000));
+		try {
+			String id = ConsentIds.next(LATE_EVENING, taken -> true);
+			assertThat(UUID.fromString(id)).hasToString(id);
+			assertThat(ConsentIds.normalise(id)).isEqualTo(id);
+		} finally {
+			SyncOrigin.use(null);
 		}
 	}
 

@@ -56,6 +56,9 @@ public class RequestSizeLimitFilter extends OncePerRequestFilter {
 
 	static final String EVIDENCE_PATH = "/consent/v1/evidence";
 
+	/** Evidence files pushed by vans at sync (feature 011): same limit as the upload. */
+	static final String SYNC_EVIDENCE_PREFIX = "/consent/v1/sync/evidence/";
+
 	static final long MULTIPART_ENVELOPE_BYTES = 65536;
 
 	private final ConsentProperties properties;
@@ -79,12 +82,14 @@ public class RequestSizeLimitFilter extends OncePerRequestFilter {
 	}
 
 	/**
-	 * The evidence upload has its own, larger limit ({@code consent.evidence.max-bytes} plus room for
+	 * The evidence upload and the evidence file sync have their own, larger limit
+	 * ({@code consent.evidence.max-bytes} plus room for
 	 * the multipart envelope); every other request uses {@code consent.request.max-body-bytes}.
 	 */
 	private long limitFor(HttpServletRequest request) {
 		String path = request.getRequestURI().substring(request.getContextPath().length());
-		return EVIDENCE_PATH.equals(path) ? properties.evidence().maxBytes() + MULTIPART_ENVELOPE_BYTES
+		boolean file = EVIDENCE_PATH.equals(path) || path.startsWith(SYNC_EVIDENCE_PREFIX);
+		return file ? properties.evidence().maxBytes() + MULTIPART_ENVELOPE_BYTES
 				: properties.request().maxBodyBytes();
 	}
 

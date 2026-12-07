@@ -31,11 +31,14 @@ import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
+import com.iemr.consent.service.sync.SyncOrigin;
+
 /**
  * Consent event ids: 11 digits, the consent date in India as {@code yyMMdd} followed by 5 random digits, for
  * example {@code 26112448271} (24 Nov 2026). Only the 5 random digits need remembering. A new id is checked
  * against the stored ones and drawn again if taken; the {@code cm_consent} primary key is the final guard.
  * Consents saved before this format keep their 36-character UUID ids, so {@link #normalise} accepts both forms.
+ * A van (feature 011) draws UUIDs instead: vans work offline and upload to central, so their ids must never clash.
  */
 public final class ConsentIds {
 
@@ -62,6 +65,10 @@ public final class ConsentIds {
 	 * @throws IllegalStateException if every attempt was taken (in practice never)
 	 */
 	public static String next(Clock clock, Predicate<String> taken) {
+		if (SyncOrigin.current().isVan()) {
+			// Vans draw ids offline and independently; a UUID cannot clash with another van or central.
+			return UUID.randomUUID().toString();
+		}
 		String date = LocalDate.now(clock.withZone(INDIA)).format(DATE);
 		for (int i = 0; i < MAX_ATTEMPTS; i++) {
 			String id = date + String.format("%05d", RANDOM.nextInt(100_000));

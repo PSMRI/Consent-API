@@ -25,6 +25,7 @@ package com.iemr.consent.service.audit;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Objects;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -33,6 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.iemr.consent.data.AuditColumns;
 import com.iemr.consent.data.audit.AuditLogEntry;
 import com.iemr.consent.repository.audit.AuditLogRepository;
+import com.iemr.consent.service.sync.SyncOrigin;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
@@ -57,7 +59,7 @@ public class AuditLogServiceImpl implements AuditLogService {
 	@Transactional(propagation = Propagation.MANDATORY)
 	public void append(String action, String consentId, Long beneficiaryRegId, String purposeSummary,
 			String status, Long initiator, String sourceIp) {
-		String prevHash = repository.findTopByOrderByIdDesc().map(AuditLogEntry::getEntryHash)
+		String prevHash = lastOfThisChain().map(AuditLogEntry::getEntryHash)
 				.orElseThrow(() -> new IllegalStateException("Audit log genesis row is missing"));
 		AuditLogEntry entry = new AuditLogEntry();
 		entry.setAction(action);
@@ -75,6 +77,16 @@ public class AuditLogServiceImpl implements AuditLogService {
 	}
 
 	/** SHA-256 of {@code prevHash} followed by the canonical content of the entry. */
+	/**
+	 * The entry this server's next entry chains to (feature 011). A van holds only its own entries (and the genesis
+	 * row), so the newest row is its predecessor. Central also holds the entries vans uploaded, each van with its
+	 * own chain, so central chains only to its own entries (no {@code VanID}).
+	 */
+	private Optional<AuditLogEntry> lastOfThisChain() {
+		return SyncOrigin.current().isVan() ? repository.findTopByOrderByIdDesc()
+				: repository.findTopByVanIdIsNullOrderByIdDesc();
+	}
+
 	static String entryHash(String prevHash, AuditLogEntry entry) {
 		Instant createdAt = entry.getCreatedAt();
 		String content = String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),

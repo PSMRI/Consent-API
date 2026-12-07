@@ -54,10 +54,11 @@ import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.data.notice.Purpose;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Table;
 
 /**
- * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V39} (data-model.md); every cm_ entity,
+ * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V41} (data-model.md); every cm_ entity,
  * append-only ones included, carries the 12 standard AMRIT columns (feature 009). Checked by reflection, no
  * database needed.
  */
@@ -107,7 +108,7 @@ class EntityMappingTest {
 					"otp_status", "masked_phone", "call_id", "uploaded_by", "request_key",
 							"request_hash",
 					"created_at", "declaration_text", "declaration_wording",
-							"declaration_app_default"),
+							"declaration_app_default", "FilePushed", "FilePushedDate", "FilePushFailureReason"),
 			GuardianLink.class, List.of("cm_guardian_link", "guardian_link_id", "consent_id",
 					"beneficiary_reg_id",
 					"guardian_type", "guardian_name", "guardian_phone", "relationship",
@@ -203,9 +204,9 @@ class EntityMappingTest {
 	}
 
 	@Test
-	void vanAndSyncColumnsAndDatesAreReadOnly() {
-		Set<String> readOnly = new TreeSet<>(VAN_SYNC);
-		readOnly.addAll(List.of("CreatedDate", "LastModDate"));
+	void syncOwnedColumnsAndDatesAreReadOnly() {
+		Set<String> readOnly = new TreeSet<>(List.of("VanSerialNo", "SyncedBy", "SyncedDate", "CreatedDate",
+				"LastModDate"));
 		Set<String> found = new TreeSet<>();
 		for (Field field : AuditColumns.class.getDeclaredFields()) {
 			Column column = field.getAnnotation(Column.class);
@@ -217,6 +218,20 @@ class EntityMappingTest {
 		}
 		assertThat(found).isEqualTo(readOnly);
 		assertThat(AuditColumns.SYSTEM_USER).isEqualTo("consent-system");
+	}
+
+	@Test
+	void vanColumnsAreStampedOnInsertAndProcessedIsResetOnUpdate() throws NoSuchFieldException {
+		for (String name : List.of("vanId", "vehicalNo", "parkingPlaceId")) {
+			Column column = AuditColumns.class.getDeclaredField(name).getAnnotation(Column.class);
+			assertThat(column.insertable()).as(name).isTrue();
+			assertThat(column.updatable()).as(name).isFalse();
+		}
+		Column processed = AuditColumns.class.getDeclaredField("processed").getAnnotation(Column.class);
+		assertThat(processed.insertable()).isFalse();
+		assertThat(processed.updatable()).isTrue();
+		assertThat(AuditColumns.class.getAnnotation(EntityListeners.class).value())
+				.containsExactly(AuditColumnsListener.class);
 	}
 
 	@Test

@@ -52,7 +52,8 @@ public interface ConsentEvidenceRepository extends JpaRepository<ConsentEvidence
 	 * @return 1 when linked, 0 when another consent linked it first or it was purged
 	 */
 	@Modifying
-	@Query("update ConsentEvidence e set e.consentId = :consentId where e.evidenceId = :evidenceId"
+	@Query("update ConsentEvidence e set e.consentId = :consentId, e.processed = 'N'"
+			+ " where e.evidenceId = :evidenceId"
 			+ " and e.consentId is null and e.deleted = false")
 	int linkToConsent(@Param("evidenceId") String evidenceId, @Param("consentId") String consentId);
 
@@ -68,7 +69,45 @@ public interface ConsentEvidenceRepository extends JpaRepository<ConsentEvidence
 	 * @return 1 when this call removed it, 0 when it was linked or removed meanwhile
 	 */
 	@Modifying
-	@Query("update ConsentEvidence e set e.deleted = true, e.modifiedBy = :by where e.evidenceId = :evidenceId"
+	@Query("update ConsentEvidence e set e.deleted = true, e.modifiedBy = :by, e.processed = 'N'"
+			+ " where e.evidenceId = :evidenceId"
 			+ " and e.consentId is null and e.deleted = false")
 	int markPurged(@Param("evidenceId") String evidenceId, @Param("by") String modifiedBy);
+
+	/**
+	 * Van (feature 011): linked files whose row has reached central ({@code Processed='P'}) and whose file has not,
+	 * oldest first.
+	 */
+	@Query("select e.evidenceId from ConsentEvidence e where e.consentId is not null and e.deleted = false"
+			+ " and e.fileRef is not null and e.processed = 'P' and e.filePushed = false"
+			+ " order by e.createdAt")
+	List<String> findPushCandidates(Pageable page);
+
+	/** Van: how many files still wait for a push. */
+	@Query("select count(e) from ConsentEvidence e where e.consentId is not null and e.deleted = false"
+			+ " and e.fileRef is not null and e.filePushed = false")
+	long countPushPending();
+
+	/** Van: the file reached central. Push state is local, so the row is not queued for upload again. */
+	@Modifying
+	@Query(value = "UPDATE cm_consent_evidence SET FilePushed = b'1', FilePushedDate = :at,"
+			+ " FilePushFailureReason = NULL WHERE evidence_id = :evidenceId", nativeQuery = true)
+	int markPushed(@Param("evidenceId") String evidenceId, @Param("at") Instant at);
+
+	/** Van: the push failed; the file stays pending and is retried at the next sync. */
+	@Modifying
+	@Query(value = "UPDATE cm_consent_evidence SET FilePushFailureReason = :reason WHERE evidence_id = :evidenceId",
+			nativeQuery = true)
+	int markPushFailed(@Param("evidenceId") String evidenceId, @Param("reason") String reason);
+
+	/**
+	 * Central: records where the pushed file is stored, only if no file is stored yet (so a repeated or concurrent
+	 * push keeps the first file).
+	 *
+	 * @return 1 when attached, 0 when the row already had a file
+	 */
+	@Modifying
+	@Query("update ConsentEvidence e set e.fileRef = :fileRef"
+			+ " where e.evidenceId = :evidenceId and e.fileRef is null")
+	int attachFile(@Param("evidenceId") String evidenceId, @Param("fileRef") String fileRef);
 }
