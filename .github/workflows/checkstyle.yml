@@ -2,7 +2,7 @@ name: Call Checkstyle
 
 on:
   pull_request:
-    branches: ["master", "develop", "main"]
+    branches: ["main", "release-*"]
     paths:
       - '**/*.java'
 

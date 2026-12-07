@@ -1,87 +1,97 @@
 # AMRIT - Consent-API
 
-Consent-API is the AMRIT consent manager for the Digital Personal Data Protection Act, 2023
-(DPDPA). It is the only AMRIT service that stores or decides consent. See the approved
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
+Consent-API is the AMRIT consent manager for the Digital Personal Data Protection Act, 2023 (DPDPA). It is the only
+AMRIT service that stores or decides consent: what a patient was told (the notice), what they agreed to per purpose,
+how it was captured and proved, and every later change (preference, withdrawal, re-consent). See the approved
 proposal: [docs/proposal/consent-manager-proposal.md](docs/proposal/consent-manager-proposal.md).
 
-Delivered so far:
+### Primary Features
 
-- `001-service-skeleton`: login, the response standard, health/version checks, configuration
-  and API documentation.
-- `002-mmu-consent-capture`: the MMU consent dialog's endpoints (front-end APIs 2–7).
-- `003-patient-consent-management`: the preference centre (front-end APIs 8–14) and the
-  doctor's access request.
-- `004-capture-review-changes`: APIs 2, 3, 6 and 7 brought in line with the front-end team's
-  reviewed list (3 Nov 2026):
-  - project notices (`projectId`);
-  - declarations and the grievance contact;
-  - five consent modes, with an optional recording;
-  - signed-form photo only;
-  - SMS with the Consent ID (`notify`);
-  - unused evidence removed after 24 h.
-- `006-consent-message-authoring`: the Admin "Consent message" tab (A6–A8, called through Common-API). It lists a
-  project's notices, saves the English draft and publishes it (with machine translation once a service is
-  configured, and an optional re-consent). The admin endpoints also need `X-Consent-Service-Key`
-  (`consent.admin.service-key`, shared with Common-API).
-- `007-batch-pending-actions`: API 15, the pending actions of a whole MMU search page in one request, with API 9's
-  rules.
-- `008-legacy-consent-upload`: the Admin legacy consent upload (A9–A10, called through Common-API, which looks up
-  the 12-digit Beneficiary IDs in Identity-API). A check stores the file's rows with a reason for every problem;
-  an import, once per batch, stores the valid rows as LEGACY consents (mode `PAPER` allowed), which show as
-  "Consent pending" until fresh consent is taken. Needs AMRIT-DB V37 and `consent.legacy.batch-expiry-days`
-  (default 30).
+- **Consent capture (MMU and other service lines):** notice languages and the active notice (central or the
+  project's own), OTP for the patient or guardian, proof upload (recording or signed-form photo, encrypted at rest),
+  and saving Accept or Decline per purpose with the declaration shown. An SMS with the Consent ID is sent after the
+  save.
+- **Preference centre:** a patient's current consents and history, pending actions (missing consent, legacy
+  consent, re-consent, guardian-to-self), turning purposes on (with OTP) or off, and withdrawal with a reason.
+- **Doctor access grants:** time-limited access requested by a doctor and approved by the patient or guardian with
+  an OTP.
+- **Admin (through Common-API):** consent message authoring per project (draft, publish, translate) and the legacy
+  consent upload (check, then import once).
+- **Audit:** every consent change and every read of a full consent or a proof file is written to a hash-chained
+  audit log.
+- **Offline (vans and the mobile app):** consent data uses the existing AMRIT data sync. Consent tables upload with
+  the van-to-server sync, notices, purposes and project configuration come down with Download Masters, and proof
+  files follow their rows to central.
+
+### Endpoints
 
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/consent/v1/notices/active/languages?context=&projectId=` | Languages of the central notice plus the project's own |
 | GET | `/consent/v1/notices/active?context=&lang=&projectId=` | Active notice (the project's own when published), sections, declarations, grievance contact, fingerprint and purposes |
-| POST | `/consent/v1/otp/challenges` | Send an OTP (through Common-API's consent OTP) |
+| POST | `/consent/v1/otp/challenges` | Send an OTP (through Common-API) |
 | POST | `/consent/v1/otp/challenges/{id}/verify` | Verify an OTP |
 | POST | `/consent/v1/evidence` | Upload a recording or the signed-form photo (multipart; encrypted at rest; unused uploads removed after 24 h) |
 | POST | `/consent/v1/consents` | Save Accept or Decline per purpose, with the declaration agreed to; optional SMS with the Consent ID |
+| GET | `/consent/v1/consents/{consentId}` | One consent in full: patient, notice shown, purposes, guardian, proofs, SMS |
 | GET | `/consent/v1/principals/{benRegId}/consents` | A patient's current consents and history |
-| GET | `/consent/v1/principals/{benRegId}/pending-actions?context=` | Consent still needed (missing, legacy, re-consent, guardian-to-self) |
+| GET | `/consent/v1/principals/{benRegId}/pending-actions?context=&projectId=` | Consent still needed (missing, legacy, re-consent, guardian-to-self) |
+| POST | `/consent/v1/principals/pending-actions/batch?context=&projectId=` | Pending actions of up to 100 patients (MMU search page) |
 | POST | `/consent/v1/principals/{benRegId}/preferences` | Turn purposes on (with OTP) or off |
-| POST | `/consent/v1/principals/{benRegId}/withdrawals` | Withdraw purposes or `ALL`; ends doctor access for them |
+| POST | `/consent/v1/principals/{benRegId}/withdrawals` | Withdraw purposes or `ALL`, with a reason; ends doctor access for them |
 | GET | `/consent/v1/principals/{benRegId}/access-grants?status=` | A patient's doctor access grants |
 | POST | `/consent/v1/access-grants` | A doctor requests time-limited access |
 | POST | `/consent/v1/access-grants/{grantId}/approve` | Patient or guardian approves by OTP |
 | POST | `/consent/v1/access-grants/{grantId}/revoke` | Cancel a pending or active grant |
-| POST | `/consent/v1/principals/pending-actions/batch` | Pending actions of up to 100 patients (API 15, MMU search page) |
-| GET | `/consent/v1/admin/projects/{projectId}/notices` | A project's consent messages (A6, via Common-API; needs `X-Consent-Service-Key`) |
-| PUT | `/consent/v1/admin/projects/{projectId}/notices/{context}/draft` | Save the English draft (A7) |
-| POST | `/consent/v1/admin/projects/{projectId}/notices/{context}/publish` | Publish, translate, retire the previous version (A8) |
-| POST | `/consent/v1/admin/legacy/batches` | Check a legacy consent file and store the batch (A9, via Common-API) |
-| POST | `/consent/v1/admin/legacy/batches/{batchId}/import` | Import the batch's valid rows as LEGACY consents, once (A10) |
+| GET | `/consent/v1/evidence?consentId=` | List the proofs of a consent |
+| GET | `/consent/v1/evidence/{evidenceId}/content` | Play or view one proof file (decrypted, integrity-checked, audited) |
+| GET | `/consent/v1/admin/projects/{projectId}/notices` | A project's consent messages (via Common-API; needs `X-Consent-Service-Key`) |
+| PUT | `/consent/v1/admin/projects/{projectId}/notices/{context}/draft` | Save the English draft |
+| POST | `/consent/v1/admin/projects/{projectId}/notices/{context}/publish` | Publish, translate, retire the previous version |
+| POST | `/consent/v1/admin/legacy/batches` | Check a legacy consent file and store the batch (via Common-API) |
+| POST | `/consent/v1/admin/legacy/batches/{batchId}/import` | Import the batch's valid rows as LEGACY consents, once |
+| PUT | `/consent/v1/sync/evidence/{evidenceId}` | Central: receive the proof file of a synced evidence row (multipart `file` + `sha256`; safe to retry) |
+| POST | `/consent/v1/sync/evidence/push` | Van: push synced proof files to central (called by MMU-API after its upload) |
+| GET | `/health`, `/version` | Health and build version (no login) |
 
-Every write (`POST` above, except verify) needs an **`Idempotency-Key`** header (a UUID): a
-retry with the same key returns the original answer and never saves, sends or stores twice.
+Every write (`POST` and `PUT` above, except OTP verify and the sync calls) needs an **`Idempotency-Key`** header (a
+UUID): a retry with the same key returns the original answer and never saves, sends or stores twice.
 
-## Tech stack
+When deployed on Wildfly the service runs under the context root `/consent-api`
+(`src/main/webapp/WEB-INF/jboss-web.xml`), for example `/consent-api/consent/v1/consents`. Run with
+`mvn spring-boot:run` or `java -jar`, the paths start at `/consent/v1`.
 
-Java 17 · Spring Boot 3.2.2 · Spring Data JPA (MySQL 8, `db_identity`) · Redis (shared with
-Common-API) · jjwt 0.12.6 · springdoc-openapi 2.3.0 · Lombok · WAR (Wildfly) or `java -jar`.
+## Environment and Setup
 
-## Build and run
+For setting up the development environment, please refer to the
+[Developer Guide](https://piramal-swasthya.gitbook.io/amrit/developer-guide/development-environment-setup).
+
+Prerequisites
+* JDK 17
+* Maven
+* Spring Boot 3
+* MySQL 8 (`db_identity`, with the AMRIT-DB consent migrations)
+* Redis (the instance Common-API uses)
 
 ```bash
 # 1. Local configuration (git-ignored; never commit real values)
 cp src/main/environment/common_example.properties src/main/environment/common_local.properties
-#    edit spring.datasource.*, spring.redis.*, jwt.secret (same as Common-API), cors.allowed-origins
+#    edit spring.datasource.*, spring.redis.*, jwt.secret (same as Common-API), cors.allowed-origins,
+#    consent.encryption.key, consent.evidence.storage-dir, consent.common-api.base-url
 
 # 2. Build: checkstyle, tests, JaCoCo >= 99 % line and branch coverage
 mvn clean install -DENV_VAR=local
 
-# 3. Run on port 8095
+# 3. Run (port from server.port; 8100 in common_example.properties)
 mvn spring-boot:run -DENV_VAR=local
 ```
 
 The environment is chosen with `-DENV_VAR=<env>`, as in every AMRIT service:
-`src/main/environment/common_<env>.properties` is merged into `application.properties` at
-build time. Files: `common_example` (template), `common_local` (git-ignored), `common_ci`
-(dummy values for CI) and `common_docker` (runtime environment variables).
-
-Swagger UI (where enabled): `http://localhost:8095/swagger-ui.html`.
+`src/main/environment/common_<env>.properties` is merged into `application.properties` at build time. Files:
+`common_example` (template), `common_local` (git-ignored), `common_ci` (dummy values for CI) and `common_docker`
+(runtime environment variables).
 
 ### Configuration keys
 
@@ -94,51 +104,77 @@ Swagger UI (where enabled): `http://localhost:8095/swagger-ui.html`.
 | `cors.allowed-origins` | no | comma-separated, `*` wildcard; empty or missing refuses every browser origin |
 | `iemr.session.expiry.time`, `iemr.extend.expiry.time`, `enableIPValidation` | defaults `7200` / `true` / `false` | same as Common-API |
 | `springdoc.api-docs.enabled`, `springdoc.swagger-ui.enabled` | default `false` | enable in non-production environments |
+| `consent.encryption.key` | yes (secret) | Base64 32-byte AES key for personal fields and evidence files; vans and central must share it |
+| `consent.evidence.storage-dir` | yes | writable directory (a mounted volume) for encrypted evidence |
+| `consent.common-api.base-url`, `consent.common-api.timeout-ms` | URL yes / `3000` | Common-API, used for OTP and SMS |
+| `consent.admin.service-key` | for admin APIs | shared with Common-API (`X-Consent-Service-Key`) |
 | `consent.request.max-body-bytes` | default `1048576` | larger bodies get 413 |
 | `consent.health.check-timeout-ms` | default `1500` (100–1900) | keeps `/health` under 2 s |
 | `consent.redis.timeout-ms` | default `1500` | Redis command timeout |
 | `consent.rate-limit.retry-after-seconds` | default `60` | `Retry-After` on 429 |
-| `consent.encryption.key` | yes (secret) | Base64 32-byte AES key for personal fields and evidence files |
-| `consent.evidence.storage-dir` | yes | writable directory (a mounted volume) for encrypted evidence |
-| `consent.common-api.base-url`, `consent.common-api.timeout-ms` | URL yes / `3000` | Common-API, used for OTP |
-| `consent.evidence.max-bytes`, `voice-min-seconds`, `voice-max-seconds` | `10485760` / `2` / `120` | upload ceiling and recording length (TODO-DPO) |
-| `consent.evidence.max-audio-bytes`, `max-photo-bytes`, `self-read-max-seconds` | `5242880` / `2097152` / `60` | per-type limits; SELF_READ recording limit (TODO-DPO) |
-| `consent.evidence.unlinked-retention-hours`, `cleanup-cron` | `24` / `0 0 * * * ?` | unused evidence clean-up (Quartz, in-memory) (TODO-DPO) |
-| `consent.sms.template`, `consent.sms.timeout-ms` | see `application.properties` / `2000` | consent SMS via Common-API `/sms/sendSMS`; `{consentId}`, `{grievance}` (TODO-LEGAL wording) |
-| `consent.capture.max-skew-minutes` | `1440` | device time further off is flagged (TODO-DPO) |
-| `consent.otp.ttl-seconds`, `retention-minutes`, `max-attempts` | `300` / `30` / `5` | TODO-DPO |
+| `consent.evidence.max-bytes`, `voice-min-seconds`, `voice-max-seconds` | `10485760` / `2` / `120` | upload ceiling and recording length |
+| `consent.evidence.max-audio-bytes`, `max-photo-bytes`, `self-read-max-seconds` | `5242880` / `2097152` / `60` | per-type limits |
+| `consent.evidence.unlinked-retention-hours`, `cleanup-cron` | `24` / `0 0 * * * ?` | unused evidence clean-up (Quartz, in-memory) |
+| `consent.sms.template`, `consent.sms.timeout-ms` | see `application.properties` / `2000` | consent SMS via Common-API; `{consentId}`, `{grievance}` |
+| `consent.capture.max-skew-minutes` | `1440` | device time further off is flagged |
+| `consent.otp.ttl-seconds`, `retention-minutes`, `max-attempts` | `300` / `30` / `5` | OTP limits |
 | `consent.notice.audio-base-url` | empty | prefix for notice audio links |
-| `consent.access-grant.max-days` | `30` | longest doctor access a patient can approve (TODO-LEGAL) |
-| `consent.access-grant.replay-hours` | `24` | how long an approve or revoke request key is remembered |
+| `consent.access-grant.max-days`, `replay-hours` | `30` / `24` | longest doctor access; how long an approve or revoke key is remembered |
+| `consent.legacy.batch-expiry-days` | `30` | how long a checked legacy batch can be imported |
+| `consent.sync.van-id`, `parking-place-id`, `vehicle-no` | vans only | stamped on every consent row the van writes; leave unset on central |
+| `consent.sync.central-base-url`, `push-batch-size`, `timeout-ms` | vans only / `200` / `30000` | where the van pushes proof files |
 
-A missing required setting stops start-up with `Missing required setting: <name>` (the
-value is never printed).
+A missing required setting stops start-up with `Missing required setting: <name>` (the value is never printed).
 
 ### Docker
 
 ```bash
-mvn clean package -DENV_VAR=docker -DskipTests
 docker build -t consent-api:local .
-docker run --rm -p 8095:8080 -e DATABASE_URL=... -e DATABASE_USERNAME=... -e DATABASE_PASSWORD=... \
+docker run --rm -p 8100:8080 \
+  -e DATABASE_IDENTITY_URL=... -e DATABASE_IDENTITY_USERNAME=... -e DATABASE_IDENTITY_PASSWORD=... \
   -e REDIS_HOST=... -e JWT_SECRET_KEY=... -e CORS_ALLOWED_ORIGINS=... -e SWAGGER_DOC_ENABLED=false \
   -e CONSENT_ENCRYPTION_KEY=... -e EVIDENCE_STORAGE_DIR=/data/evidence -e COMMON_API_BASE_URL=... \
+  -e CONSENT_ADMIN_SERVICE_KEY=... \
   -v consent-evidence:/data/evidence \
   consent-api:local
 ```
 
-The variable names are the same as Common-API's.
+All variables are listed in `src/main/environment/common_docker.properties`; the shared ones (`JWT_SECRET_KEY`,
+`REDIS_HOST`, `CORS_ALLOWED_ORIGINS`, `SWAGGER_DOC_ENABLED`) have the same names as in Common-API.
+
+### Database
+
+The `cm_` tables live in `db_identity` and come from AMRIT-DB:
+
+| Migration | Contents |
+|---|---|
+| `dbidentity/V33__Consent_Manager_Capture.sql` | purposes, notices, translations, consents, decisions, guardians, proofs, audit log |
+| `dbidentity/V34__Consent_Access_Grant.sql` | doctor access grants |
+| `dbidentity/V35__Consent_Capture_Review.sql` | project notices, declarations, grievance contact, SMS notifications |
+| `dbidentity/V36__Consent_Message_Authoring.sql` | consent message authoring |
+| `dbidentity/V37__Consent_Legacy_Upload.sql` | legacy consent upload |
+| `dbidentity/V38__Consent_Table_Alignment.sql` | the standard AMRIT audit and sync columns on every `cm_` table |
+| `dbidentity/V39__Consent_Withdrawal_Reason.sql` | withdrawal reason and remarks |
+| `dbidentity/V41__Consent_Sync.sql` | offline sync: remaining sync columns, upload and Download Masters registration |
+| `dbiemr/V148__Consent_Management_Config.sql`, `dbiemr/V155__Consent_Config_Sync_Columns.sql` | project consent configuration (Common-API) |
+
+## API Guide
+
+Detailed information on API endpoints can be found in the
+[API Guide](https://piramal-swasthya.gitbook.io/amrit/architecture/api-guide).
 
 ## Login
 
-Consent-API accepts the existing AMRIT login; there is no separate login. The first
-credential found is used, in Common-API's order:
+Consent-API accepts the existing AMRIT login; there is no separate login. The first credential found is used, in
+Common-API's order:
 
-1. `Jwttoken` cookie, then 2. `JwtToken` header (web UIs). An `Authorization` header sent
-   with them must also be a live Redis session.
-3. Mobile apps: `User-Agent` containing `okhttp` or `java/` plus the `Authorization` session key.
+1. `Jwttoken` cookie, then 2. `JwtToken` header (web UIs). An `Authorization` header sent with them must also be a
+   live Redis session.
+3. Mobile apps and server-to-server calls: `User-Agent` containing `okhttp` or `java/` plus the `Authorization`
+   session key.
 
-Public paths (no login): `/health`, `/version`, and the API docs where enabled. Everything
-else, including unknown paths, returns 401 without a valid login.
+Public paths (no login): `/health`, `/version`, and the API docs where enabled. Everything else, including unknown
+paths, returns 401 without a valid login.
 
 ## Response standard
 
@@ -172,31 +208,56 @@ Error codes (additive only; never renamed or reused):
 | 409 | `STALE_VERSION`, `STATE_CONFLICT` |
 | 413 | `PAYLOAD_TOO_LARGE` |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` |
-| 422 | `BUSINESS_RULE_VIOLATION` |
+| 422 | `BUSINESS_RULE_VIOLATION`, `OTP_EXPIRED`, `OTP_INVALID`, `EVIDENCE_HASH_MISMATCH` |
 | 429 | `RATE_LIMITED` |
 | 500 | `INTERNAL_ERROR` |
-| 422 | `OTP_EXPIRED`, `OTP_INVALID`, `EVIDENCE_HASH_MISMATCH` (also `BUSINESS_RULE_VIOLATION`) |
 | 503 | `DEPENDENCY_UNAVAILABLE` |
 
-The full API description is served by Swagger UI at `/swagger-ui.html` (and `/v3/api-docs`)
-when `springdoc.swagger-ui.enabled=true`.
+## Usage
 
-## Database
+All features are exposed as REST endpoints. Refer to the Swagger API specification for details: Swagger UI at
+`/swagger-ui.html` (and `/v3/api-docs`) when `springdoc.swagger-ui.enabled=true`. Each push to `main` also publishes
+`consent-api.json` to [AMRIT-Docs](https://github.com/PSMRI/AMRIT-Docs) (`.github/workflows/swagger-json.yml`).
 
-`cm_` tables in `db_identity` come from AMRIT-DB migration
-`dbidentity/V33__Consent_Manager_Capture.sql`, (doctor access grants)
-`dbidentity/V34__Consent_Access_Grant.sql` and (feature 004: project notices, declarations,
-grievance contact, SMS notifications) `dbidentity/V35__Consent_Capture_Review.sql`. Demo notice and purpose text (placeholders,
-`TODO-LEGAL`) is a manual script for dev/demo databases only:
-`AMRIT-DB/src/main/resources/db/consent_demo/01_consent_demo_seed.sql`.
+## Setting Up Commit Hooks
+
+Enable git hooks (run once after cloning):
+   - Run the command `git config core.hooksPath .git-hooks`.
+
+Commit messages follow Conventional Commits (`commitlint.config.js`); never use `--no-verify`.
+
+## Code review and checks
+
+Every pull request into `main` or a `release-*` branch is checked by:
+
+- **Build On Pull Request**, **Package**: `mvn clean install -DENV_VAR=ci` (checkstyle, tests, JaCoCo 99 % gate);
+- **TestCase Coverage Check**: coverage report on the pull request (99 % overall and on changed files);
+- **Call Checkstyle**: the shared PSMRI checkstyle workflow;
+- **CodeQL** (`sast.yml`) and GitHub Advanced Security;
+- **Commit Message Check**: commitlint on every commit;
+- **CodeRabbit** AI review (`.coderabbit.yaml` adds this service's rules) and **SonarQube Cloud**, as in the other
+  AMRIT repositories.
+
+Code must pass `checkstyle.xml`, and new code needs at least 99 % line and branch coverage with mock-based tests (no
+real database or Redis).
+
+## Filing Issues
+
+If you encounter any issues, bugs, or have feature requests, please file them in the
+[main AMRIT repository](https://github.com/PSMRI/AMRIT/issues). Centralizing all feedback helps us streamline
+improvements and address concerns efficiently.
+
+## Join Our Community
+
+We’d love to have you join our community discussions and get real-time support!
+Join our [Discord server](https://discord.gg/FVQWsf5ENS) to connect with contributors, ask questions, and stay
+updated.
 
 ## Contributing
 
-- Commit messages follow Conventional Commits (`commitlint.config.js`). Enable the hook once
-  with `git config core.hooksPath .git-hooks`; never use `--no-verify`.
-- Code must pass `checkstyle.xml`, and new code needs at least 99 % line and branch coverage
-  with mock-based tests (no real database or Redis).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-GNU General Public License v3.0. See [https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).
+GNU General Public License v3.0. See [COPYING](COPYING) and
+[https://www.gnu.org/licenses/](https://www.gnu.org/licenses/).

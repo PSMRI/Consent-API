@@ -2,12 +2,12 @@ name: CodeQL
 
 on:
   push:
-    branches: [ "develop", "main" ]
+    branches: [ "main", "release-*" ]
     paths-ignore:
       - target/**
 
   pull_request:
-    branches: [ "develop", "main" ]
+    branches: [ "main", "release-*" ]
     paths-ignore:
       - target/**
 
