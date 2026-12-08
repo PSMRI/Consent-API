@@ -22,6 +22,7 @@
 
 package com.iemr.consent.model.principal;
 
+import java.time.Instant;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -40,6 +41,8 @@ import jakarta.validation.constraints.Size;
  * @param versions     version last seen per purpose; must cover every purpose that will change
  * @param reason       optional reason code chosen by the user, for example {@code PATIENT_REQUEST}
  * @param remarks      optional free-text remarks; stored encrypted
+ * @param capturedAt   device capture time, set only by the FLW mobile sync (feature 012); never read from JSON;
+ *                     {@code null} records the withdrawal at server time, as before
  */
 public record WithdrawalRequest(@NotNull PurposeSelection purposeCodes,
 		@NotNull Map<@NotNull String, @NotNull @Min(1) Integer> versions,
@@ -47,8 +50,15 @@ public record WithdrawalRequest(@NotNull PurposeSelection purposeCodes,
 		Integer providerServiceMapId,
 		@Size(max = 30) @Pattern(regexp = ConsentPatterns.CODE) String serviceLine,
 		@Size(max = 50) @Pattern(regexp = ConsentPatterns.CODE) String reason,
-		@Size(max = 500) String remarks)
+		@Size(max = 500) String remarks,
+		@JsonIgnore Instant capturedAt)
 		implements PrincipalChange {
+
+	/** A withdrawal made now (web): recorded at server time. */
+	public WithdrawalRequest(PurposeSelection purposeCodes, Map<String, Integer> versions, String deviceId,
+			Integer facilityId, Integer providerServiceMapId, String serviceLine, String reason, String remarks) {
+		this(purposeCodes, versions, deviceId, facilityId, providerServiceMapId, serviceLine, reason, remarks, null);
+	}
 
 	@JsonIgnore
 	@AssertTrue(message = "must be \"ALL\" or 1 to 50 unique purpose codes")

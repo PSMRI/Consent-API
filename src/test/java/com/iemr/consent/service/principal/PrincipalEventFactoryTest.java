@@ -82,7 +82,8 @@ class PrincipalEventFactoryTest {
 		consents = mock(ConsentRepository.class);
 		decisions = mock(ConsentPurposeRepository.class);
 		links = mock(GuardianLinkRepository.class);
-		factory = new PrincipalEventFactory(consents, decisions, links, encryptor, TestFixtures.CLOCK);
+		factory = new PrincipalEventFactory(consents, decisions, links, encryptor, TestFixtures.CLOCK,
+				TestFixtures.consentProperties());
 		when(consents.saveAndFlush(any())).thenAnswer(i -> i.getArgument(0));
 		when(decisions.save(any())).thenAnswer(i -> i.getArgument(0));
 	}
@@ -191,6 +192,7 @@ class PrincipalEventFactoryTest {
 		assertThat(event.getCapturedBy()).isEqualTo(42L);
 		assertThat(event.getCapturedAt()).isEqualTo(TestFixtures.NOW);
 		assertThat(event.getServerReceivedAt()).isEqualTo(TestFixtures.NOW);
+		assertThat(event.isCaptureTimeFlagged()).isFalse();
 		assertThat(event.getDeviceId()).isEqualTo(PrincipalEventFactory.DEFAULT_DEVICE);
 		assertThat(event.getFacilityId()).isEqualTo(7);
 		assertThat(event.getProviderServiceMapId()).isEqualTo(8);
@@ -206,6 +208,26 @@ class PrincipalEventFactoryTest {
 				null, null, null, null);
 		assertThat(factory.saveEvent(BEN, EventType.UPDATE, ConsentMode.OTP, source, ConsentingParty.GUARDIAN,
 				withDevice, "key-2", "hash-2", ConsentFixtures.WORKER).getDeviceId()).isEqualTo("tab-3");
+	}
+
+	@Test
+	@DisplayName("Feature 012: a change with a device time is recorded at that time, flagged outside the allowed skew")
+	void saveEventUsesTheDeviceTimeWhenGiven() {
+		Consent source = PrincipalFixtures.event("c-1", TestFixtures.NOW.minusSeconds(7200));
+		WithdrawalRequest offline = new WithdrawalRequest(PurposeSelection.of(List.of("P-REM")), Map.of("P-REM", 1),
+				"tab-3", null, null, "FLW", null, null, TestFixtures.NOW.minusSeconds(3600));
+
+		Consent event = factory.saveEvent(BEN, EventType.WITHDRAWAL, null, source, ConsentingParty.SELF, offline,
+				"key-1", "hash-1", ConsentFixtures.WORKER);
+
+		assertThat(event.getCapturedAt()).isEqualTo(TestFixtures.NOW.minusSeconds(3600));
+		assertThat(event.getServerReceivedAt()).isEqualTo(TestFixtures.NOW);
+		assertThat(event.isCaptureTimeFlagged()).isFalse();
+
+		WithdrawalRequest old = new WithdrawalRequest(PurposeSelection.of(List.of("P-REM")), Map.of("P-REM", 1),
+				"tab-3", null, null, "FLW", null, null, TestFixtures.NOW.minusSeconds(3 * 86_400));
+		assertThat(factory.saveEvent(BEN, EventType.WITHDRAWAL, null, source, ConsentingParty.SELF, old, "key-2",
+				"hash-2", ConsentFixtures.WORKER).isCaptureTimeFlagged()).isTrue();
 	}
 
 	@Test

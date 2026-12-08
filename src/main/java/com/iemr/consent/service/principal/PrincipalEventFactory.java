@@ -23,6 +23,7 @@
 package com.iemr.consent.service.principal;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.Comparator;
@@ -34,6 +35,7 @@ import java.util.TreeSet;
 
 import org.springframework.stereotype.Component;
 
+import com.iemr.consent.config.ConsentProperties;
 import com.iemr.consent.data.consent.Channel;
 import com.iemr.consent.data.consent.Consent;
 import com.iemr.consent.data.consent.ConsentMode;
@@ -76,13 +78,18 @@ public class PrincipalEventFactory {
 
 	private final Clock clock;
 
+	/** A device capture time further than this from server time is flagged (as for API 7). */
+	private final Duration maxSkew;
+
 	public PrincipalEventFactory(ConsentRepository consentRepository, ConsentPurposeRepository purposeRepository,
-			GuardianLinkRepository guardianLinkRepository, FieldEncryptor encryptor, Clock clock) {
+			GuardianLinkRepository guardianLinkRepository, FieldEncryptor encryptor, Clock clock,
+			ConsentProperties properties) {
 		this.consentRepository = consentRepository;
 		this.purposeRepository = purposeRepository;
 		this.guardianLinkRepository = guardianLinkRepository;
 		this.encryptor = encryptor;
 		this.clock = clock;
+		this.maxSkew = Duration.ofMinutes(properties.capture().maxSkewMinutes());
 	}
 
 	/**
@@ -165,8 +172,10 @@ public class PrincipalEventFactory {
 		event.setFacilityId(change.facilityId());
 		event.setServiceLine(change.serviceLine());
 		event.setDeviceId(change.deviceId() != null ? change.deviceId() : DEFAULT_DEVICE);
-		event.setCapturedAt(now);
+		Instant captured = change.capturedAt() != null ? change.capturedAt() : now;
+		event.setCapturedAt(captured);
 		event.setServerReceivedAt(now);
+		event.setCaptureTimeFlagged(Duration.between(captured, now).abs().compareTo(maxSkew) > 0);
 		event.setSyncStatus(SyncStatus.SYNCED);
 		event.setRequestKey(requestKey);
 		event.setRequestHash(requestHash);
