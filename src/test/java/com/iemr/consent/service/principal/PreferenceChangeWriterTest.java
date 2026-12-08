@@ -132,7 +132,8 @@ class PreferenceChangeWriterTest {
 				.thenReturn(Optional.of(ConsentFixtures.notice(NoticeStatus.PUBLISHED)));
 		when(otp.requireUsableFor(anyString(), any(), anyString(), any(), any())).thenReturn(challenge());
 		PrincipalEventFactory events = new PrincipalEventFactory(consents, decisions, links, encryptor,
-				TestFixtures.CLOCK);
+				TestFixtures.CLOCK,
+				TestFixtures.consentProperties());
 		writer = new PreferenceChangeWriter(events, purposes, consents, notices, otp, evidence,
 				new EffectiveStatus(TestFixtures.CLOCK), audit, TestFixtures.CLOCK);
 	}

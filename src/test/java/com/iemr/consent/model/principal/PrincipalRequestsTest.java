@@ -64,6 +64,27 @@ class PrincipalRequestsTest {
 	}
 
 	@Test
+	void captureTimeIsNeverReadFromOrWrittenToJson() throws Exception {
+		WithdrawalRequest withdrawal = mapper.readValue(
+				"{\"purposeCodes\":\"ALL\",\"versions\":{},\"capturedAt\":\"2026-10-01T10:00:00Z\"}",
+				WithdrawalRequest.class);
+		assertThat(withdrawal.capturedAt()).isNull();
+		PreferenceRequest preference = mapper.readValue("{\"purposeCodes\":[\"P-REM\"],\"decision\":\"DENY\","
+				+ "\"versions\":{\"P-REM\":1},\"capturedAt\":\"2026-10-01T10:00:00Z\"}", PreferenceRequest.class);
+		assertThat(preference.capturedAt()).isNull();
+		assertThat(preference.purposeCodes()).containsExactly("P-REM");
+
+		PreferenceRequest offline = new PreferenceRequest(List.of("P-REM"), Decision.DENY, Map.of("P-REM", 1), null,
+				null, null, null, "FLW", TestFixtures.NOW);
+		assertThat(mapper.writeValueAsString(offline)).doesNotContain("capturedAt");
+		WithdrawalRequest offlineWithdrawal = new WithdrawalRequest(PurposeSelection.everything(), Map.of(), null,
+				null, null, "FLW", null, null, TestFixtures.NOW);
+		assertThat(mapper.writeValueAsString(offlineWithdrawal)).doesNotContain("capturedAt");
+		assertThat(new PreferenceRequest(List.of("P-REM"), Decision.DENY, Map.of("P-REM", 1), null, null, null, null,
+				null).capturedAt()).isNull();
+	}
+
+	@Test
 	void purposeCodesRules() {
 		assertThat(PurposeCodes.valid(List.of("P-REG", "P-REM"), 2)).isTrue();
 		assertThat(PurposeCodes.valid(null, 2)).isFalse();

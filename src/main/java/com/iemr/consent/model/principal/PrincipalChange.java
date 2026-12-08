@@ -22,6 +22,7 @@
 
 package com.iemr.consent.model.principal;
 
+import java.time.Instant;
 import java.util.Map;
 
 /** What preference and withdrawal requests share: the versions last seen and where the change was made. */
@@ -37,6 +38,9 @@ public interface PrincipalChange {
 	Integer providerServiceMapId();
 
 	String serviceLine();
+
+	/** @return the device capture time (FLW mobile sync, feature 012); {@code null} means now */
+	Instant capturedAt();
 
 	/** @return the withdrawal reason code; only a withdrawal has one */
 	default String reason() {

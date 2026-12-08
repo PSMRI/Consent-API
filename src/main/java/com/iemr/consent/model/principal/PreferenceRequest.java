@@ -22,6 +22,7 @@
 
 package com.iemr.consent.model.principal;
 
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -40,13 +41,25 @@ import jakarta.validation.constraints.Size;
 /**
  * Change purposes to GRANT or DENY (front-end API 10; contract {@code PreferenceRequest}). A GRANT needs a
  * verified OTP challenge for the patient or guardian (clarification 1).
+ *
+ * <p>{@code capturedAt} is never read from JSON: only the FLW mobile sync (feature 012) sets it, to the device's
+ * capture time. When it is {@code null} the change is recorded at server time, as before.</p>
  */
 public record PreferenceRequest(@NotNull List<String> purposeCodes, @NotNull Decision decision,
 		@NotNull Map<@NotNull String, @NotNull @Min(1) Integer> versions, UUID otpChallengeId,
 		@Size(max = 100) @Pattern(regexp = ConsentPatterns.CODE) String deviceId, Integer facilityId,
 		Integer providerServiceMapId,
-				@Size(max = 30) @Pattern(regexp = ConsentPatterns.CODE) String serviceLine)
+				@Size(max = 30) @Pattern(regexp = ConsentPatterns.CODE) String serviceLine,
+		@JsonIgnore Instant capturedAt)
 		implements PrincipalChange {
+
+	/** A change made now (web): recorded at server time. */
+	public PreferenceRequest(List<String> purposeCodes, Decision decision, Map<String, Integer> versions,
+			UUID otpChallengeId, String deviceId, Integer facilityId, Integer providerServiceMapId,
+			String serviceLine) {
+		this(purposeCodes, decision, versions, otpChallengeId, deviceId, facilityId, providerServiceMapId,
+				serviceLine, null);
+	}
 
 	@JsonIgnore
 	@AssertTrue(message = "must be 1 to 50 unique purpose codes")

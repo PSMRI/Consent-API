@@ -21,9 +21,12 @@ proposal: [docs/proposal/consent-manager-proposal.md](docs/proposal/consent-mana
   consent upload (check, then import once).
 - **Audit:** every consent change and every read of a full consent or a proof file is written to a hash-chained
   audit log.
-- **Offline (vans and the mobile app):** consent data uses the existing AMRIT data sync. Consent tables upload with
-  the van-to-server sync, notices, purposes and project configuration come down with Download Masters, and proof
-  files follow their rows to central.
+- **Offline (vans):** consent data uses the existing AMRIT data sync. Consent tables upload with the van-to-server
+  sync, notices, purposes and project configuration come down with Download Masters, and proof files follow their
+  rows to central.
+- **FLW mobile app:** consent syncs like every other FLW module, through its own `saveAll` (consents, purposes
+  turned off and withdrawals captured offline, saved row by row) and `getAll` (consent changes to the ASHA's
+  patients in a date window, including those made on web or by a helpline, with pending actions). Rows are saved under the `FLW` service line; OTP is not offered offline.
 
 ### Endpoints
 
@@ -54,6 +57,8 @@ proposal: [docs/proposal/consent-manager-proposal.md](docs/proposal/consent-mana
 | POST | `/consent/v1/admin/legacy/batches/{batchId}/import` | Import the batch's valid rows as LEGACY consents, once |
 | PUT | `/consent/v1/sync/evidence/{evidenceId}` | Central: receive the proof file of a synced evidence row (multipart `file` + `sha256`; safe to retry) |
 | POST | `/consent/v1/sync/evidence/push` | Van: push synced proof files to central (called by MMU-API after its upload) |
+| POST | `/consent/v1/sync/mobile/saveAll` | FLW mobile upsync: 1–100 consent, preference or withdrawal rows; one result per row (no `Idempotency-Key`: each row's `localId` is its key) |
+| POST | `/consent/v1/sync/mobile/getAll` | FLW mobile downsync: consent changes (by anyone) between `fromDate` and `toDate` for the ASHA's patients, with current decisions and pending actions |
 | GET | `/health`, `/version` | Health and build version (no login) |
 
 Every write (`POST` and `PUT` above, except OTP verify and the sync calls) needs an **`Idempotency-Key`** header (a

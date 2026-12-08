@@ -22,11 +22,14 @@
 
 package com.iemr.consent.repository.consent;
 
+import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.iemr.consent.data.consent.Consent;
@@ -49,4 +52,14 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 	/** The patient's newest event of this type by capture time (the newest legacy consent, feature 008). */
 	Optional<Consent> findFirstByBeneficiaryRegIdAndEventTypeOrderByCapturedAtDesc(Long beneficiaryRegId,
 			EventType eventType);
+
+	/**
+	 * Every event created in a window, by anyone, for the patients a user has ever recorded a consent event for,
+	 * oldest first (feature 012, API 21): the ASHA's own work plus later changes to her patients elsewhere.
+	 */
+	@Query("select c from Consent c where c.deleted = false and c.createdDate between :from and :to"
+			+ " and c.beneficiaryRegId in (select o.beneficiaryRegId from Consent o"
+			+ " where o.createdBy = :user and o.deleted = false) order by c.createdDate asc")
+	List<Consent> findChangesForPatientsOf(@Param("user") String createdBy, @Param("from") Instant from,
+			@Param("to") Instant to);
 }

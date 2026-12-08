@@ -122,7 +122,8 @@ class AccessGrantServiceImplTest {
 				new OtpChallenge(OTP_ID.toString(), OtpReason.ACCESS_GRANT, "enc", "h", "******3210", "g-1", 42L,
 						TestFixtures.NOW, TestFixtures.NOW, false, 0));
 		PrincipalEventFactory events = new PrincipalEventFactory(consents, decisions, links, encryptor,
-				TestFixtures.CLOCK);
+				TestFixtures.CLOCK,
+				TestFixtures.consentProperties());
 		service = new AccessGrantServiceImpl(repository, writer, replays, purposes, decisions, events, otp,
 				new EffectiveStatus(TestFixtures.CLOCK), audit, TestFixtures.CLOCK, TestFixtures.consentProperties());
 	}

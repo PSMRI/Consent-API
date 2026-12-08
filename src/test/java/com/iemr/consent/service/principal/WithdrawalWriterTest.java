@@ -107,7 +107,8 @@ class WithdrawalWriterTest {
 		});
 		EffectiveStatus status = new EffectiveStatus(TestFixtures.CLOCK);
 		PrincipalEventFactory events = new PrincipalEventFactory(consents, decisions, links,
-				new FieldEncryptor(TestFixtures.consentProperties()), TestFixtures.CLOCK);
+				new FieldEncryptor(TestFixtures.consentProperties()), TestFixtures.CLOCK,
+				TestFixtures.consentProperties());
 		writer = new WithdrawalWriter(decisions, grants, grantService, events, status, audit);
 	}
 
