@@ -40,8 +40,8 @@ import lombok.Setter;
 
 /**
  * A proof file or proof detail ({@code cm_consent_evidence}). Files are stored encrypted outside
- * the database; the row keeps the reference and SHA-256. {@code consent_id} is set once, when a
- * save links the evidence. {@code witness_name} holds {@code FieldEncryptor} output.
+ * the database; the row keeps the reference and SHA-256. {@code ConsentID} is set once, when a
+ * save links the evidence. {@code WitnessName} holds {@code FieldEncryptor} output.
  */
 @Getter
 @Setter
@@ -51,68 +51,68 @@ import lombok.Setter;
 public class ConsentEvidence extends AuditColumns {
 
 	@Id
-	@Column(name = "evidence_id")
+	@Column(name = "EvidenceID")
 	private String evidenceId;
 
-	@Column(name = "consent_id")
+	@Column(name = "ConsentID")
 	private String consentId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "type")
+	@Column(name = "Type")
 	private EvidenceType type;
 
-	@Column(name = "file_ref")
+	@Column(name = "FileRef")
 	private String fileRef;
 
-	@Column(name = "sha256")
+	@Column(name = "SHA256")
 	private String sha256;
 
-	@Column(name = "content_type")
+	@Column(name = "ContentType")
 	private String contentType;
 
-	@Column(name = "size_bytes")
+	@Column(name = "SizeBytes")
 	private Long sizeBytes;
 
-	@Column(name = "duration_sec")
+	@Column(name = "DurationSec")
 	private BigDecimal durationSec;
 
-	@Column(name = "witness_name")
+	@Column(name = "WitnessName")
 	private String witnessNameEncrypted;
 
-	@Column(name = "witness_relationship")
+	@Column(name = "WitnessRelationship")
 	private String witnessRelationship;
 
-	@Column(name = "otp_status")
+	@Column(name = "OTPStatus")
 	private String otpStatus;
 
-	@Column(name = "masked_phone")
+	@Column(name = "MaskedPhone")
 	private String maskedPhone;
 
-	@Column(name = "call_id")
+	@Column(name = "CallID")
 	private String callId;
 
-	@Column(name = "uploaded_by")
+	@Column(name = "UploadedBy")
 	private Long uploadedBy;
 
-	@Column(name = "request_key")
+	@Column(name = "RequestKey")
 	private String requestKey;
 
-	@Column(name = "request_hash")
+	@Column(name = "RequestHash")
 	private String requestHash;
 
-	@Column(name = "created_at")
+	@Column(name = "CreatedAt")
 	private Instant createdAt;
 
 	/** Declaration agreed to (type DECLARATION only); a generic statement, not personal data. */
-	@Column(name = "declaration_text")
+	@Column(name = "DeclarationText")
 	private String declarationText;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "declaration_wording")
+	@Column(name = "DeclarationWording")
 	private DeclarationWording declarationWording;
 
 	/** {@code true} when no declaration was published and the app's default wording was stored. */
-	@Column(name = "declaration_app_default")
+	@Column(name = "DeclarationAppDefault")
 	private Boolean declarationAppDefault;
 
 	/** Van only (feature 011): the file has reached central. Not uploaded with the row. */

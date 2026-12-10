@@ -51,38 +51,38 @@ public class GuardianLink extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "guardian_link_id")
+	@Column(name = "GuardianLinkID")
 	private Long guardianLinkId;
 
-	@Column(name = "consent_id")
+	@Column(name = "ConsentID")
 	private String consentId;
 
-	@Column(name = "beneficiary_reg_id")
+	@Column(name = "BeneficiaryRegID")
 	private Long beneficiaryRegId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "guardian_type")
+	@Column(name = "GuardianType")
 	private GuardianType guardianType;
 
-	@Column(name = "guardian_name")
+	@Column(name = "GuardianName")
 	private String guardianNameEncrypted;
 
-	@Column(name = "guardian_phone")
+	@Column(name = "GuardianPhone")
 	private String guardianPhoneEncrypted;
 
-	@Column(name = "relationship")
+	@Column(name = "Relationship")
 	private String relationship;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "verification_method")
+	@Column(name = "VerificationMethod")
 	private GuardianVerification verificationMethod;
 
-	@Column(name = "verified_at")
+	@Column(name = "VerifiedAt")
 	private Instant verifiedAt;
 
-	@Column(name = "follow_up_required")
+	@Column(name = "FollowUpRequired")
 	private boolean followUpRequired;
 
-	@Column(name = "valid_until")
+	@Column(name = "ValidUntil")
 	private Instant validUntil;
 }

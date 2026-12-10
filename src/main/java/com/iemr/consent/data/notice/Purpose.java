@@ -44,33 +44,33 @@ public class Purpose extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "purpose_id")
+	@Column(name = "PurposeID")
 	private Long purposeId;
 
-	@Column(name = "purpose_code")
+	@Column(name = "PurposeCode")
 	private String purposeCode;
 
-	@Column(name = "version")
+	@Column(name = "Version")
 	private Integer version;
 
-	@Column(name = "name")
+	@Column(name = "Name")
 	private String name;
 
-	@Column(name = "description")
+	@Column(name = "Description")
 	private String description;
 
-	@Column(name = "legal_basis")
+	@Column(name = "LegalBasis")
 	private String legalBasis;
 
-	@Column(name = "is_mandatory")
+	@Column(name = "IsMandatory")
 	private boolean mandatory;
 
-	@Column(name = "is_withdrawable")
+	@Column(name = "IsWithdrawable")
 	private boolean withdrawable;
 
-	@Column(name = "validity_days")
+	@Column(name = "ValidityDays")
 	private Integer validityDays;
 
-	@Column(name = "is_active")
+	@Column(name = "IsActive")
 	private boolean active;
 }

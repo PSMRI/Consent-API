@@ -30,7 +30,7 @@ import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
- * The {@code text_hash} of a notice translation (feature 006, research R10): SHA-256 of the six text sections joined
+ * The {@code TextHash} of a notice translation (feature 006, research R10): SHA-256 of the six text sections joined
  * with a newline, skipping empty (null) sections, exactly like MySQL {@code SHA2(CONCAT_WS('\n', ...), 256)} used
  * by the demo seed. API 7 compares the client's hash with it.
  */

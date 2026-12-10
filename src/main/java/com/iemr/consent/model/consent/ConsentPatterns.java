@@ -34,7 +34,7 @@ public final class ConsentPatterns {
 	/** Indian 10-digit mobile number. */
 	public static final String PHONE = "^[6-9][0-9]{9}$";
 
-	/** A purpose code, as {@code cm_purpose.purpose_code} (at most 20 characters). */
+	/** A purpose code, as {@code cm_purpose.PurposeCode} (at most 20 characters). */
 	public static final String PURPOSE_CODE = "^[A-Za-z0-9_.:-]{1,20}$";
 
 	/** Short free text, such as an access-request reason: letters, digits, spaces and basic punctuation. */

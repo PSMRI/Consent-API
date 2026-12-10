@@ -23,7 +23,7 @@
 package com.iemr.consent.data.consent;
 
 /**
- * Kind of consent event (data-model {@code cm_consent.event_type}). {@code WITHDRAWAL} is written by the
+ * Kind of consent event (data-model {@code cm_consent.EventType}). {@code WITHDRAWAL} is written by the
  * withdrawal API; {@code LEGACY} is only read here and is written by the legacy-load migration.
  */
 public enum EventType {

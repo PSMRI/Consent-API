@@ -51,23 +51,23 @@ public class ConsentNotification extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "notification_id")
+	@Column(name = "NotificationID")
 	private Long notificationId;
 
-	@Column(name = "consent_id")
+	@Column(name = "ConsentID")
 	private String consentId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "channel")
+	@Column(name = "Channel")
 	private NotifyChannel channel;
 
-	@Column(name = "phone")
+	@Column(name = "Phone")
 	private String phoneEncrypted;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status")
+	@Column(name = "Status")
 	private NotificationStatus status;
 
-	@Column(name = "attempted_at")
+	@Column(name = "AttemptedAt")
 	private Instant attemptedAt;
 }

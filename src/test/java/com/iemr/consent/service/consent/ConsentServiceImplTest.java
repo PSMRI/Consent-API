@@ -186,7 +186,7 @@ class ConsentServiceImplTest {
 	@Test
 	void constraintViolationWithoutAWinnerIsAConflict() {
 		when(writer.write(request, validated, "k", "h", ConsentFixtures.WORKER, "ip"))
-				.thenThrow(new DataIntegrityViolationException("current_key"));
+				.thenThrow(new DataIntegrityViolationException("CurrentKey"));
 
 		assertThatThrownBy(() -> service.save(request, "k", "h", ConsentFixtures.WORKER, "ip", AUTH))
 				.isInstanceOf(ConsentApiException.class).extracting("errorCode").isEqualTo(ErrorCode.STATE_CONFLICT);
