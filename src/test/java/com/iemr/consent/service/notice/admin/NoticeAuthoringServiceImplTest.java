@@ -28,6 +28,7 @@ import static com.iemr.consent.service.notice.admin.NoticeAdminFixtures.draft;
 import static com.iemr.consent.service.notice.admin.NoticeAdminFixtures.notice;
 import static com.iemr.consent.service.notice.admin.NoticeAdminFixtures.text;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -41,6 +42,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -56,6 +58,7 @@ import com.iemr.consent.data.notice.NoticeRequest;
 import com.iemr.consent.data.notice.NoticeRequestAction;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
+import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.admin.DraftRequest;
 import com.iemr.consent.model.notice.admin.MessageEntry;
@@ -64,6 +67,7 @@ import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeRequestRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
+import com.iemr.consent.repository.notice.PurposeRepository;
 import com.iemr.consent.service.audit.AuditLogService;
 import com.iemr.consent.service.notice.NoticeService;
 import com.iemr.consent.support.ConsentFixtures;
@@ -72,7 +76,10 @@ import com.iemr.consent.utils.exception.ErrorCode;
 
 import jakarta.persistence.EntityManager;
 
-/** Feature 006, US2 (A7): the English draft, its purposes, replay and audit (FR-004, FR-010 to FR-012). */
+/**
+ * Feature 006, US2 (A7): the English draft, its purposes, replay and audit (FR-004, FR-010 to FR-012); feature 013:
+ * purposes chosen by the draft.
+ */
 class NoticeAuthoringServiceImplTest {
 
 	private NoticeRepository notices;
@@ -80,6 +87,8 @@ class NoticeAuthoringServiceImplTest {
 	private NoticeTranslationRepository translations;
 
 	private NoticePurposeRepository purposes;
+
+	private PurposeRepository purposeMasters;
 
 	private NoticeRequestRepository requests;
 
@@ -102,14 +111,15 @@ class NoticeAuthoringServiceImplTest {
 		notices = mock(NoticeRepository.class);
 		translations = mock(NoticeTranslationRepository.class);
 		purposes = mock(NoticePurposeRepository.class);
+		purposeMasters = mock(PurposeRepository.class);
 		requests = mock(NoticeRequestRepository.class);
 		noticeService = mock(NoticeService.class);
 		mapper = mock(NoticeEntryMapper.class);
 		publisher = mock(NoticePublisher.class);
 		auditLog = mock(AuditLogService.class);
 		entityManager = mock(EntityManager.class);
-		service = new NoticeAuthoringServiceImpl(notices, translations, purposes, requests, noticeService, mapper,
-				publisher, auditLog, entityManager);
+		service = new NoticeAuthoringServiceImpl(notices, translations, purposes, purposeMasters, requests,
+				noticeService, mapper, publisher, auditLog, entityManager);
 		when(requests.findByActorUserIdAndRequestKey(any(), any())).thenReturn(Optional.empty());
 		when(notices.findFirstByProjectIdAndContextAndStatusAndDeletedFalse(any(), any(), any()))
 				.thenReturn(Optional.empty());
@@ -302,5 +312,119 @@ class NoticeAuthoringServiceImplTest {
 		assertThatThrownBy(() -> save(draft("x"))).isInstanceOfSatisfying(ConsentApiException.class,
 				e -> assertThat(e.getErrorCode()).isEqualTo(ErrorCode.STALE_VERSION));
 		verifyNoInteractions(auditLog);
+	}
+
+	private static DraftRequest withPurposes(String... codes) {
+		DraftRequest base = draft("I agree");
+		return new DraftRequest(base.languageCode(), base.body(), base.dataItems(), base.retention(),
+				base.recipients(), base.withdrawalInfo(), base.grievanceInfo(), base.declaration(),
+				base.representativeDeclaration(), base.grievance(), List.of(codes));
+	}
+
+	private void active(String... codes) {
+		when(purposeMasters.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenReturn(
+				Arrays.stream(codes).map(code -> {
+					Purpose p = new Purpose();
+					p.setPurposeCode(code);
+					return p;
+				}).toList());
+	}
+
+	private static NoticePurpose row(long noticeId, String code, int rank) {
+		NoticePurpose p = new NoticePurpose();
+		p.setNoticeVersionId(noticeId);
+		p.setPurposeCode(code);
+		p.setDisplayRank(rank);
+		p.setCreatedBy("first.admin");
+		return p;
+	}
+
+	@SuppressWarnings("unchecked")
+	private List<NoticePurpose> savedPurposes() {
+		ArgumentCaptor<List<NoticePurpose>> saved = ArgumentCaptor.forClass(List.class);
+		verify(purposes).saveAll(saved.capture());
+		return saved.getValue();
+	}
+
+	@Test
+	void aFirstDraftWithChosenPurposesNeedsNoCentralNotice() {
+		active("P-REG", "P-TRT", "P-TELE");
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(77L)).thenReturn(List.of());
+
+		save(withPurposes("P-REG", "P-TRT", "P-TELE"));
+
+		assertThat(savedPurposes()).extracting(NoticePurpose::getPurposeCode, NoticePurpose::getDisplayRank,
+				NoticePurpose::getNoticeVersionId, NoticePurpose::getCreatedBy).containsExactly(
+						tuple("P-REG", 1, 77L, "worker42"),
+						tuple("P-TRT", 2, 77L, "worker42"),
+						tuple("P-TELE", 3, 77L, "worker42"));
+		verify(notices, never()).findFirstByContextAndProjectIdIsNullAndStatusAndDeletedFalseOrderByVersionNoDesc(
+				any(), any());
+		verify(purposes, never()).deleteAll(any());
+	}
+
+	@Test
+	void aNextDraftWithChosenPurposesDoesNotCopyThePreviousOnes() {
+		active("P-TELE");
+		when(notices.findFirstByProjectIdAndContextAndDeletedFalseOrderByVersionNoDesc(PROJECT,
+				NoticeContext.REGISTRATION)).thenReturn(Optional.of(notice(41, 2, NoticeStatus.PUBLISHED)));
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(77L)).thenReturn(List.of());
+
+		save(withPurposes("P-TELE"));
+
+		assertThat(savedPurposes()).extracting(NoticePurpose::getPurposeCode).containsExactly("P-TELE");
+		verify(purposes, never()).findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(41L);
+	}
+
+	@Test
+	void anExistingDraftsPurposesAreReplacedKeptOnesReRanked() {
+		active("P-TELE", "P-REG");
+		when(notices.findFirstByProjectIdAndContextAndStatusAndDeletedFalse(PROJECT, NoticeContext.REGISTRATION,
+				NoticeStatus.DRAFT)).thenReturn(Optional.of(notice(50, 3, NoticeStatus.DRAFT)));
+		NoticePurpose reg = row(50, "P-REG", 1);
+		NoticePurpose research = row(50, "P-RES", 2);
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(50L))
+				.thenReturn(List.of(reg, research));
+
+		save(withPurposes("P-TELE", "P-REG"));
+
+		List<NoticePurpose> saved = savedPurposes();
+		assertThat(saved).extracting(NoticePurpose::getPurposeCode, NoticePurpose::getDisplayRank).containsExactly(
+				tuple("P-TELE", 1), tuple("P-REG", 2));
+		assertThat(saved.get(0).getCreatedBy()).isEqualTo("worker42");
+		assertThat(saved.get(1)).isSameAs(reg);
+		assertThat(reg.getModifiedBy()).isEqualTo("worker42");
+		@SuppressWarnings("unchecked")
+		ArgumentCaptor<Iterable<NoticePurpose>> removed = ArgumentCaptor.forClass(Iterable.class);
+		verify(purposes).deleteAll(removed.capture());
+		assertThat(removed.getValue()).containsExactly(research);
+	}
+
+	@Test
+	void aRepeatedPurposeIsRefusedBeforeAnyWrite() {
+		assertThatThrownBy(() -> save(withPurposes("P-REG", "P-REG"))).isInstanceOfSatisfying(
+				ConsentApiException.class, e -> {
+					assertThat(e.getErrorCode()).isEqualTo(ErrorCode.VALIDATION_FAILED);
+					assertThat(e.getDetails()).singleElement().satisfies(d -> {
+						assertThat(d.field()).isEqualTo("purposeCodes");
+						assertThat(d.message()).isEqualTo("must not repeat a purpose");
+					});
+				});
+		verify(notices, never()).saveAndFlush(any());
+		verifyNoInteractions(purposeMasters);
+	}
+
+	@Test
+	void anUnknownOrInactivePurposeIsRefusedBeforeAnyWrite() {
+		active("P-REG");
+
+		assertThatThrownBy(() -> save(withPurposes("P-REG", "P-NEW"))).isInstanceOfSatisfying(
+				ConsentApiException.class, e -> {
+					assertThat(e.getErrorCode()).isEqualTo(ErrorCode.VALIDATION_FAILED);
+					assertThat(e.getDetails()).singleElement()
+							.satisfies(d -> assertThat(d.message()).isEqualTo("must be active purpose codes"));
+				});
+		verify(notices, never()).saveAndFlush(any());
+		verify(purposes, never()).saveAll(any());
 	}
 }

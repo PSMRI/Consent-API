@@ -23,18 +23,20 @@
 package com.iemr.consent.model.notice.admin;
 
 import java.time.Instant;
+import java.util.List;
 
 import com.iemr.consent.model.notice.GrievanceContact;
 
 /**
  * The published text of one language of a message entry (A6, feature 006). Every language of a version shares its
  * {@code noticeVersionId}; machine translations name the English {@code sourceVersion}. The text is never printed.
+ * {@code purposeCodes} are the purposes the version covers, in display order (feature 013).
  */
 public record PublishedView(String body, String dataItems, String retention, String recipients,
 		String withdrawalInfo, String grievanceInfo, String declaration, String representativeDeclaration,
 		GrievanceContact grievance, Long noticeVersionId, Integer version, String publishedBy,
 		Instant publishedAt,
-		boolean machineTranslated, Integer sourceVersion, boolean material) {
+		boolean machineTranslated, Integer sourceVersion, boolean material, List<String> purposeCodes) {
 
 	@Override
 	public String toString() {

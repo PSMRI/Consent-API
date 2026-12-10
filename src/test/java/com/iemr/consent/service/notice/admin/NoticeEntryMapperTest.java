@@ -43,26 +43,40 @@ import org.junit.jupiter.api.Test;
 
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
+import com.iemr.consent.data.notice.NoticePurpose;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.model.notice.admin.MessageEntry;
+import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 
-/** Feature 006, US1 (A6): one entry per context and language, project notices only. */
+/** Feature 006, US1 (A6): one entry per context and language, project notices only; with purposes (013). */
 class NoticeEntryMapperTest {
 
 	private NoticeRepository notices;
 
 	private NoticeTranslationRepository translations;
 
+	private NoticePurposeRepository purposes;
+
 	private NoticeEntryMapper mapper;
+
+	private static NoticePurpose purpose(long noticeId, String code, int rank) {
+		NoticePurpose p = new NoticePurpose();
+		p.setNoticeVersionId(noticeId);
+		p.setPurposeCode(code);
+		p.setDisplayRank(rank);
+		return p;
+	}
 
 	@BeforeEach
 	void setUp() {
 		notices = mock(NoticeRepository.class);
 		translations = mock(NoticeTranslationRepository.class);
-		mapper = new NoticeEntryMapper(notices, translations);
+		purposes = mock(NoticePurposeRepository.class);
+		mapper = new NoticeEntryMapper(notices, translations, purposes);
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(anyLong())).thenReturn(List.of());
 		when(notices.findFirstByProjectIdAndContextAndStatusAndDeletedFalse(any(), any(), any()))
 				.thenReturn(Optional.empty());
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(anyLong(), anyString()))
@@ -109,6 +123,10 @@ class NoticeEntryMapperTest {
 				.thenReturn(List.of(text(41, "en", "English declaration"), hindi));
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(50L, "en"))
 				.thenReturn(Optional.of(text(50, "en", "New declaration")));
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(41L))
+				.thenReturn(List.of(purpose(41, "P-REG", 1), purpose(41, "P-TRT", 2)));
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(50L))
+				.thenReturn(List.of(purpose(50, "P-REG", 1), purpose(50, "P-TRT", 2), purpose(50, "P-TELE", 3)));
 
 		List<MessageEntry> registration = mapper.list(PROJECT).stream()
 				.filter(e -> e.context() == NoticeContext.REGISTRATION).toList();
@@ -119,6 +137,8 @@ class NoticeEntryMapperTest {
 		assertThat(english.draft().savedBy()).isEqualTo("second.admin");
 		assertThat(english.draft().savedAt()).isEqualTo(Instant.parse("2026-11-03T10:15:00Z"));
 		assertThat(english.draft().grievance()).isNull();
+		assertThat(english.draft().purposeCodes()).containsExactly("P-REG", "P-TRT", "P-TELE");
+		assertThat(english.published().purposeCodes()).containsExactly("P-REG", "P-TRT");
 		assertThat(english.published().noticeVersionId()).isEqualTo(41L);
 		assertThat(english.published().version()).isEqualTo(2);
 		assertThat(english.published().publishedBy()).isEqualTo("publisher");
@@ -130,6 +150,7 @@ class NoticeEntryMapperTest {
 		assertThat(hindiEntry.published().machineTranslated()).isTrue();
 		assertThat(hindiEntry.published().sourceVersion()).isEqualTo(2);
 		assertThat(hindiEntry.published().noticeVersionId()).isEqualTo(41L);
+		assertThat(hindiEntry.published().purposeCodes()).containsExactly("P-REG", "P-TRT");
 	}
 
 	@Test

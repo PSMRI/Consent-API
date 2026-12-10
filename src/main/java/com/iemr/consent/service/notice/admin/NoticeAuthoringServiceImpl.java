@@ -22,7 +22,13 @@
 
 package com.iemr.consent.service.notice.admin;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -35,6 +41,7 @@ import com.iemr.consent.data.notice.NoticeRequest;
 import com.iemr.consent.data.notice.NoticeRequestAction;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
+import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.admin.DraftRequest;
 import com.iemr.consent.model.notice.admin.GrievanceInput;
@@ -44,11 +51,13 @@ import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeRequestRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
+import com.iemr.consent.repository.notice.PurposeRepository;
 import com.iemr.consent.service.audit.AuditLogService;
 import com.iemr.consent.service.notice.NoticeService;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
+import com.iemr.consent.utils.response.FieldErrorDetail;
 
 import jakarta.persistence.EntityManager;
 
@@ -56,7 +65,8 @@ import jakarta.persistence.EntityManager;
  * Lists a project's consent messages and saves its English draft (feature 006, US1 and US2, research R5 to R7,
  * R13); publishing is {@link NoticePublisher}. A draft is a {@code cm_notice} row in {@code DRAFT} with its English
  * translation, never served to patients. Each save is recorded for idempotent replay and audited in the same
- * transaction, without any notice text.
+ * transaction, without any notice text. A draft may set its own purposes (feature 013), for example the TM
+ * teleconsultation purpose; otherwise it covers the previous version's purposes, or the central notice's.
  */
 @Service
 public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
@@ -66,6 +76,8 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 	private final NoticeTranslationRepository translations;
 
 	private final NoticePurposeRepository purposes;
+
+	private final PurposeRepository purposeMasters;
 
 	private final NoticeRequestRepository requests;
 
@@ -80,12 +92,13 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 	private final EntityManager entityManager;
 
 	public NoticeAuthoringServiceImpl(NoticeRepository notices, NoticeTranslationRepository translations,
-			NoticePurposeRepository purposes, NoticeRequestRepository requests, NoticeService noticeService,
-			NoticeEntryMapper mapper, NoticePublisher publisher, AuditLogService auditLog,
+			NoticePurposeRepository purposes, PurposeRepository purposeMasters, NoticeRequestRepository requests,
+			NoticeService noticeService, NoticeEntryMapper mapper, NoticePublisher publisher, AuditLogService auditLog,
 			EntityManager entityManager) {
 		this.notices = notices;
 		this.translations = translations;
 		this.purposes = purposes;
+		this.purposeMasters = purposeMasters;
 		this.requests = requests;
 		this.noticeService = noticeService;
 		this.mapper = mapper;
@@ -111,6 +124,10 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 			}
 			return mapper.english(projectId, context);
 		}
+		List<String> chosen = request.purposeCodes();
+		if (chosen != null) {
+			checkPurposes(chosen);
+		}
 		Notice draft = notices.findFirstByProjectIdAndContextAndStatusAndDeletedFalse(projectId, context,
 				NoticeStatus.DRAFT).orElse(null);
 		boolean created = draft == null;
@@ -120,7 +137,11 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 					.findFirstByProjectIdAndContextAndDeletedFalseOrderByVersionNoDesc(
 							projectId, context)
 					.orElse(null);
-			purposeSource = latest != null ? latest.getNoticeVersionId() : centralNoticeId(context);
+			if (latest != null) {
+				purposeSource = latest.getNoticeVersionId();
+			} else if (chosen == null) {
+				purposeSource = centralNoticeId(context);
+			}
 			draft = newDraft(projectId, context, latest, user);
 		} else {
 			draft.setModifiedBy(user.auditName());
@@ -131,7 +152,9 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 		} catch (DataIntegrityViolationException e) {
 			throw new ConsentApiException(ErrorCode.STALE_VERSION);
 		}
-		if (created) {
+		if (chosen != null) {
+			setPurposes(draft.getNoticeVersionId(), chosen, user);
+		} else if (created) {
 			copyPurposes(purposeSource, draft.getNoticeVersionId(), user);
 		}
 		Long draftId = draft.getNoticeVersionId();
@@ -185,6 +208,51 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 					return copy;
 				}).toList();
 		purposes.saveAll(copies);
+	}
+
+	/** Feature 013: each chosen purpose once, and each an active purpose ({@code cm_purpose}). */
+	private void checkPurposes(List<String> codes) {
+		Set<String> unique = new LinkedHashSet<>(codes);
+		if (unique.size() != codes.size()) {
+			throw invalidPurposes("must not repeat a purpose");
+		}
+		Set<String> known = purposeMasters.findByPurposeCodeInAndActiveTrueAndDeletedFalse(unique).stream()
+				.map(Purpose::getPurposeCode).collect(Collectors.toSet());
+		if (!known.containsAll(unique)) {
+			throw invalidPurposes("must be active purpose codes");
+		}
+	}
+
+	private static ConsentApiException invalidPurposes(String message) {
+		return new ConsentApiException(ErrorCode.VALIDATION_FAILED, null, null,
+				List.of(new FieldErrorDetail("purposeCodes", message)));
+	}
+
+	/**
+	 * Feature 013: the draft covers exactly {@code codes}, ranked in that order. Kept purposes are re-ranked, new ones
+	 * added and the others removed (a draft is never shown to patients, so its rows may change).
+	 */
+	private void setPurposes(Long draftId, List<String> codes, AuthenticatedUser user) {
+		Map<String, NoticePurpose> current = purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(draftId)
+				.stream().collect(Collectors.toMap(NoticePurpose::getPurposeCode, Function.identity()));
+		List<NoticePurpose> kept = new ArrayList<>();
+		for (int i = 0; i < codes.size(); i++) {
+			NoticePurpose row = current.remove(codes.get(i));
+			if (row == null) {
+				row = new NoticePurpose();
+				row.setNoticeVersionId(draftId);
+				row.setPurposeCode(codes.get(i));
+				row.setCreatedBy(user.auditName());
+			} else {
+				row.setModifiedBy(user.auditName());
+			}
+			row.setDisplayRank(i + 1);
+			kept.add(row);
+		}
+		if (!current.isEmpty()) {
+			purposes.deleteAll(current.values());
+		}
+		purposes.saveAll(kept);
 	}
 
 	private static void applyGrievance(Notice notice, GrievanceInput g) {

@@ -22,6 +22,10 @@
 
 package com.iemr.consent.model.notice.admin;
 
+import java.util.List;
+
+import com.iemr.consent.model.consent.ConsentPatterns;
+
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -31,6 +35,10 @@ import jakarta.validation.constraints.Size;
 /**
  * The English draft of a project's consent message (A7, feature 006). Only English is edited; other languages come
  * from translation on publish. The text is never printed by {@link #toString()}.
+ *
+ * <p>{@code purposeCodes} (feature 013) sets the purposes the version covers, in display order, for example to add
+ * the TM teleconsultation purpose {@code P-TELE}. {@code null} keeps them: a new draft copies the previous version's
+ * purposes (or the central notice's), and an existing draft keeps its own.</p>
  */
 public record DraftRequest(
 		@NotNull @Pattern(regexp = "^en$", message = "must be en; translations are generated on publish")
@@ -38,7 +46,16 @@ public record DraftRequest(
 		@Size(max = 4000) String retention, @Size(max = 4000) String recipients,
 		@Size(max = 4000) String withdrawalInfo, @Size(max = 4000) String grievanceInfo,
 		@Size(max = 4000) String declaration, @Size(max = 4000) String representativeDeclaration,
-		@Valid GrievanceInput grievance) {
+		@Valid GrievanceInput grievance,
+		@Size(min = 1, max = 50) List<@NotNull @Pattern(regexp = ConsentPatterns.PURPOSE_CODE) String> purposeCodes) {
+
+	/** A draft that keeps the purposes as they are (the A7 body before feature 013). */
+	public DraftRequest(String languageCode, String body, String dataItems, String retention, String recipients,
+			String withdrawalInfo, String grievanceInfo, String declaration, String representativeDeclaration,
+			GrievanceInput grievance) {
+		this(languageCode, body, dataItems, retention, recipients, withdrawalInfo, grievanceInfo, declaration,
+				representativeDeclaration, grievance, null);
+	}
 
 	@Override
 	public String toString() {
