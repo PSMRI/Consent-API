@@ -53,67 +53,67 @@ import lombok.Setter;
 public class AccessGrant extends AuditColumns {
 
 	@Id
-	@Column(name = "grant_id")
+	@Column(name = "GrantID")
 	private String grantId;
 
-	@Column(name = "beneficiary_reg_id")
+	@Column(name = "BeneficiaryRegID")
 	private Long beneficiaryRegId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "grant_type")
+	@Column(name = "GrantType")
 	private GrantType grantType;
 
-	@Column(name = "grantee_user_id")
+	@Column(name = "GranteeUserID")
 	private Long granteeUserId;
 
-	@Column(name = "grantee_name")
+	@Column(name = "GranteeName")
 	private String granteeName;
 
-	@Column(name = "grantee_facility_id")
+	@Column(name = "GranteeFacilityID")
 	private Integer granteeFacilityId;
 
-	@Column(name = "purposes")
+	@Column(name = "Purposes")
 	private String purposes;
 
-	@Column(name = "reason")
+	@Column(name = "Reason")
 	private String reason;
 
-	@Column(name = "days")
+	@Column(name = "Days")
 	private Integer days;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status")
+	@Column(name = "Status")
 	private GrantStatus status;
 
-	@Column(name = "valid_until")
+	@Column(name = "ValidUntil")
 	private Instant validUntil;
 
-	@Column(name = "approved_at")
+	@Column(name = "ApprovedAt")
 	private Instant approvedAt;
 
-	@Column(name = "approved_by")
+	@Column(name = "ApprovedBy")
 	private Long approvedBy;
 
-	@Column(name = "approval_masked_phone")
+	@Column(name = "ApprovalMaskedPhone")
 	private String approvalMaskedPhone;
 
-	@Column(name = "revoked_at")
+	@Column(name = "RevokedAt")
 	private Instant revokedAt;
 
-	@Column(name = "reviewed_by")
+	@Column(name = "ReviewedBy")
 	private Long reviewedBy;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "revoke_reason")
+	@Column(name = "RevokeReason")
 	private RevokeReason revokeReason;
 
-	@Column(name = "requested_by")
+	@Column(name = "RequestedBy")
 	private Long requestedBy;
 
-	@Column(name = "request_key")
+	@Column(name = "RequestKey")
 	private String requestKey;
 
-	@Column(name = "request_hash")
+	@Column(name = "RequestHash")
 	private String requestHash;
 
 	/** @return the purpose codes, in stored (sorted) order */

@@ -40,8 +40,8 @@ import lombok.Setter;
 
 /**
  * The decision for one purpose within a consent event ({@code cm_consent_purpose}). The only
- * change ever made to a stored row is the supersede step ({@code is_current}, {@code status});
- * {@code current_key} is a database-generated column backing "one current decision per patient
+ * change ever made to a stored row is the supersede step ({@code IsCurrent}, {@code status});
+ * {@code CurrentKey} is a database-generated column backing "one current decision per patient
  * and purpose". Carries the standard columns of {@link AuditColumns}: {@code CreatedBy} is the consent's creator,
  * and the supersede step sets {@code ModifiedBy} (feature 009).
  */
@@ -54,35 +54,35 @@ public class ConsentPurpose extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "consent_purpose_id")
+	@Column(name = "ConsentPurposeID")
 	private Long consentPurposeId;
 
-	@Column(name = "consent_id")
+	@Column(name = "ConsentID")
 	private String consentId;
 
-	@Column(name = "beneficiary_reg_id")
+	@Column(name = "BeneficiaryRegID")
 	private Long beneficiaryRegId;
 
-	@Column(name = "purpose_code")
+	@Column(name = "PurposeCode")
 	private String purposeCode;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "decision")
+	@Column(name = "Decision")
 	private Decision decision;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status")
+	@Column(name = "Status")
 	private PurposeStatus status;
 
-	@Column(name = "version_no")
+	@Column(name = "VersionNo")
 	private Integer versionNo;
 
-	@Column(name = "is_current")
+	@Column(name = "IsCurrent")
 	private boolean current;
 
-	@Column(name = "valid_until")
+	@Column(name = "ValidUntil")
 	private Instant validUntil;
 
-	@Column(name = "current_key", insertable = false, updatable = false)
+	@Column(name = "CurrentKey", insertable = false, updatable = false)
 	private String currentKey;
 }

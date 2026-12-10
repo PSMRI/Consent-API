@@ -56,7 +56,7 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 	/**
 	 * Every event the server received in a window, by anyone, for the patients a user has ever recorded a consent
 	 * event for, oldest first (feature 012, API 21): the ASHA's own work plus later changes to her patients elsewhere.
-	 * The window is on {@code server_received_at}, written by Consent-API from its clock like the window's bounds;
+	 * The window is on {@code ServerReceivedAt}, written by Consent-API from its clock like the window's bounds;
 	 * {@code CreatedDate} is the database's default in the database server's time zone, which may differ (UAT).
 	 */
 	@Query("select c from Consent c where c.deleted = false and c.serverReceivedAt between :from and :to"

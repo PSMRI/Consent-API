@@ -108,7 +108,7 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 	public record CommonApi(@NotBlank String baseUrl, @DefaultValue("3000") @Positive int timeoutMs) {
 	}
 
-	/** @param audioBaseUrl prefix for a notice translation's {@code audio_ref}; empty = no audio link */
+	/** @param audioBaseUrl prefix for a notice translation's {@code AudioRef}; empty = no audio link */
 	public record Notice(@DefaultValue("") String audioBaseUrl) {
 	}
 

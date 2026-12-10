@@ -43,13 +43,13 @@ import lombok.Setter;
 public class NoticePurpose extends AuditColumns {
 
 	@Id
-	@Column(name = "notice_version_id")
+	@Column(name = "NoticeVersionID")
 	private Long noticeVersionId;
 
 	@Id
-	@Column(name = "purpose_code")
+	@Column(name = "PurposeCode")
 	private String purposeCode;
 
-	@Column(name = "display_rank")
+	@Column(name = "DisplayRank")
 	private Integer displayRank;
 }

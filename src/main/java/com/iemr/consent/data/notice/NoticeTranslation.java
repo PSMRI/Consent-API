@@ -44,58 +44,58 @@ public class NoticeTranslation extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "translation_id")
+	@Column(name = "TranslationID")
 	private Long translationId;
 
-	@Column(name = "notice_version_id")
+	@Column(name = "NoticeVersionID")
 	private Long noticeVersionId;
 
-	@Column(name = "language_code")
+	@Column(name = "LanguageCode")
 	private String languageCode;
 
-	@Column(name = "language_name")
+	@Column(name = "LanguageName")
 	private String languageName;
 
-	@Column(name = "body")
+	@Column(name = "Body")
 	private String body;
 
-	@Column(name = "data_items")
+	@Column(name = "DataItems")
 	private String dataItems;
 
-	@Column(name = "retention")
+	@Column(name = "Retention")
 	private String retention;
 
-	@Column(name = "recipients")
+	@Column(name = "Recipients")
 	private String recipients;
 
-	@Column(name = "withdrawal_info")
+	@Column(name = "WithdrawalInfo")
 	private String withdrawalInfo;
 
-	@Column(name = "grievance_info")
+	@Column(name = "GrievanceInfo")
 	private String grievanceInfo;
 
-	@Column(name = "text_hash")
+	@Column(name = "TextHash")
 	private String textHash;
 
-	@Column(name = "audio_ref")
+	@Column(name = "AudioRef")
 	private String audioRef;
 
-	@Column(name = "helpline_script")
+	@Column(name = "HelplineScript")
 	private String helplineScript;
 
 	/** Patient declaration in this language; {@code null} = the app's default wording. */
-	@Column(name = "declaration")
+	@Column(name = "Declaration")
 	private String declaration;
 
 	/** Guardian / representative declaration; {@code null} = use {@link #declaration}. */
-	@Column(name = "representative_declaration")
+	@Column(name = "RepresentativeDeclaration")
 	private String representativeDeclaration;
 
 	/** {@code true} when the text was produced by machine translation of the English version (feature 006). */
-	@Column(name = "machine_translated")
+	@Column(name = "MachineTranslated")
 	private boolean machineTranslated;
 
 	/** For machine translations: the English version number they came from; otherwise {@code null}. */
-	@Column(name = "source_version")
+	@Column(name = "SourceVersion")
 	private Integer sourceVersion;
 }

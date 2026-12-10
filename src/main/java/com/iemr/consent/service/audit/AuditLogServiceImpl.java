@@ -39,7 +39,7 @@ import com.iemr.consent.utils.crypto.Sha256;
 
 /**
  * Hash-chained audit log (research R7). The last entry is read with a row lock, so concurrent
- * appends are serialised; the new {@code entry_hash} = SHA-256 of the previous hash and the
+ * appends are serialised; the new {@code EntryHash} = SHA-256 of the previous hash and the
  * entry's content. It must run inside the transaction of the action it records
  * ({@code MANDATORY}), so either both are kept or neither.
  */

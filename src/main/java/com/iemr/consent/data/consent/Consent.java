@@ -49,88 +49,88 @@ import lombok.Setter;
 public class Consent extends AuditColumns {
 
 	@Id
-	@Column(name = "consent_id")
+	@Column(name = "ConsentID")
 	private String consentId;
 
-	@Column(name = "beneficiary_reg_id")
+	@Column(name = "BeneficiaryRegID")
 	private Long beneficiaryRegId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "event_type")
+	@Column(name = "EventType")
 	private EventType eventType;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "consenting_party")
+	@Column(name = "ConsentingParty")
 	private ConsentingParty consentingParty;
 
-	@Column(name = "notice_version_id")
+	@Column(name = "NoticeVersionID")
 	private Long noticeVersionId;
 
-	@Column(name = "language_code")
+	@Column(name = "LanguageCode")
 	private String languageCode;
 
-	@Column(name = "text_hash")
+	@Column(name = "TextHash")
 	private String textHash;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "channel")
+	@Column(name = "Channel")
 	private Channel channel;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "mode")
+	@Column(name = "Mode")
 	private ConsentMode mode;
 
-	@Column(name = "captured_by")
+	@Column(name = "CapturedBy")
 	private Long capturedBy;
 
-	@Column(name = "provider_service_map_id")
+	@Column(name = "ProviderServiceMapID")
 	private Integer providerServiceMapId;
 
-	@Column(name = "facility_id")
+	@Column(name = "FacilityID")
 	private Integer facilityId;
 
-	@Column(name = "service_point_id")
+	@Column(name = "ServicePointID")
 	private Integer servicePointId;
 
-	@Column(name = "service_line")
+	@Column(name = "ServiceLine")
 	private String serviceLine;
 
-	@Column(name = "device_id")
+	@Column(name = "DeviceID")
 	private String deviceId;
 
-	@Column(name = "call_id")
+	@Column(name = "CallID")
 	private String callId;
 
-	@Column(name = "captured_at")
+	@Column(name = "CapturedAt")
 	private Instant capturedAt;
 
-	@Column(name = "server_received_at")
+	@Column(name = "ServerReceivedAt")
 	private Instant serverReceivedAt;
 
-	@Column(name = "capture_time_flagged")
+	@Column(name = "CaptureTimeFlagged")
 	private boolean captureTimeFlagged;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "sync_status")
+	@Column(name = "SyncStatus")
 	private SyncStatus syncStatus;
 
-	@Column(name = "project_id")
+	@Column(name = "ProjectID")
 	private Integer projectId;
 
-	@Column(name = "config_version")
+	@Column(name = "ConfigVersion")
 	private Integer configVersion;
 
-	@Column(name = "request_key")
+	@Column(name = "RequestKey")
 	private String requestKey;
 
-	@Column(name = "request_hash")
+	@Column(name = "RequestHash")
 	private String requestHash;
 
 	/** WITHDRAWAL events: the reason code chosen (V39); null on other events. */
-	@Column(name = "withdrawal_reason")
+	@Column(name = "WithdrawalReason")
 	private String withdrawalReason;
 
 	/** WITHDRAWAL events: the remarks, encrypted with {@code FieldEncryptor} (V39); null when none. */
-	@Column(name = "withdrawal_remarks")
+	@Column(name = "WithdrawalRemarks")
 	private String withdrawalRemarksEncrypted;
 }

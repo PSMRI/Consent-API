@@ -91,12 +91,12 @@ public interface ConsentEvidenceRepository extends JpaRepository<ConsentEvidence
 	/** Van: the file reached central. Push state is local, so the row is not queued for upload again. */
 	@Modifying
 	@Query(value = "UPDATE cm_consent_evidence SET FilePushed = b'1', FilePushedDate = :at,"
-			+ " FilePushFailureReason = NULL WHERE evidence_id = :evidenceId", nativeQuery = true)
+			+ " FilePushFailureReason = NULL WHERE EvidenceID = :evidenceId", nativeQuery = true)
 	int markPushed(@Param("evidenceId") String evidenceId, @Param("at") Instant at);
 
 	/** Van: the push failed; the file stays pending and is retried at the next sync. */
 	@Modifying
-	@Query(value = "UPDATE cm_consent_evidence SET FilePushFailureReason = :reason WHERE evidence_id = :evidenceId",
+	@Query(value = "UPDATE cm_consent_evidence SET FilePushFailureReason = :reason WHERE EvidenceID = :evidenceId",
 			nativeQuery = true)
 	int markPushFailed(@Param("evidenceId") String evidenceId, @Param("reason") String reason);
 

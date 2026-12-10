@@ -48,48 +48,48 @@ public class Notice extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "notice_version_id")
+	@Column(name = "NoticeVersionID")
 	private Long noticeVersionId;
 
-	@Column(name = "notice_code")
+	@Column(name = "NoticeCode")
 	private String noticeCode;
 
-	@Column(name = "version_no")
+	@Column(name = "VersionNo")
 	private Integer versionNo;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "context")
+	@Column(name = "Context")
 	private NoticeContext context;
 
-	@Column(name = "is_material")
+	@Column(name = "IsMaterial")
 	private boolean material;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status")
+	@Column(name = "Status")
 	private NoticeStatus status;
 
-	@Column(name = "approved_by")
+	@Column(name = "ApprovedBy")
 	private String approvedBy;
 
-	@Column(name = "published_at")
+	@Column(name = "PublishedAt")
 	private Instant publishedAt;
 
 	/** {@code null} = central notice; otherwise the project that published it (feature 004). */
-	@Column(name = "project_id")
+	@Column(name = "ProjectID")
 	private Integer projectId;
 
-	@Column(name = "grievance_officer_name")
+	@Column(name = "GrievanceOfficerName")
 	private String grievanceOfficerName;
 
-	@Column(name = "grievance_phone")
+	@Column(name = "GrievancePhone")
 	private String grievancePhone;
 
-	@Column(name = "grievance_email")
+	@Column(name = "GrievanceEmail")
 	private String grievanceEmail;
 
-	@Column(name = "grievance_address")
+	@Column(name = "GrievanceAddress")
 	private String grievanceAddress;
 
-	@Column(name = "grievance_office_hours")
+	@Column(name = "GrievanceOfficeHours")
 	private String grievanceOfficeHours;
 }

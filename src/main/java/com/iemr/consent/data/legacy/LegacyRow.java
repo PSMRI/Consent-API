@@ -52,50 +52,50 @@ public class LegacyRow extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "row_id")
+	@Column(name = "RowID")
 	private Long rowId;
 
-	@Column(name = "batch_id")
+	@Column(name = "BatchID")
 	private String batchId;
 
-	@Column(name = "row_no")
+	@Column(name = "RowNo")
 	private Integer rowNo;
 
-	@Column(name = "beneficiary_id")
+	@Column(name = "BeneficiaryID")
 	private String beneficiaryId;
 
-	@Column(name = "beneficiary_reg_id")
+	@Column(name = "BeneficiaryRegID")
 	private Long beneficiaryRegId;
 
-	@Column(name = "consent_date")
+	@Column(name = "ConsentDate")
 	private LocalDate consentDate;
 
-	@Column(name = "purposes")
+	@Column(name = "Purposes")
 	private String purposes;
 
-	@Column(name = "language_code")
+	@Column(name = "LanguageCode")
 	private String languageCode;
 
-	@Column(name = "mode")
+	@Column(name = "Mode")
 	private String mode;
 
-	@Column(name = "representative_name")
+	@Column(name = "RepresentativeName")
 	private String representativeNameEncrypted;
 
-	@Column(name = "representative_relationship")
+	@Column(name = "RepresentativeRelationship")
 	private String representativeRelationship;
 
-	@Column(name = "remarks")
+	@Column(name = "Remarks")
 	private String remarksEncrypted;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status")
+	@Column(name = "Status")
 	private LegacyRowStatus status;
 
-	@Column(name = "reasons")
+	@Column(name = "Reasons")
 	private String reasons;
 
-	@Column(name = "consent_id")
+	@Column(name = "ConsentID")
 	private String consentId;
 
 	@Override

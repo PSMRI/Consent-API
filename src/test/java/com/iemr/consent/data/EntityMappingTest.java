@@ -58,7 +58,7 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Table;
 
 /**
- * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V41} (data-model.md); every cm_ entity,
+ * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V43} (data-model.md); every cm_ entity,
  * append-only ones included, carries the 12 standard AMRIT columns (feature 009). Checked by reflection, no
  * database needed.
  */
@@ -72,57 +72,57 @@ class EntityMappingTest {
 			"SyncedDate");
 
 	private static final Map<Class<?>, List<String>> EXPECTED = Map.of(
-			Purpose.class, List.of("cm_purpose", "purpose_id", "purpose_code", "version", "name",
-					"description",
-					"legal_basis", "is_mandatory", "is_withdrawable", "validity_days", "is_active"),
-			Notice.class, List.of("cm_notice", "notice_version_id", "notice_code", "version_no", "context",
-					"is_material", "status", "approved_by", "published_at", "project_id",
-							"grievance_officer_name",
-					"grievance_phone", "grievance_email", "grievance_address",
-							"grievance_office_hours"),
-			NoticeTranslation.class, List.of("cm_notice_translation", "translation_id", "notice_version_id",
-					"language_code", "language_name", "body", "data_items", "retention",
-							"recipients",
-					"withdrawal_info", "grievance_info", "text_hash", "audio_ref",
-							"helpline_script", "declaration",
-					"representative_declaration", "machine_translated", "source_version"),
-			NoticePurpose.class, List.of("cm_notice_purpose", "notice_version_id", "purpose_code",
-					"display_rank"),
-			Consent.class, List.of("cm_consent", "consent_id", "beneficiary_reg_id", "event_type",
-					"consenting_party", "notice_version_id", "language_code", "text_hash",
-							"channel", "mode",
-					"captured_by", "provider_service_map_id", "facility_id", "service_point_id",
-							"service_line",
-					"device_id", "call_id", "captured_at", "server_received_at",
-							"capture_time_flagged",
-					"sync_status", "project_id", "config_version", "request_key", "request_hash",
-					"withdrawal_reason", "withdrawal_remarks"),
-			ConsentPurpose.class, List.of("cm_consent_purpose", "consent_purpose_id", "consent_id",
-					"beneficiary_reg_id", "purpose_code", "decision", "status", "version_no",
-							"is_current",
-					"valid_until", "current_key"),
-			ConsentEvidence.class, List.of("cm_consent_evidence", "evidence_id", "consent_id", "type",
-					"file_ref",
-					"sha256", "content_type", "size_bytes", "duration_sec", "witness_name",
-							"witness_relationship",
-					"otp_status", "masked_phone", "call_id", "uploaded_by", "request_key",
-							"request_hash",
-					"created_at", "declaration_text", "declaration_wording",
-							"declaration_app_default", "FilePushed", "FilePushedDate", "FilePushFailureReason"),
-			GuardianLink.class, List.of("cm_guardian_link", "guardian_link_id", "consent_id",
-					"beneficiary_reg_id",
-					"guardian_type", "guardian_name", "guardian_phone", "relationship",
-							"verification_method",
-					"verified_at", "follow_up_required", "valid_until"),
-			AuditLogEntry.class, List.of("cm_audit_log", "id", "action", "consent_id", "beneficiary_reg_id",
-					"purpose", "status", "initiator", "source_ip", "created_at", "prev_hash",
-							"entry_hash"),
-			AccessGrant.class, List.of("cm_access_grant", "grant_id", "beneficiary_reg_id", "grant_type",
-					"grantee_user_id", "grantee_name", "grantee_facility_id", "purposes", "reason",
-							"days", "status",
-					"valid_until", "approved_at", "approved_by", "approval_masked_phone",
-							"revoked_at", "reviewed_by",
-					"revoke_reason", "requested_by", "request_key", "request_hash"));
+			Purpose.class, List.of("cm_purpose", "PurposeID", "PurposeCode", "Version", "Name",
+					"Description",
+					"LegalBasis", "IsMandatory", "IsWithdrawable", "ValidityDays", "IsActive"),
+			Notice.class, List.of("cm_notice", "NoticeVersionID", "NoticeCode", "VersionNo", "Context",
+					"IsMaterial", "Status", "ApprovedBy", "PublishedAt", "ProjectID",
+							"GrievanceOfficerName",
+					"GrievancePhone", "GrievanceEmail", "GrievanceAddress",
+							"GrievanceOfficeHours"),
+			NoticeTranslation.class, List.of("cm_notice_translation", "TranslationID", "NoticeVersionID",
+					"LanguageCode", "LanguageName", "Body", "DataItems", "Retention",
+							"Recipients",
+					"WithdrawalInfo", "GrievanceInfo", "TextHash", "AudioRef",
+							"HelplineScript", "Declaration",
+					"RepresentativeDeclaration", "MachineTranslated", "SourceVersion"),
+			NoticePurpose.class, List.of("cm_notice_purpose", "NoticeVersionID", "PurposeCode",
+					"DisplayRank"),
+			Consent.class, List.of("cm_consent", "ConsentID", "BeneficiaryRegID", "EventType",
+					"ConsentingParty", "NoticeVersionID", "LanguageCode", "TextHash",
+							"Channel", "Mode",
+					"CapturedBy", "ProviderServiceMapID", "FacilityID", "ServicePointID",
+							"ServiceLine",
+					"DeviceID", "CallID", "CapturedAt", "ServerReceivedAt",
+							"CaptureTimeFlagged",
+					"SyncStatus", "ProjectID", "ConfigVersion", "RequestKey", "RequestHash",
+					"WithdrawalReason", "WithdrawalRemarks"),
+			ConsentPurpose.class, List.of("cm_consent_purpose", "ConsentPurposeID", "ConsentID",
+					"BeneficiaryRegID", "PurposeCode", "Decision", "Status", "VersionNo",
+							"IsCurrent",
+					"ValidUntil", "CurrentKey"),
+			ConsentEvidence.class, List.of("cm_consent_evidence", "EvidenceID", "ConsentID", "Type",
+					"FileRef",
+					"SHA256", "ContentType", "SizeBytes", "DurationSec", "WitnessName",
+							"WitnessRelationship",
+					"OTPStatus", "MaskedPhone", "CallID", "UploadedBy", "RequestKey",
+							"RequestHash",
+					"CreatedAt", "DeclarationText", "DeclarationWording",
+							"DeclarationAppDefault", "FilePushed", "FilePushedDate", "FilePushFailureReason"),
+			GuardianLink.class, List.of("cm_guardian_link", "GuardianLinkID", "ConsentID",
+					"BeneficiaryRegID",
+					"GuardianType", "GuardianName", "GuardianPhone", "Relationship",
+							"VerificationMethod",
+					"VerifiedAt", "FollowUpRequired", "ValidUntil"),
+			AuditLogEntry.class, List.of("cm_audit_log", "ID", "Action", "ConsentID", "BeneficiaryRegID",
+					"Purpose", "Status", "Initiator", "SourceIP", "CreatedAt", "PrevHash",
+							"EntryHash"),
+			AccessGrant.class, List.of("cm_access_grant", "GrantID", "BeneficiaryRegID", "GrantType",
+					"GranteeUserID", "GranteeName", "GranteeFacilityID", "Purposes", "Reason",
+							"Days", "Status",
+					"ValidUntil", "ApprovedAt", "ApprovedBy", "ApprovalMaskedPhone",
+							"RevokedAt", "ReviewedBy",
+					"RevokeReason", "RequestedBy", "RequestKey", "RequestHash"));
 
 	private static final Set<Class<?>> APPEND_ONLY = Set.of(Consent.class, ConsentPurpose.class,
 			AuditLogEntry.class);
@@ -140,8 +140,8 @@ class EntityMappingTest {
 
 	@Test
 	void notificationMapsTheV35ColumnsWithoutAMaskedPhone() {
-		Set<String> want = new TreeSet<>(List.of("notification_id", "consent_id", "channel", "phone", "status",
-				"attempted_at"));
+		Set<String> want = new TreeSet<>(List.of("NotificationID", "ConsentID", "Channel", "Phone", "Status",
+				"AttemptedAt"));
 		want.addAll(AUDIT);
 		assertThat(ConsentNotification.class.getAnnotation(Table.class).name())
 				.isEqualTo("cm_consent_notification");
@@ -150,8 +150,8 @@ class EntityMappingTest {
 
 	@Test
 	void noticeRequestMapsTheV36Columns() {
-		Set<String> want = new TreeSet<>(List.of("request_id", "actor_user_id", "request_key", "request_hash",
-				"action", "notice_version_id"));
+		Set<String> want = new TreeSet<>(List.of("RequestID", "ActorUserID", "RequestKey", "RequestHash",
+				"Action", "NoticeVersionID"));
 		want.addAll(AUDIT);
 		assertThat(NoticeRequest.class.getAnnotation(Table.class).name()).isEqualTo("cm_notice_request");
 		assertThat(columns(NoticeRequest.class)).isEqualTo(want);
@@ -161,20 +161,20 @@ class EntityMappingTest {
 
 	@Test
 	void legacyTablesMapTheV37Columns() {
-		Set<String> batch = new TreeSet<>(List.of("batch_id", "file_name", "service_provider_id", "status",
-				"total",
-				"valid", "imported", "skipped", "failed", "uploaded_by_user_id", "uploaded_by",
-						"uploaded_at",
-				"imported_by", "imported_at", "expires_at", "request_key", "request_hash",
-						"import_request_key",
-				"import_request_hash"));
+		Set<String> batch = new TreeSet<>(List.of("BatchID", "FileName", "ServiceProviderID", "Status",
+				"Total",
+				"Valid", "Imported", "Skipped", "Failed", "UploadedByUserID", "UploadedBy",
+						"UploadedAt",
+				"ImportedBy", "ImportedAt", "ExpiresAt", "RequestKey", "RequestHash",
+						"ImportRequestKey",
+				"ImportRequestHash"));
 		batch.addAll(AUDIT);
 		assertThat(LegacyBatch.class.getAnnotation(Table.class).name()).isEqualTo("cm_legacy_batch");
 		assertThat(columns(LegacyBatch.class)).isEqualTo(batch);
-		Set<String> row = new TreeSet<>(List.of("row_id", "batch_id", "row_no", "beneficiary_id",
-				"beneficiary_reg_id", "consent_date", "purposes", "language_code", "mode",
-						"representative_name",
-				"representative_relationship", "remarks", "status", "reasons", "consent_id"));
+		Set<String> row = new TreeSet<>(List.of("RowID", "BatchID", "RowNo", "BeneficiaryID",
+				"BeneficiaryRegID", "ConsentDate", "Purposes", "LanguageCode", "Mode",
+						"RepresentativeName",
+				"RepresentativeRelationship", "Remarks", "Status", "Reasons", "ConsentID"));
 		row.addAll(AUDIT);
 		assertThat(LegacyRow.class.getAnnotation(Table.class).name()).isEqualTo("cm_legacy_row");
 		assertThat(columns(LegacyRow.class)).isEqualTo(row);

@@ -49,22 +49,22 @@ public class NoticeRequest extends AuditColumns {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "request_id")
+	@Column(name = "RequestID")
 	private Long requestId;
 
-	@Column(name = "actor_user_id")
+	@Column(name = "ActorUserID")
 	private Long actorUserId;
 
-	@Column(name = "request_key")
+	@Column(name = "RequestKey")
 	private String requestKey;
 
-	@Column(name = "request_hash")
+	@Column(name = "RequestHash")
 	private String requestHash;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "action")
+	@Column(name = "Action")
 	private NoticeRequestAction action;
 
-	@Column(name = "notice_version_id")
+	@Column(name = "NoticeVersionID")
 	private Long noticeVersionId;
 }

@@ -48,61 +48,61 @@ import lombok.Setter;
 public class LegacyBatch extends AuditColumns {
 
 	@Id
-	@Column(name = "batch_id")
+	@Column(name = "BatchID")
 	private String batchId;
 
-	@Column(name = "file_name")
+	@Column(name = "FileName")
 	private String fileName;
 
-	@Column(name = "service_provider_id")
+	@Column(name = "ServiceProviderID")
 	private Integer serviceProviderId;
 
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status")
+	@Column(name = "Status")
 	private LegacyBatchStatus status;
 
-	@Column(name = "total")
+	@Column(name = "Total")
 	private int total;
 
-	@Column(name = "valid")
+	@Column(name = "Valid")
 	private int valid;
 
-	@Column(name = "imported")
+	@Column(name = "Imported")
 	private int imported;
 
-	@Column(name = "skipped")
+	@Column(name = "Skipped")
 	private int skipped;
 
-	@Column(name = "failed")
+	@Column(name = "Failed")
 	private int failed;
 
-	@Column(name = "uploaded_by_user_id")
+	@Column(name = "UploadedByUserID")
 	private Long uploadedByUserId;
 
-	@Column(name = "uploaded_by")
+	@Column(name = "UploadedBy")
 	private String uploadedBy;
 
-	@Column(name = "uploaded_at")
+	@Column(name = "UploadedAt")
 	private Instant uploadedAt;
 
-	@Column(name = "imported_by")
+	@Column(name = "ImportedBy")
 	private String importedBy;
 
-	@Column(name = "imported_at")
+	@Column(name = "ImportedAt")
 	private Instant importedAt;
 
-	@Column(name = "expires_at")
+	@Column(name = "ExpiresAt")
 	private Instant expiresAt;
 
-	@Column(name = "request_key")
+	@Column(name = "RequestKey")
 	private String requestKey;
 
-	@Column(name = "request_hash")
+	@Column(name = "RequestHash")
 	private String requestHash;
 
-	@Column(name = "import_request_key")
+	@Column(name = "ImportRequestKey")
 	private String importRequestKey;
 
-	@Column(name = "import_request_hash")
+	@Column(name = "ImportRequestHash")
 	private String importRequestHash;
 }
