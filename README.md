@@ -9,8 +9,8 @@ proposal: [docs/proposal/consent-manager-proposal.md](docs/proposal/consent-mana
 
 ### Primary Features
 
-- **Consent capture (MMU and other service lines):** notice languages and the active notice (central or the
-  project's own), OTP for the patient or guardian, proof upload (recording or signed-form photo, encrypted at rest),
+- **Consent capture (HWC, TM, MMU and FLW):** notice languages and the active notice (the project's own, or the
+  service-neutral central notice), OTP for the patient or guardian, proof upload (recording or signed-form photo, encrypted at rest),
   and saving Accept or Decline per purpose with the declaration shown. An SMS with the Consent ID is sent after the
   save.
 - **Preference centre:** a patient's current consents and history, pending actions (missing consent, legacy
@@ -34,6 +34,7 @@ proposal: [docs/proposal/consent-manager-proposal.md](docs/proposal/consent-mana
 |---|---|---|
 | GET | `/consent/v1/notices/active/languages?context=&projectId=` | Languages of the central notice plus the project's own |
 | GET | `/consent/v1/notices/active?context=&lang=&projectId=` | Active notice (the project's own when published), sections, declarations, grievance contact, fingerprint and purposes |
+| GET | `/consent/v1/purposes` | Purpose master: every active purpose (read by Common-API for the consent configuration) |
 | POST | `/consent/v1/otp/challenges` | Send an OTP (through Common-API) |
 | POST | `/consent/v1/otp/challenges/{id}/verify` | Verify an OTP |
 | POST | `/consent/v1/evidence` | Upload a recording or the signed-form photo (multipart; encrypted at rest; unused uploads removed after 24 h) |
@@ -161,6 +162,7 @@ The `cm_` tables live in `db_identity` and come from AMRIT-DB:
 | `dbidentity/V38__Consent_Table_Alignment.sql` | the standard AMRIT audit and sync columns on every `cm_` table |
 | `dbidentity/V39__Consent_Withdrawal_Reason.sql` | withdrawal reason and remarks |
 | `dbidentity/V41__Consent_Sync.sql` | offline sync: remaining sync columns, upload and Download Masters registration |
+| `dbidentity/V42__Consent_Service_Lines.sql` | TM purpose `P-TELE`; service-neutral central notices for every service line |
 | `dbiemr/V148__Consent_Management_Config.sql`, `dbiemr/V155__Consent_Config_Sync_Columns.sql` | project consent configuration (Common-API) |
 
 ## API Guide

@@ -73,9 +73,9 @@ class DtoPrivacyTest {
 				new DraftRequest("en", "Sita notice body", null, null, null, null, null, "I, Sita, agree", null,
 						null).toString(),
 				new DraftView("Sita notice body", null, null, null, null, null, "I, Sita, agree", null, null,
-						"admin", null).toString(),
+						"admin", null, List.of("P-REG")).toString(),
 				new PublishedView("Sita notice body", null, null, null, null, null, "I, Sita, agree", null, null, 1L,
-						1, "admin", null, false, null, false).toString(),
+						1, "admin", null, false, null, false, List.of("P-REG")).toString(),
 				new LegacyRowInput(2, "100245678901", 7001L, "2025-06-12", "P-REG", "hi", "WITNESSED", "Gita Bai",
 						"Neighbour", "Sita signed at camp").toString());
 

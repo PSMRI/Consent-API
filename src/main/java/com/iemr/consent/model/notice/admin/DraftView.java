@@ -23,13 +23,17 @@
 package com.iemr.consent.model.notice.admin;
 
 import java.time.Instant;
+import java.util.List;
 
 import com.iemr.consent.model.notice.GrievanceContact;
 
-/** The unpublished English draft of a message entry (A6, feature 006). The text is never printed. */
+/**
+ * The unpublished English draft of a message entry (A6, feature 006). The text is never printed. {@code purposeCodes}
+ * are the purposes the draft covers, in display order (feature 013).
+ */
 public record DraftView(String body, String dataItems, String retention, String recipients, String withdrawalInfo,
 		String grievanceInfo, String declaration, String representativeDeclaration, GrievanceContact grievance,
-		String savedBy, Instant savedAt) {
+		String savedBy, Instant savedAt, List<String> purposeCodes) {
 
 	@Override
 	public String toString() {

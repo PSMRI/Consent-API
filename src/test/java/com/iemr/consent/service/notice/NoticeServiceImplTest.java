@@ -43,9 +43,11 @@ import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.data.notice.NoticePurpose;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
+import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.notice.ActiveNotice;
 import com.iemr.consent.model.notice.GrievanceContact;
 import com.iemr.consent.model.notice.NoticeLanguage;
+import com.iemr.consent.model.notice.NoticePurposeView;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
@@ -309,5 +311,29 @@ class NoticeServiceImplTest {
 				.thenReturn(List.of(projectTranslation("hi", null)));
 
 		assertThat(service.languages(NoticeContext.REVISIT, 3)).extracting("languageCode").containsExactly("hi");
+	}
+
+	@Test
+	@DisplayName("013, API 22: every active purpose once (latest version), mandatory first, then in the order added")
+	void purposeMasterListsEveryActivePurpose() {
+		Purpose tele = ConsentFixtures.purpose("P-TELE", false, 365, 1);
+		tele.setPurposeId(7L);
+		Purpose remOld = ConsentFixtures.purpose("P-REM", false, 365, 1);
+		remOld.setPurposeId(3L);
+		Purpose remNew = ConsentFixtures.purpose("P-REM", false, 180, 2);
+		remNew.setPurposeId(8L);
+		Purpose trt = ConsentFixtures.purpose("P-TRT", true, null, 1);
+		trt.setPurposeId(2L);
+		Purpose reg = ConsentFixtures.purpose("P-REG", true, null, 1);
+		reg.setPurposeId(1L);
+		when(purposes.findByActiveTrueAndDeletedFalse()).thenReturn(List.of(tele, remNew, trt, remOld, reg));
+
+		List<NoticePurposeView> master = service.purposes();
+
+		assertThat(master).extracting(NoticePurposeView::purposeCode)
+				.containsExactly("P-REG", "P-TRT", "P-TELE", "P-REM");
+		assertThat(master.get(2)).isEqualTo(new NoticePurposeView("P-TELE", "name P-TELE", "desc P-TELE", false, true,
+				365));
+		assertThat(master.get(3).validityDays()).isEqualTo(180);
 	}
 }

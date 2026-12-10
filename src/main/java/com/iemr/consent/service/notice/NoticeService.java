@@ -29,6 +29,7 @@ import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.model.notice.ActiveNotice;
 import com.iemr.consent.model.notice.NoticeLanguage;
+import com.iemr.consent.model.notice.NoticePurposeView;
 
 /** Published notices (FR-001 – FR-003). */
 public interface NoticeService {
@@ -53,4 +54,11 @@ public interface NoticeService {
 	 * empty when neither exists. Same rule as the active notice, without a language (feature 010).
 	 */
 	Optional<Notice> applicableNotice(NoticeContext context, Integer projectId);
+
+	/**
+	 * Every active purpose (the latest version of each), mandatory first, then in the order they were added (feature
+	 * 013, API 22): what a project may choose for its consent configuration and its own notice, whether or not a
+	 * central notice covers it (for example the TM purpose {@code P-TELE}).
+	 */
+	List<NoticePurposeView> purposes();
 }

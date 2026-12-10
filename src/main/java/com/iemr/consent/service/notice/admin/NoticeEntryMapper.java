@@ -40,6 +40,8 @@ import com.iemr.consent.model.notice.GrievanceContact;
 import com.iemr.consent.model.notice.admin.DraftView;
 import com.iemr.consent.model.notice.admin.MessageEntry;
 import com.iemr.consent.model.notice.admin.PublishedView;
+import com.iemr.consent.data.notice.NoticePurpose;
+import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 
@@ -57,9 +59,13 @@ public class NoticeEntryMapper {
 
 	private final NoticeTranslationRepository translations;
 
-	public NoticeEntryMapper(NoticeRepository notices, NoticeTranslationRepository translations) {
+	private final NoticePurposeRepository purposes;
+
+	public NoticeEntryMapper(NoticeRepository notices, NoticeTranslationRepository translations,
+			NoticePurposeRepository purposes) {
 		this.notices = notices;
 		this.translations = translations;
+		this.purposes = purposes;
 	}
 
 	/** Every entry of the project, REGISTRATION first. */
@@ -89,12 +95,14 @@ public class NoticeEntryMapper {
 				.orElse(List.of());
 		Map<String, NoticeTranslation> publishedTexts = texts.stream().collect(Collectors.toMap(
 				NoticeTranslation::getLanguageCode, Function.identity(), (a, b) -> a, TreeMap::new));
+		List<String> publishedPurposes = published.map(this::purposeCodes).orElse(List.of());
 		Map<String, MessageEntry> byLanguage = new TreeMap<>();
 		publishedTexts.forEach((language, text) -> byLanguage.put(language, new MessageEntry(projectId, context,
-				language, null, publishedView(published.orElseThrow(), text))));
-		DraftView draftView = draftText.map(t -> draftView(draft.orElseThrow(), t)).orElse(null);
+				language, null, publishedView(published.orElseThrow(), text, publishedPurposes))));
+		DraftView draftView = draftText.map(t -> draftView(draft.orElseThrow(), t, purposeCodes(draft.orElseThrow())))
+				.orElse(null);
 		PublishedView englishPublished = Optional.ofNullable(publishedTexts.get(ENGLISH))
-				.map(t -> publishedView(published.orElseThrow(), t)).orElse(null);
+				.map(t -> publishedView(published.orElseThrow(), t, publishedPurposes)).orElse(null);
 		if (draftView != null || byLanguage.isEmpty()) {
 			MessageEntry english = new MessageEntry(projectId, context, ENGLISH, draftView,
 					englishPublished);
@@ -103,19 +111,25 @@ public class NoticeEntryMapper {
 		return new ArrayList<>(byLanguage.values());
 	}
 
-	private static DraftView draftView(Notice n, NoticeTranslation t) {
+	/** The purposes a version covers, in display order (feature 013). */
+	private List<String> purposeCodes(Notice n) {
+		return purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(n.getNoticeVersionId()).stream()
+				.map(NoticePurpose::getPurposeCode).toList();
+	}
+
+	private static DraftView draftView(Notice n, NoticeTranslation t, List<String> purposeCodes) {
 		String savedBy = n.getModifiedBy() != null ? n.getModifiedBy() : n.getCreatedBy();
 		return new DraftView(t.getBody(), t.getDataItems(), t.getRetention(), t.getRecipients(),
 				t.getWithdrawalInfo(), t.getGrievanceInfo(), t.getDeclaration(),
 				t.getRepresentativeDeclaration(), GrievanceContact.from(n), savedBy,
-				n.getLastModDate());
+				n.getLastModDate(), purposeCodes);
 	}
 
-	private static PublishedView publishedView(Notice n, NoticeTranslation t) {
+	private static PublishedView publishedView(Notice n, NoticeTranslation t, List<String> purposeCodes) {
 		return new PublishedView(t.getBody(), t.getDataItems(), t.getRetention(), t.getRecipients(),
 				t.getWithdrawalInfo(), t.getGrievanceInfo(), t.getDeclaration(),
 				t.getRepresentativeDeclaration(), GrievanceContact.from(n), n.getNoticeVersionId(),
 				n.getVersionNo(), n.getApprovedBy(), n.getPublishedAt(), t.isMachineTranslated(),
-				t.getSourceVersion(), n.isMaterial());
+				t.getSourceVersion(), n.isMaterial(), purposeCodes);
 	}
 }

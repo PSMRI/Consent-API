@@ -35,4 +35,7 @@ import com.iemr.consent.data.notice.Purpose;
 public interface PurposeRepository extends JpaRepository<Purpose, Long> {
 
 	List<Purpose> findByPurposeCodeInAndActiveTrueAndDeletedFalse(Collection<String> purposeCodes);
+
+	/** Every active purpose, all versions (feature 013, API 22). */
+	List<Purpose> findByActiveTrueAndDeletedFalse();
 }

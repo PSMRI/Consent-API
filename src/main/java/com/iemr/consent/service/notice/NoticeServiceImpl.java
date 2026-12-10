@@ -102,10 +102,7 @@ public class NoticeServiceImpl implements NoticeService {
 	}
 
 	private ActiveNotice view(Notice notice, NoticeTranslation t) {
-		List<NoticePurposeView> purposes = purposesOf(notice).stream()
-				.map(p -> new NoticePurposeView(p.getPurposeCode(), p.getName(), p.getDescription(),
-						p.isMandatory(), p.isWithdrawable(), p.getValidityDays()))
-				.toList();
+		List<NoticePurposeView> purposes = purposesOf(notice).stream().map(NoticeServiceImpl::purposeView).toList();
 		return new ActiveNotice(notice.getNoticeVersionId(), t.getLanguageCode(), notice.getContext().name(),
 				t.getBody(), t.getTextHash(), audioUrl(t.getAudioRef()), t.getDataItems(),
 				t.getRetention(), t.getRecipients(), t.getWithdrawalInfo(), t.getGrievanceInfo(),
@@ -169,6 +166,21 @@ public class NoticeServiceImpl implements NoticeService {
 				.sorted(Comparator.comparing((Purpose p) -> !p.isMandatory())
 						.thenComparing(p -> rank.get(p.getPurposeCode())))
 				.toList();
+	}
+
+	@Override
+	public List<NoticePurposeView> purposes() {
+		return purposeRepository.findByActiveTrueAndDeletedFalse().stream()
+				.collect(Collectors.toMap(Purpose::getPurposeCode, Function.identity(),
+						(a, b) -> a.getVersion() >= b.getVersion() ? a : b))
+				.values().stream()
+				.sorted(Comparator.comparing((Purpose p) -> !p.isMandatory()).thenComparing(Purpose::getPurposeId))
+				.map(NoticeServiceImpl::purposeView).toList();
+	}
+
+	private static NoticePurposeView purposeView(Purpose p) {
+		return new NoticePurposeView(p.getPurposeCode(), p.getName(), p.getDescription(), p.isMandatory(),
+				p.isWithdrawable(), p.getValidityDays());
 	}
 
 	private String audioUrl(String audioRef) {
