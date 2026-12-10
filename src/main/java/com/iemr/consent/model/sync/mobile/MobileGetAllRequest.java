@@ -37,7 +37,7 @@ import jakarta.validation.constraints.Positive;
  * {@code getAll} ({@code villageID}, {@code pageNo}, ...) are ignored.
  *
  * @param ashaId   optional; when sent it must be the logged-in user
- * @param fromDate start of the window (inclusive), on the events' {@code CreatedDate}
+ * @param fromDate start of the window (inclusive), on when the server received the events ({@code server_received_at})
  * @param toDate   end of the window (inclusive)
  * @param projectId optional project, for the pending actions (as API 15); otherwise the project of each patient's
  *                  latest consent, else central

@@ -54,12 +54,14 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 			EventType eventType);
 
 	/**
-	 * Every event created in a window, by anyone, for the patients a user has ever recorded a consent event for,
-	 * oldest first (feature 012, API 21): the ASHA's own work plus later changes to her patients elsewhere.
+	 * Every event the server received in a window, by anyone, for the patients a user has ever recorded a consent
+	 * event for, oldest first (feature 012, API 21): the ASHA's own work plus later changes to her patients elsewhere.
+	 * The window is on {@code server_received_at}, written by Consent-API from its clock like the window's bounds;
+	 * {@code CreatedDate} is the database's default in the database server's time zone, which may differ (UAT).
 	 */
-	@Query("select c from Consent c where c.deleted = false and c.createdDate between :from and :to"
+	@Query("select c from Consent c where c.deleted = false and c.serverReceivedAt between :from and :to"
 			+ " and c.beneficiaryRegId in (select o.beneficiaryRegId from Consent o"
-			+ " where o.createdBy = :user and o.deleted = false) order by c.createdDate asc")
+			+ " where o.createdBy = :user and o.deleted = false) order by c.serverReceivedAt asc")
 	List<Consent> findChangesForPatientsOf(@Param("user") String createdBy, @Param("from") Instant from,
 			@Param("to") Instant to);
 }
