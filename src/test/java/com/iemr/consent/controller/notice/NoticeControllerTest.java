@@ -76,7 +76,7 @@ class NoticeControllerTest {
 
 	@Test
 	void activeNotice() throws Exception {
-		when(service.activeNotice(NoticeContext.REVISIT, "hi", null)).thenReturn(new ActiveNotice(11L, "hi", "REVISIT",
+		when(service.activeNotice(NoticeContext.REVISIT, "hi", null, null)).thenReturn(new ActiveNotice(11L, "hi", "REVISIT",
 				"b", "h", null, "d", "r", "rc", "w", "g", List.of(), null, null, null));
 
 		mvc.perform(get("/consent/v1/notices/active").param("context", "REVISIT").param("lang", "hi"))
@@ -91,14 +91,14 @@ class NoticeControllerTest {
 	@DisplayName("US1: projectId is passed through to both endpoints, with the new notice fields")
 	void projectIdIsPassedThrough() throws Exception {
 		when(service.languages(NoticeContext.REGISTRATION, 3)).thenReturn(List.of(new NoticeLanguage("hi", "h", false)));
-		when(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3)).thenReturn(new ActiveNotice(77L, "hi",
+		when(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3, "MMU")).thenReturn(new ActiveNotice(77L, "hi",
 				"REGISTRATION", "b", "h", null, "d", "r", "rc", "w", "g", List.of(), "I agree", "We agree",
 				new GrievanceContact("Officer", "1800", "g@example.org", "Office", "10-5")));
 
 		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION")
 				.param("projectId", "3")).andExpect(status().isOk()).andExpect(jsonPath("$.data[0].languageCode").value("hi"));
 		mvc.perform(get("/consent/v1/notices/active").param("context", "REGISTRATION").param("lang", "hi")
-				.param("projectId", "3")).andExpect(status().isOk())
+				.param("projectId", "3").param("serviceLine", "MMU")).andExpect(status().isOk())
 				.andExpect(jsonPath("$.data.noticeVersionId").value(77))
 				.andExpect(jsonPath("$.data.declaration").value("I agree"))
 				.andExpect(jsonPath("$.data.representativeDeclaration").value("We agree"))
@@ -129,7 +129,7 @@ class NoticeControllerTest {
 
 	@Test
 	void notFound() throws Exception {
-		when(service.activeNotice(NoticeContext.REGISTRATION, "xx", null))
+		when(service.activeNotice(NoticeContext.REGISTRATION, "xx", null, null))
 				.thenThrow(new ConsentApiException(ErrorCode.NOT_FOUND));
 
 		mvc.perform(get("/consent/v1/notices/active").param("context", "REGISTRATION").param("lang", "xx"))

@@ -83,7 +83,7 @@ class ConsentValidatorTest {
 		when(selfRule.mode()).thenReturn(ConsentMode.SELF_READ);
 		witnessRule = mock(ModeProofRule.class);
 		when(witnessRule.mode()).thenReturn(ConsentMode.WITNESSED);
-		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi"))
+		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi", "MMU"))
 				.thenReturn(Optional.of(ConsentFixtures.publishedNotice()));
 		when(evidence.requireLinkable(anyList(), any())).thenReturn(List.of());
 		validator = new ConsentValidator(notices, evidence, guardianRule, new DeclarationRule(),
@@ -120,14 +120,14 @@ class ConsentValidatorTest {
 				.extracting("errorCode", "details").containsExactly(ErrorCode.VALIDATION_FAILED,
 						List.of(new FieldErrorDetail("eventType",
 								"must be NEW, UPDATE or RENEWAL")));
-		verify(notices, never()).findPublished(any(), any());
+		verify(notices, never()).findPublished(any(), any(), any());
 	}
 
 	@Test
 	void unpublishedNoticeOrWrongFingerprintIsStale() {
 		assertError(() -> validator.validate(ConsentFixtures.request().hash("b".repeat(64)).build(),
 				ConsentFixtures.WORKER), ErrorCode.STALE_VERSION);
-		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi")).thenReturn(Optional.empty());
+		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi", "MMU")).thenReturn(Optional.empty());
 		assertError(() -> validator.validate(ConsentFixtures.request().build(), ConsentFixtures.WORKER),
 				ErrorCode.STALE_VERSION);
 	}
@@ -138,13 +138,13 @@ class ConsentValidatorTest {
 		PublishedNotice central = ConsentFixtures.publishedNotice();
 		PublishedNotice project = ConsentFixtures.publishedNotice();
 		project.notice().setProjectId(3);
-		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi")).thenReturn(Optional.of(project));
+		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi", "MMU")).thenReturn(Optional.of(project));
 		SaveConsentRequest forProject12 = ConsentFixtures.request().build();
 
 		assertError(() -> validator.validate(forProject12, ConsentFixtures.WORKER), ErrorCode.STALE_VERSION);
 		project.notice().setProjectId(12);
 		assertThat(validator.validate(forProject12, ConsentFixtures.WORKER)).isNotNull();
-		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi")).thenReturn(Optional.of(central));
+		when(notices.findPublished(ConsentFixtures.NOTICE_ID, "hi", "MMU")).thenReturn(Optional.of(central));
 		assertThat(validator.validate(forProject12, ConsentFixtures.WORKER).declaration().appDefault()).isTrue();
 	}
 

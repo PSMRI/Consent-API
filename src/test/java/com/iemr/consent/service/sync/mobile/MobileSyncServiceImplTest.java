@@ -392,7 +392,7 @@ class MobileSyncServiceImplTest {
 
 		List<PendingAction> missing = List.of(new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-REM"),
 				null));
-		when(pending.pendingFor(Set.of(BEN, 2002L), NoticeContext.REGISTRATION, 9))
+		when(pending.pendingFor(Set.of(BEN, 2002L), NoticeContext.REGISTRATION, 9, "FLW"))
 				.thenReturn(Map.of(BEN, List.of(), 2002L, missing));
 
 		List<MobilePatientConsents> result = service.getAll(new MobileGetAllRequest(null, Timestamp.from(OFFLINE),

@@ -67,6 +67,7 @@ public class ConsentDecisionWriter {
 		row.setCreatedBy(consent.getCreatedBy());
 		row.setBeneficiaryRegId(patient);
 		row.setPurposeCode(purposeCode);
+		row.setPurposeVersion(purpose.getVersion());
 		row.setDecision(decision);
 		row.setStatus(status);
 		row.setVersionNo(version);

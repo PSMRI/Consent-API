@@ -239,12 +239,16 @@ class PreferenceCentreFlowTest {
 				ConsentFixtures.NOTICE_ID)).thenReturn(List.of(noticePurpose("P-REG"), noticePurpose("P-REM")));
 		List<Purpose> catalogue = new ArrayList<>(ConsentFixtures.purposes());
 		catalogue.add(ConsentFixtures.purpose("P-FAM", false, 180, 1));
-		when(purposeRepository.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenReturn(catalogue);
+		when(purposeRepository.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenAnswer(call -> {
+			java.util.Collection<String> codes = call.getArgument(0);
+			return catalogue.stream().filter(p -> codes.contains(p.getPurposeCode())).toList();
+		});
 	}
 
 	private static NoticePurpose noticePurpose(String code) {
 		NoticePurpose purpose = new NoticePurpose();
 		purpose.setPurposeCode(code);
+		purpose.setDisplayRank(0);
 		return purpose;
 	}
 

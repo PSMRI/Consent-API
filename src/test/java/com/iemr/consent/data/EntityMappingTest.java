@@ -58,7 +58,7 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Table;
 
 /**
- * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V43} (data-model.md); every cm_ entity,
+ * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V44} (data-model.md); every cm_ entity,
  * append-only ones included, carries the 12 standard AMRIT columns (feature 009). Checked by reflection, no
  * database needed.
  */
@@ -98,7 +98,7 @@ class EntityMappingTest {
 					"SyncStatus", "ProjectID", "ConfigVersion", "RequestKey", "RequestHash",
 					"WithdrawalReason", "WithdrawalRemarks"),
 			ConsentPurpose.class, List.of("cm_consent_purpose", "ConsentPurposeID", "ConsentID",
-					"BeneficiaryRegID", "PurposeCode", "Decision", "Status", "VersionNo",
+					"BeneficiaryRegID", "PurposeCode", "PurposeVersion", "Decision", "Status", "VersionNo",
 							"IsCurrent",
 					"ValidUntil", "CurrentKey"),
 			ConsentEvidence.class, List.of("cm_consent_evidence", "EvidenceID", "ConsentID", "Type",

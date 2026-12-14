@@ -260,7 +260,7 @@ public class MobileSyncServiceImpl implements MobileSyncService {
 				current.values().stream().flatMap(List::stream).map(ConsentPurpose::getPurposeCode).distinct()
 						.toList()));
 		Map<Long, List<PendingAction>> pending = pendingActionService.pendingFor(byPatient.keySet(),
-				NoticeContext.REGISTRATION, request.projectId());
+				NoticeContext.REGISTRATION, request.projectId(), SERVICE_LINE);
 		return byPatient.entrySet().stream().map(e -> new MobilePatientConsents(e.getKey(),
 				mapper.current(current.getOrDefault(e.getKey(), List.of()), byCode),
 				mapper.history(e.getValue(), outcomes), pending.get(e.getKey()))).toList();

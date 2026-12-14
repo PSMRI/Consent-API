@@ -94,7 +94,8 @@ public class ConsentValidator {
 		if (!SCREEN_EVENTS.contains(request.eventType())) {
 			throw ConsentRules.invalid("eventType", "must be NEW, UPDATE or RENEWAL");
 		}
-		PublishedNotice notice = noticeService.findPublished(request.noticeVersionId(), request.languageCode())
+		PublishedNotice notice = noticeService.findPublished(request.noticeVersionId(), request.languageCode(),
+				request.serviceLine())
 				.filter(n -> n.translation().getTextHash().equals(request.textHash()))
 				.orElseThrow(() -> new ConsentApiException(ErrorCode.STALE_VERSION));
 		checkProject(request, notice);
@@ -140,7 +141,7 @@ public class ConsentValidator {
 			}
 		}
 		if (!seen.equals(expected)) {
-			throw ConsentRules.invalid("decisions", "must cover exactly the purposes of the notice");
+			throw ConsentRules.invalid("decisions", "must cover exactly the purposes shown");
 		}
 	}
 

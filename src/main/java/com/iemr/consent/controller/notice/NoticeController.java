@@ -32,6 +32,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.iemr.consent.data.notice.NoticeContext;
+import com.iemr.consent.model.consent.ConsentPatterns;
 import com.iemr.consent.model.notice.ActiveNotice;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.service.notice.NoticeService;
@@ -43,6 +44,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 /** The consent dialog's notice step (front-end APIs 2 and 3; FR-001, FR-002). */
 @RestController
@@ -72,8 +74,12 @@ public class NoticeController {
 	public ApiResponse<ActiveNotice> active(@RequestParam NoticeContext context,
 			@RequestParam("lang") @Pattern(regexp = "^[a-z]{2,3}$") String languageCode,
 			@Parameter(description = "Project; its own notice in that language if published, else central")
-			@RequestParam(required = false) @Positive Integer projectId, HttpServletRequest request) {
-		return ApiResponse.ok(noticeService.activeNotice(context, languageCode, projectId),
+			@RequestParam(required = false) @Positive Integer projectId,
+			@Parameter(description = "Service line (e.g. MMU, TM, FLW): its purposes as mapped in Admin-UI")
+			@RequestParam(required = false) @Size(max = 30) @Pattern(regexp = ConsentPatterns.CODE)
+			String serviceLine,
+			HttpServletRequest request) {
+		return ApiResponse.ok(noticeService.activeNotice(context, languageCode, projectId, serviceLine),
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 }
