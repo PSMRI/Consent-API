@@ -6,7 +6,7 @@
 
 	<groupId>com.iemr.consent-API</groupId>
 	<artifactId>consent-api</artifactId>
-	<version>0.1.0</version>
+	<version>3.14.0</version>
 	<packaging>war</packaging>
 
 	<name>Consent-API</name>
