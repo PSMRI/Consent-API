@@ -49,13 +49,12 @@ import com.iemr.consent.data.consent.GuardianLink;
 import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
-import com.iemr.consent.data.notice.NoticePurpose;
+import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.principal.PendingAction;
 import com.iemr.consent.model.principal.PendingReason;
 import com.iemr.consent.repository.consent.ConsentPurposeRepository;
 import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.consent.GuardianLinkRepository;
-import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.service.notice.NoticeService;
 
@@ -63,9 +62,10 @@ import com.iemr.consent.service.notice.NoticeService;
  * Derives a patient's pending consent actions on each call (research R5); nothing is stored, so the answer
  * is right before the expiry, guardian and notice jobs exist.
  * <ul>
- * <li>CONSENT_MISSING: purposes of the notice that applies to the patient with no current decision (C4). That
- * notice is the caller's project's, else that of the project of the notice of the patient's latest consent, else
- * the central notice; a project without a published notice falls back to the central one (feature 010).</li>
+ * <li>CONSENT_MISSING: purposes the consent screen shows with no current decision (C4): those mapped to the caller's
+ * service line (feature 016), else those of the notice that applies to the patient. That notice is the caller's
+ * project's, else that of the project of the notice of the patient's latest consent, else the central notice; a
+ * project without a published notice falls back to the central one (feature 010).</li>
  * <li>LEGACY: decisions from a pre-DPDP (legacy) event (C5).</li>
  * <li>RECONSENT_REQUIRED: decisions marked so, past their end date (C16), or taken on a notice that has a
  * newer published material version (C14).</li>
@@ -83,8 +83,6 @@ public class PendingActionServiceImpl implements PendingActionService {
 
 	private final NoticeRepository noticeRepository;
 
-	private final NoticePurposeRepository noticePurposeRepository;
-
 	private final NoticeService noticeService;
 
 	private final GuardianLinkRepository guardianLinkRepository;
@@ -95,13 +93,12 @@ public class PendingActionServiceImpl implements PendingActionService {
 
 	public PendingActionServiceImpl(ConsentPurposeRepository purposeRepository,
 			ConsentRepository consentRepository, NoticeRepository noticeRepository,
-			NoticePurposeRepository noticePurposeRepository, NoticeService noticeService,
+			NoticeService noticeService,
 			GuardianLinkRepository guardianLinkRepository,
 			EffectiveStatus effectiveStatus, Clock clock) {
 		this.purposeRepository = purposeRepository;
 		this.consentRepository = consentRepository;
 		this.noticeRepository = noticeRepository;
-		this.noticePurposeRepository = noticePurposeRepository;
 		this.noticeService = noticeService;
 		this.guardianLinkRepository = guardianLinkRepository;
 		this.effectiveStatus = effectiveStatus;
@@ -110,9 +107,9 @@ public class PendingActionServiceImpl implements PendingActionService {
 
 	@Override
 	@Transactional(readOnly = true)
-	public List<PendingAction> pending(Long benRegId, NoticeContext context, Integer projectId) {
+	public List<PendingAction> pending(Long benRegId, NoticeContext context, Integer projectId, String serviceLine) {
 		List<ConsentPurpose> current = purposeRepository.findByBeneficiaryRegIdAndCurrentTrue(benRegId);
-		return evaluate(current, sources(current), context, projectId, new Lookups());
+		return evaluate(current, sources(current), context, projectId, new Lookups(serviceLine));
 	}
 
 	/**
@@ -122,12 +119,12 @@ public class PendingActionServiceImpl implements PendingActionService {
 	@Override
 	@Transactional(readOnly = true)
 	public Map<Long, List<PendingAction>> pendingFor(Collection<Long> benRegIds, NoticeContext context,
-			Integer projectId) {
+			Integer projectId, String serviceLine) {
 		List<ConsentPurpose> all = purposeRepository.findByBeneficiaryRegIdInAndCurrentTrue(benRegIds);
 		Map<Long, List<ConsentPurpose>> byPatient = all.stream()
 				.collect(Collectors.groupingBy(ConsentPurpose::getBeneficiaryRegId));
 		Map<String, Consent> sources = sources(all);
-		Lookups lookups = new Lookups();
+		Lookups lookups = new Lookups(serviceLine);
 		Map<Long, List<PendingAction>> result = new LinkedHashMap<>();
 		for (Long benRegId : benRegIds) {
 			List<ConsentPurpose> rows = byPatient.getOrDefault(benRegId, List.of());
@@ -139,7 +136,10 @@ public class PendingActionServiceImpl implements PendingActionService {
 	/** Look-ups that do not depend on the patient, shared by every patient of one request. */
 	private static final class Lookups {
 
-		/** Project (empty = central) → purposes of the notice that applies to it, for the request's context. */
+		/** The caller's service line, whose mapped purposes are the ones needed (null: the notice's). */
+		private final String serviceLine;
+
+		/** Project (empty = central) → purposes shown with the notice that applies to it, for the request's context. */
 		private final Map<Optional<Integer>, Optional<List<String>>> applicablePurposes = new HashMap<>();
 
 		private final Map<Long, Optional<Notice>> notices = new HashMap<>();
@@ -147,6 +147,10 @@ public class PendingActionServiceImpl implements PendingActionService {
 		private final Map<Long, Optional<Instant>> newerNotice = new HashMap<>();
 
 		private final Map<String, Optional<Instant>> linkEnds = new HashMap<>();
+
+		private Lookups(String serviceLine) {
+			this.serviceLine = serviceLine;
+		}
 	}
 
 	/** The events the current decisions came from; no query when there are none. */
@@ -204,12 +208,13 @@ public class PendingActionServiceImpl implements PendingActionService {
 		return lookups.notices.computeIfAbsent(noticeVersionId, noticeRepository::findById);
 	}
 
-	/** CONSENT_MISSING for the applicable notice's purposes that have no current decision. */
+	/** CONSENT_MISSING for the purposes shown (service line's, else the applicable notice's) with no decision. */
 	private Optional<PendingAction> missing(NoticeContext context, Optional<Integer> project,
 			List<ConsentPurpose> current, Lookups lookups) {
 		Optional<List<String>> noticeCodes = lookups.applicablePurposes.computeIfAbsent(project,
 				p -> noticeService.applicableNotice(context, p.orElse(null))
-						.map(n -> codesOf(n.getNoticeVersionId())));
+						.map(n -> noticeService.purposesFor(n, lookups.serviceLine).stream()
+								.map(Purpose::getPurposeCode).toList()));
 		if (noticeCodes.isEmpty()) {
 			return Optional.empty();
 		}
@@ -218,12 +223,6 @@ public class PendingActionServiceImpl implements PendingActionService {
 				.toList();
 		return codes.isEmpty() ? Optional.empty()
 				: Optional.of(new PendingAction(PendingReason.CONSENT_MISSING, codes, null));
-	}
-
-	private List<String> codesOf(Long noticeVersionId) {
-		return noticePurposeRepository
-				.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(noticeVersionId).stream()
-				.map(NoticePurpose::getPurposeCode).toList();
 	}
 
 	/** The date re-consent became due for a granted or denied decision, if it is due. */

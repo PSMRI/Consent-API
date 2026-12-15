@@ -27,6 +27,7 @@ import java.util.Optional;
 
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
+import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.notice.ActiveNotice;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.NoticePurposeView;
@@ -42,12 +43,23 @@ public interface NoticeService {
 
 	/**
 	 * The project's own notice in that language when {@code projectId} is given and it is published in it,
-	 * otherwise the central notice; {@code NOT_FOUND} when neither exists.
+	 * otherwise the central notice; {@code NOT_FOUND} when neither exists. Its purposes are those of
+	 * {@link #purposesFor(Notice, String)}.
 	 */
-	ActiveNotice activeNotice(NoticeContext context, String languageCode, Integer projectId);
+	ActiveNotice activeNotice(NoticeContext context, String languageCode, Integer projectId, String serviceLine);
 
-	/** A notice version for a save, only if it is still published and has this language. */
-	Optional<PublishedNotice> findPublished(Long noticeVersionId, String languageCode);
+	/**
+	 * A notice version for a save, only if it is still published and has this language, with the purposes of
+	 * {@link #purposesFor(Notice, String)}.
+	 */
+	Optional<PublishedNotice> findPublished(Long noticeVersionId, String languageCode, String serviceLine);
+
+	/**
+	 * The purposes a consent screen shows (latest active version of each), mandatory first (feature 016): those
+	 * mapped to the service line in Admin-UI ({@code cm_purpose_serviceline}); the notice's own purposes only when
+	 * no service line is given or none is mapped to it yet, so screens not yet sending one keep working.
+	 */
+	List<Purpose> purposesFor(Notice notice, String serviceLine);
 
 	/**
 	 * The latest published notice of the project for the context, else the latest published central notice;

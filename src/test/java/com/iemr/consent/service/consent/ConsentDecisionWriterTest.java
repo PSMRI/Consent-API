@@ -87,6 +87,7 @@ class ConsentDecisionWriterTest {
 		assertThat(row.isCurrent()).isTrue();
 		assertThat(row.getDecision()).isEqualTo(Decision.GRANT);
 		assertThat(row.getValidUntil()).isEqualTo(TestFixtures.NOW.plus(Duration.ofDays(365)));
+		assertThat(row.getPurposeVersion()).isEqualTo(1);
 		verify(repository, never()).saveAndFlush(any());
 	}
 

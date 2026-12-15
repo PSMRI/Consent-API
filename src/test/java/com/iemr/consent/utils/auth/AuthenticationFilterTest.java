@@ -184,6 +184,37 @@ class AuthenticationFilterTest {
 	}
 
 	@Test
+	void mobileJwtIgnoresAStaleSessionKey() throws Exception {
+		for (String agent : new String[] { "okhttp/4.12.0", "Java/17.0.2" }) {
+			MockHttpServletRequest request = protectedRequest();
+			request.addHeader("User-Agent", agent);
+			request.addHeader("JwtToken", HEADER_JWT);
+			request.addHeader("Authorization", SESSION_KEY);
+			MockHttpServletResponse mobileResponse = new MockHttpServletResponse();
+
+			filter.doFilter(request, mobileResponse, chain);
+
+			verify(chain).doFilter(request, mobileResponse);
+			assertThat(request.getAttribute(AuthenticatedUser.ATTRIBUTE)).isEqualTo(HEADER_USER);
+		}
+		verifyNoInteractions(sessionValidator);
+	}
+
+	@Test
+	void mobileWithInvalidJwtIsRefusedEvenWithASessionKey() throws Exception {
+		MockHttpServletRequest request = protectedRequest();
+		request.addHeader("User-Agent", "okhttp/4.12.0");
+		request.addHeader("JwtToken", "bad.jwt");
+		request.addHeader("Authorization", SESSION_KEY);
+		when(jwtValidator.validate("bad.jwt")).thenThrow(new AuthenticationException(ErrorCode.UNAUTHENTICATED));
+
+		filter.doFilter(request, response, chain);
+
+		assertRefused(ErrorCode.UNAUTHENTICATED);
+		verifyNoInteractions(sessionValidator);
+	}
+
+	@Test
 	void mobileAgentWithAuthorizationUsesTheSession() throws Exception {
 		for (String agent : new String[] { "okhttp/4.9.0", "Java/17.0.2" }) {
 			MockHttpServletRequest request = protectedRequest();

@@ -86,6 +86,8 @@ class PendingActionServiceImplTest {
 
 	private NoticePurposeRepository noticePurposes;
 
+	private PurposeRepository purposes;
+
 	private GuardianLinkRepository links;
 
 	private PendingActionServiceImpl service;
@@ -98,6 +100,11 @@ class PendingActionServiceImplTest {
 		consents = mock(ConsentRepository.class);
 		notices = mock(NoticeRepository.class);
 		noticePurposes = mock(NoticePurposeRepository.class);
+		purposes = mock(PurposeRepository.class);
+		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenAnswer(call -> {
+			java.util.Collection<String> codes = call.getArgument(0);
+			return codes.stream().map(PendingActionServiceImplTest::active).toList();
+		});
 		links = mock(GuardianLinkRepository.class);
 		Notice registration = ConsentFixtures.notice(NoticeStatus.PUBLISHED);
 		when(notices.findFirstByContextAndProjectIdIsNullAndStatusAndDeletedFalseOrderByVersionNoDesc(NoticeContext.REGISTRATION,
@@ -107,8 +114,8 @@ class PendingActionServiceImplTest {
 				.thenReturn(List.of(link("P-REG"), link("P-REM")));
 		when(consents.findByConsentIdIn(any())).thenReturn(events);
 		NoticeServiceImpl noticeService = new NoticeServiceImpl(notices, mock(NoticeTranslationRepository.class),
-				noticePurposes, mock(PurposeRepository.class), TestFixtures.consentProperties());
-		service = new PendingActionServiceImpl(decisions, consents, notices, noticePurposes, noticeService, links,
+				noticePurposes, purposes, TestFixtures.consentProperties());
+		service = new PendingActionServiceImpl(decisions, consents, notices, noticeService, links,
 				new EffectiveStatus(TestFixtures.CLOCK), TestFixtures.CLOCK);
 	}
 
@@ -149,9 +156,18 @@ class PendingActionServiceImplTest {
 		return PrincipalFixtures.row(consentId, code, PurposeStatus.GRANTED, 1, null);
 	}
 
+	private static com.iemr.consent.data.notice.Purpose active(String code) {
+		com.iemr.consent.data.notice.Purpose purpose = new com.iemr.consent.data.notice.Purpose();
+		purpose.setPurposeCode(code);
+		purpose.setVersion(1);
+		purpose.setActive(true);
+		return purpose;
+	}
+
 	private static NoticePurpose link(String code) {
 		NoticePurpose purpose = new NoticePurpose();
 		purpose.setPurposeCode(code);
+		purpose.setDisplayRank(0);
 		return purpose;
 	}
 
@@ -168,7 +184,7 @@ class PendingActionServiceImplTest {
 	}
 
 	private List<PendingAction> pending() {
-		return service.pending(BEN, NoticeContext.REGISTRATION, null);
+		return service.pending(BEN, NoticeContext.REGISTRATION, null, null);
 	}
 
 	@Test
@@ -196,6 +212,21 @@ class PendingActionServiceImplTest {
 		assertThat(pending())
 				.containsExactly(new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-REM"),
 						null));
+	}
+
+	@Test
+	@DisplayName("Feature 016: the purposes mapped to the caller's service line are the ones needed")
+	void serviceLinePurposesAreTheOnesNeeded() {
+		when(purposes.findCodesForServiceLine("TM")).thenReturn(List.of("P-TELE", "P-REG"));
+		event("c-1", EventType.NEW, ConsentingParty.SELF);
+		current(PrincipalFixtures.row("c-1", "P-REG", PurposeStatus.GRANTED, 1, null));
+		when(decisions.findByBeneficiaryRegIdInAndCurrentTrue(List.of(BEN)))
+				.thenReturn(List.of(PrincipalFixtures.row("c-1", "P-REG", PurposeStatus.GRANTED, 1, null)));
+
+		assertThat(service.pending(BEN, NoticeContext.REGISTRATION, null, "TM"))
+				.containsExactly(new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-TELE"), null));
+		assertThat(service.pendingFor(List.of(BEN), NoticeContext.REGISTRATION, null, "TM").get(BEN))
+				.containsExactly(new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-TELE"), null));
 	}
 
 	@Test
@@ -275,7 +306,7 @@ class PendingActionServiceImplTest {
 
 		assertThat(pending()).as("no project: central").extracting(PendingAction::purposeCodes)
 				.containsExactly(List.of("P-FAM", "P-RES", "P-SHR"));
-		assertThat(service.pending(BEN, NoticeContext.REGISTRATION, PROJECT)).as("project 3").isEmpty();
+		assertThat(service.pending(BEN, NoticeContext.REGISTRATION, PROJECT, null)).as("project 3").isEmpty();
 	}
 
 	@Test
@@ -285,7 +316,7 @@ class PendingActionServiceImplTest {
 		projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
 		current();
 
-		assertThat(service.pending(BEN, NoticeContext.REGISTRATION, PROJECT)).containsExactly(
+		assertThat(service.pending(BEN, NoticeContext.REGISTRATION, PROJECT, null)).containsExactly(
 				new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-REG", "P-REM", "P-TRT"), null));
 		assertThat(pending()).extracting(PendingAction::purposeCodes)
 				.containsExactly(List.of("P-FAM", "P-REG", "P-REM", "P-RES", "P-SHR", "P-TRT"));
@@ -300,7 +331,7 @@ class PendingActionServiceImplTest {
 		when(noticePurposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(REVISIT_NOTICE))
 				.thenReturn(List.of(link("P-TRT")));
 		current();
-		assertThat(service.pending(BEN, NoticeContext.REVISIT, null))
+		assertThat(service.pending(BEN, NoticeContext.REVISIT, null, null))
 				.containsExactly(new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-TRT"),
 						null));
 
@@ -454,7 +485,7 @@ class PendingActionServiceImplTest {
 		void sameAnswerAsApi9() {
 			List<ConsentPurpose> rows = threePatients();
 
-			Map<Long, List<PendingAction>> batch = service.pendingFor(List.of(NONE, OLD, DONE), NoticeContext.REGISTRATION, null);
+			Map<Long, List<PendingAction>> batch = service.pendingFor(List.of(NONE, OLD, DONE), NoticeContext.REGISTRATION, null, null);
 
 			assertThat(batch).containsOnlyKeys(NONE, OLD, DONE);
 			assertThat(batch.keySet()).containsExactly(NONE, OLD, DONE);
@@ -469,7 +500,7 @@ class PendingActionServiceImplTest {
 				when(decisions.findByBeneficiaryRegIdAndCurrentTrue(ben))
 						.thenReturn(rows.stream().filter(r -> r.getBeneficiaryRegId() == ben)
 								.toList());
-				assertThat(service.pending(ben, NoticeContext.REGISTRATION, null)).as("patient " + ben)
+				assertThat(service.pending(ben, NoticeContext.REGISTRATION, null, null)).as("patient " + ben)
 						.isEqualTo(batch.get(ben));
 			}
 		}
@@ -482,7 +513,7 @@ class PendingActionServiceImplTest {
 			newer.setPublishedAt(TestFixtures.NOW.minusSeconds(5));
 			when(notices.findNewerMaterial("MMU-REGISTRATION", 1)).thenReturn(List.of(newer));
 
-			Map<Long, List<PendingAction>> batch = service.pendingFor(List.of(NONE, OLD, DONE), NoticeContext.REGISTRATION, null);
+			Map<Long, List<PendingAction>> batch = service.pendingFor(List.of(NONE, OLD, DONE), NoticeContext.REGISTRATION, null, null);
 
 			assertThat(batch.get(DONE)).extracting(PendingAction::reason)
 					.containsExactly(PendingReason.RECONSENT_REQUIRED);
@@ -502,7 +533,7 @@ class PendingActionServiceImplTest {
 		void revisitContext() {
 			when(decisions.findByBeneficiaryRegIdInAndCurrentTrue(List.of(NONE))).thenReturn(List.of());
 
-			assertThat(service.pendingFor(List.of(NONE), NoticeContext.REVISIT, null)).containsEntry(NONE,
+			assertThat(service.pendingFor(List.of(NONE), NoticeContext.REVISIT, null, null)).containsEntry(NONE,
 					List.of());
 			verify(consents, never()).findByConsentIdIn(any());
 		}
@@ -512,7 +543,7 @@ class PendingActionServiceImplTest {
 		void unknownPatient() {
 			when(decisions.findByBeneficiaryRegIdInAndCurrentTrue(List.of(999L))).thenReturn(List.of());
 
-			assertThat(service.pendingFor(List.of(999L), NoticeContext.REGISTRATION, null).get(999L))
+			assertThat(service.pendingFor(List.of(999L), NoticeContext.REGISTRATION, null, null).get(999L))
 					.containsExactly(
 					new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-REG", "P-REM"),
 							null));
@@ -532,11 +563,11 @@ class PendingActionServiceImplTest {
 
 			for (Integer project : java.util.Arrays.asList(null, PROJECT)) {
 				Map<Long, List<PendingAction>> batch = service.pendingFor(List.of(NONE, OLD, DONE),
-						NoticeContext.REGISTRATION, project);
+						NoticeContext.REGISTRATION, project, null);
 				for (long ben : List.of(NONE, OLD, DONE)) {
 					when(decisions.findByBeneficiaryRegIdAndCurrentTrue(ben))
 							.thenReturn(rows.stream().filter(r -> r.getBeneficiaryRegId() == ben).toList());
-					assertThat(service.pending(ben, NoticeContext.REGISTRATION, project))
+					assertThat(service.pending(ben, NoticeContext.REGISTRATION, project, null))
 							.as("patient " + ben + ", project " + project).isEqualTo(batch.get(ben));
 				}
 				if (project == null) {
@@ -560,7 +591,7 @@ class PendingActionServiceImplTest {
 			when(decisions.findByBeneficiaryRegIdInAndCurrentTrue(List.of(OLD, DONE))).thenReturn(List.of(
 					row(OLD, "c-1", "P-REG", PurposeStatus.GRANTED), row(DONE, "c-2", "P-REG", PurposeStatus.GRANTED)));
 
-			service.pendingFor(List.of(OLD, DONE), NoticeContext.REGISTRATION, null);
+			service.pendingFor(List.of(OLD, DONE), NoticeContext.REGISTRATION, null, null);
 
 			verify(notices, times(1)).findFirstByContextAndProjectIdAndStatusAndDeletedFalseOrderByVersionNoDesc(
 					NoticeContext.REGISTRATION, PROJECT, NoticeStatus.PUBLISHED);
@@ -576,7 +607,7 @@ class PendingActionServiceImplTest {
 			when(consents.findByConsentIdIn(any())).thenThrow(new IllegalStateException("db down"));
 
 			org.assertj.core.api.Assertions.assertThatThrownBy(
-					() -> service.pendingFor(List.of(NONE, OLD, DONE), NoticeContext.REGISTRATION, null))
+					() -> service.pendingFor(List.of(NONE, OLD, DONE), NoticeContext.REGISTRATION, null, null))
 					.isInstanceOf(IllegalStateException.class);
 		}
 	}

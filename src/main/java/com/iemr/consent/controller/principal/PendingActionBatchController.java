@@ -35,6 +35,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.iemr.consent.data.notice.NoticeContext;
+import com.iemr.consent.model.consent.ConsentPatterns;
 import com.iemr.consent.model.principal.PendingAction;
 import com.iemr.consent.model.principal.PendingActionBatchRequest;
 import com.iemr.consent.service.principal.PendingActionService;
@@ -45,9 +46,12 @@ import com.iemr.consent.utils.response.ApiResponse;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 /**
  * API 15 (feature 007): the pending actions of every patient on an MMU search page, so the "Consent pending" chip
@@ -74,14 +78,19 @@ public class PendingActionBatchController {
 			consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<Map<Long, List<PendingAction>>> batch(@Valid @RequestBody PendingActionBatchRequest body,
 			@RequestParam(defaultValue = "REGISTRATION") NoticeContext context,
-			@RequestParam(required = false) @Positive Integer projectId, HttpServletRequest request) {
+			@RequestParam(required = false) @Positive Integer projectId,
+			@Parameter(description = "Service line (e.g. MMU, TM): its purposes as mapped in Admin-UI")
+			@RequestParam(required = false) @Size(max = 30) @Pattern(regexp = ConsentPatterns.CODE)
+			String serviceLine,
+			HttpServletRequest request) {
 		Set<Long> ids = new LinkedHashSet<>(body.beneficiaryRegIds());
 		if (ids.size() > MAX_IDS) {
 			FieldErrorDetail detail = new FieldErrorDetail("beneficiaryRegIds",
 					"must contain at most " + MAX_IDS + " different ids");
 			throw new ConsentApiException(ErrorCode.VALIDATION_FAILED, null, null, List.of(detail));
 		}
-		Map<Long, List<PendingAction>> pending = pendingActionService.pendingFor(ids, context, projectId);
+		Map<Long, List<PendingAction>> pending = pendingActionService.pendingFor(ids, context, projectId,
+				serviceLine);
 		return ApiResponse.ok(pending, TraceIdFilter.currentTraceId(request), clock);
 	}
 }

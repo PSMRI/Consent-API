@@ -24,6 +24,7 @@ package com.iemr.consent.service.notice;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -104,6 +105,48 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
+	void serviceLineMappingDecidesThePurposesShown() {
+		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "en"))
+				.thenReturn(Optional.of(ConsentFixtures.translation("en", null)));
+		when(purposes.findCodesForServiceLine("TM")).thenReturn(List.of("P-TELE", "P-CARE", "P-OLD"));
+		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(List.of("P-TELE", "P-CARE", "P-OLD")))
+				.thenReturn(List.of(ConsentFixtures.purpose("P-TELE", false, 365, 1),
+						ConsentFixtures.purpose("P-TELE", false, 180, 2), ConsentFixtures.purpose("P-CARE", true, null, 1)));
+
+		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "en", null, " TM ");
+
+		assertThat(notice.noticeVersionId()).isEqualTo(ID);
+		assertThat(notice.purposes()).extracting("purposeCode").containsExactly("P-CARE", "P-TELE");
+		assertThat(notice.purposes()).extracting("validityDays").containsExactly(null, 180);
+		verify(links, never()).findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(any());
+	}
+
+	@Test
+	void serviceLineWithoutMappingOrBlankUsesTheNoticePurposes() {
+		Notice notice = ConsentFixtures.notice(NoticeStatus.PUBLISHED);
+		when(purposes.findCodesForServiceLine("HWC")).thenReturn(List.of());
+
+		assertThat(service.purposesFor(notice, "HWC")).extracting("purposeCode")
+				.containsExactly("P-REG", "P-REM", "P-RES");
+		assertThat(service.purposesFor(notice, "  ")).extracting("purposeCode")
+				.containsExactly("P-REG", "P-REM", "P-RES");
+		verify(purposes).findCodesForServiceLine("HWC");
+		verify(purposes, never()).findCodesForServiceLine("  ");
+	}
+
+	@Test
+	void findPublishedUsesTheServiceLinePurposes() {
+		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "hi"))
+				.thenReturn(Optional.of(ConsentFixtures.translation("hi", null)));
+		when(purposes.findCodesForServiceLine("MMU")).thenReturn(List.of("P-NCD"));
+		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(List.of("P-NCD")))
+				.thenReturn(List.of(ConsentFixtures.purpose("P-NCD", false, null, 3)));
+
+		assertThat(service.findPublished(ID, "hi", "MMU")).get().extracting(PublishedNotice::purposes)
+				.asList().extracting("purposeCode", "version").containsExactly(tuple("P-NCD", 3));
+	}
+
+	@Test
 	void languagesOfTheActiveNoticeWithAudioFlag() {
 		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(ID)).thenReturn(
 				List.of(ConsentFixtures.translation("en", "a.mp3"), ConsentFixtures.translation("hi", null)));
@@ -115,7 +158,7 @@ class NoticeServiceImplTest {
 	@Test
 	void noPublishedNoticeMeansNoLanguagesAndNotFound() {
 		assertThat(service.languages(NoticeContext.REVISIT, null)).isEmpty();
-		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REVISIT, "hi", null))
+		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REVISIT, "hi", null, null))
 				.isInstanceOf(ConsentApiException.class).extracting("errorCode").isEqualTo(ErrorCode.NOT_FOUND);
 	}
 
@@ -124,7 +167,7 @@ class NoticeServiceImplTest {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "en"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("en", "a.mp3")));
 
-		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "en", null);
+		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "en", null, null);
 
 		assertThat(notice.noticeVersionId()).isEqualTo(ID);
 		assertThat(notice.context()).isEqualTo("REGISTRATION");
@@ -147,13 +190,13 @@ class NoticeServiceImplTest {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "en"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("en", "a.mp3")));
 
-		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "hi", null).audioUrl()).isNull();
-		assertThat(service("").activeNotice(NoticeContext.REGISTRATION, "en", null).audioUrl()).isNull();
+		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "hi", null, null).audioUrl()).isNull();
+		assertThat(service("").activeNotice(NoticeContext.REGISTRATION, "en", null, null).audioUrl()).isNull();
 	}
 
 	@Test
 	void unknownLanguageIsNotFound() {
-		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REGISTRATION, "xx", null))
+		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REGISTRATION, "xx", null, null))
 				.isInstanceOf(ConsentApiException.class).extracting("errorCode").isEqualTo(ErrorCode.NOT_FOUND);
 	}
 
@@ -162,17 +205,17 @@ class NoticeServiceImplTest {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "hi"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("hi", null)));
 
-		PublishedNotice found = service.findPublished(ID, "hi").orElseThrow();
+		PublishedNotice found = service.findPublished(ID, "hi", null).orElseThrow();
 		assertThat(found.purposes()).extracting("purposeCode").containsExactly("P-REG", "P-REM", "P-RES");
-		assertThat(service.findPublished(ID, "xx")).isEmpty();
-		assertThat(service.findPublished(99L, "hi")).isEmpty();
+		assertThat(service.findPublished(ID, "xx", null)).isEmpty();
+		assertThat(service.findPublished(99L, "hi", null)).isEmpty();
 
 		Notice retired = ConsentFixtures.notice(NoticeStatus.RETIRED);
 		Notice deleted = ConsentFixtures.notice(NoticeStatus.PUBLISHED);
 		deleted.setDeleted(true);
 		when(notices.findById(ID)).thenReturn(Optional.of(retired), Optional.of(deleted));
-		assertThat(service.findPublished(ID, "hi")).isEmpty();
-		assertThat(service.findPublished(ID, "hi")).isEmpty();
+		assertThat(service.findPublished(ID, "hi", null)).isEmpty();
+		assertThat(service.findPublished(ID, "hi", null)).isEmpty();
 		assertThat(Set.of(NoticeStatus.values())).contains(NoticeStatus.DRAFT);
 	}
 
@@ -213,7 +256,7 @@ class NoticeServiceImplTest {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(PROJECT_NOTICE_ID, "hi"))
 				.thenReturn(Optional.of(projectTranslation("hi", null)));
 
-		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "hi", 3);
+		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "hi", 3, null);
 
 		assertThat(notice.noticeVersionId()).isEqualTo(PROJECT_NOTICE_ID);
 		assertThat(notice.purposes()).extracting("purposeCode").containsExactly("P-REG");
@@ -235,8 +278,8 @@ class NoticeServiceImplTest {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "hi"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("hi", null)));
 
-		assertThat(service.findPublished(PROJECT_NOTICE_ID, "hi")).isEmpty();
-		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3).noticeVersionId()).isEqualTo(ID);
+		assertThat(service.findPublished(PROJECT_NOTICE_ID, "hi", null)).isEmpty();
+		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3, null).noticeVersionId()).isEqualTo(ID);
 		verify(notices, never()).findFirstByContextAndProjectIdAndStatusAndDeletedFalseOrderByVersionNoDesc(
 				NoticeContext.REGISTRATION, 3, NoticeStatus.DRAFT);
 	}
@@ -248,9 +291,9 @@ class NoticeServiceImplTest {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "kn"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("kn", null)));
 
-		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "kn", 3).noticeVersionId()).isEqualTo(ID);
-		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "kn", 5).noticeVersionId()).isEqualTo(ID);
-		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REGISTRATION, "xx", 3))
+		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "kn", 3, null).noticeVersionId()).isEqualTo(ID);
+		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "kn", 5, null).noticeVersionId()).isEqualTo(ID);
+		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REGISTRATION, "xx", 3, null))
 				.isInstanceOf(ConsentApiException.class).extracting("errorCode").isEqualTo(ErrorCode.NOT_FOUND);
 	}
 
@@ -280,7 +323,7 @@ class NoticeServiceImplTest {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "hi"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("hi", null)));
 
-		assertThat(service.activeNotice(NoticeContext.REVISIT, "hi", null).grievance())
+		assertThat(service.activeNotice(NoticeContext.REVISIT, "hi", null, null).grievance())
 				.isEqualTo(new GrievanceContact(null, null, "g@example.org", null, null));
 	}
 

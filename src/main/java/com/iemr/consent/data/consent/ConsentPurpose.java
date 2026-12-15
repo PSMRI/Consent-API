@@ -66,6 +66,10 @@ public class ConsentPurpose extends AuditColumns {
 	@Column(name = "PurposeCode")
 	private String purposeCode;
 
+	/** The {@code cm_purpose} version shown when the decision was taken (feature 016); empty on older rows. */
+	@Column(name = "PurposeVersion")
+	private Integer purposeVersion;
+
 	@Enumerated(EnumType.STRING)
 	@Column(name = "Decision")
 	private Decision decision;

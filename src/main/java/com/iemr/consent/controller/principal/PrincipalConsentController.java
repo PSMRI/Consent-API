@@ -36,6 +36,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.iemr.consent.data.notice.NoticeContext;
+import com.iemr.consent.model.consent.ConsentPatterns;
 import com.iemr.consent.model.principal.PatientConsents;
 import com.iemr.consent.model.principal.PendingAction;
 import com.iemr.consent.model.principal.PreferenceRequest;
@@ -52,9 +53,12 @@ import com.iemr.consent.utils.idempotency.RequestHasher;
 import com.iemr.consent.utils.response.ApiResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 /**
  * A patient's consents in the preference centre (front-end APIs 8 – 11). Writes need an
@@ -92,8 +96,12 @@ public class PrincipalConsentController {
 	@GetMapping("/pending-actions")
 	public ApiResponse<List<PendingAction>> pendingActions(@PathVariable @Positive Long benRegId,
 			@RequestParam(defaultValue = "REGISTRATION") NoticeContext context,
-			@RequestParam(required = false) @Positive Integer projectId, HttpServletRequest request) {
-		List<PendingAction> actions = pendingActionService.pending(benRegId, context, projectId);
+			@RequestParam(required = false) @Positive Integer projectId,
+			@Parameter(description = "Service line (e.g. MMU, TM): its purposes as mapped in Admin-UI")
+			@RequestParam(required = false) @Size(max = 30) @Pattern(regexp = ConsentPatterns.CODE)
+			String serviceLine,
+			HttpServletRequest request) {
+		List<PendingAction> actions = pendingActionService.pending(benRegId, context, projectId, serviceLine);
 		return ApiResponse.ok(actions, TraceIdFilter.currentTraceId(request), clock);
 	}
 

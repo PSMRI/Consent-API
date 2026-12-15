@@ -50,8 +50,9 @@ import jakarta.servlet.http.HttpServletResponse;
  * <p>The credential is chosen in Common-API's {@code JwtUserIdValidationFilter} order, and only
  * the first one found is used (clarification 2):</p>
  * <ol>
- * <li>{@code Jwttoken} cookie, 2. {@code JwtToken} header (web; an {@code Authorization} header
- * sent with them must also be a live session, as in Common-API's interceptor);</li>
+ * <li>{@code Jwttoken} cookie, 2. {@code JwtToken} header. From a web client an {@code Authorization}
+ * header sent with them must also be a live session, as in Common-API's interceptor; from a mobile
+ * client the JWT alone is enough and {@code Authorization} is ignored, as in FLW-API;</li>
  * <li>mobile: {@code User-Agent} containing {@code okhttp} or {@code java/} plus an
  * {@code Authorization} session key.</li>
  * </ol>
@@ -123,14 +124,17 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 		if (jwt == null) {
 			jwt = request.getHeader(JWT_HEADER);
 		}
+		boolean mobile = isMobileClient(request.getHeader(HttpHeaders.USER_AGENT));
 		if (jwt != null) {
 			AuthenticatedUser user = jwtValidator.validate(jwt);
-			if (authorization != null) {
+			// Web (Common-API rule): a sent session key must also be live. Mobile (FLW-API rule): the
+			// JWT alone is enough; an offline-first app keeps a session key long after Redis drops it.
+			if (authorization != null && !mobile) {
 				sessionValidator.validate(authorization, clientIp(request), ClientType.WEB);
 			}
 			return user;
 		}
-		if (authorization != null && isMobileClient(request.getHeader(HttpHeaders.USER_AGENT))) {
+		if (authorization != null && mobile) {
 			return sessionValidator.validate(authorization, clientIp(request), ClientType.MOBILE);
 		}
 		throw new AuthenticationException(ErrorCode.UNAUTHENTICATED);
