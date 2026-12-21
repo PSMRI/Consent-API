@@ -87,7 +87,7 @@ class EntityMappingTest {
 							"Recipients",
 					"WithdrawalInfo", "GrievanceInfo", "TextHash", "AudioRef",
 							"HelplineScript", "Declaration",
-					"RepresentativeDeclaration", "MachineTranslated", "SourceVersion", "TextHashVersion",
+					"RepresentativeDeclaration", "TextHashVersion",
 					"DeclarationAudioRef", "RepresentativeDeclarationAudioRef", "AudioSHA256",
 					"DeclarationAudioSHA256", "RepresentativeDeclarationAudioSHA256"),
 			NoticePurpose.class, List.of("cm_notice_purpose", "NoticeVersionID", "PurposeCode",

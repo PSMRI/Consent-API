@@ -115,12 +115,4 @@ public class NoticeTranslation extends AuditColumns {
 	/** Guardian / representative declaration; {@code null} = use {@link #declaration}. */
 	@Column(name = "RepresentativeDeclaration")
 	private String representativeDeclaration;
-
-	/** {@code true} when the text was produced by machine translation of the English version (feature 006). */
-	@Column(name = "MachineTranslated")
-	private boolean machineTranslated;
-
-	/** For machine translations: the English version number they came from; otherwise {@code null}. */
-	@Column(name = "SourceVersion")
-	private Integer sourceVersion;
 }

@@ -22,19 +22,13 @@
 
 package com.iemr.consent.model.notice.admin;
 
-import java.util.List;
-
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
-
 /**
  * Publishing options (A8, feature 006).
  *
  * @param requireReconsent {@code true} publishes a material version, so earlier consents need re-consent (C14);
- *                         {@code null} = {@code false}
- * @param translateTo      languages to machine-translate into; {@code null} = none, "en" is ignored
+ *                         {@code null} = {@code false}. Every language saved for the draft is published as saved
+ *                         (feature 018); there is no machine translation, and an old client's {@code translateTo}
+ *                         is ignored.
  */
-public record PublishRequest(Boolean requireReconsent,
-		@Size(max = 23) List<@NotNull @Pattern(regexp = "^[a-z]{2,3}$") String> translateTo) {
+public record PublishRequest(Boolean requireReconsent) {
 }

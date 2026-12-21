@@ -162,7 +162,7 @@ class NoticeAuthoringServiceImplTest {
 
 	@Test
 	void publishIsDelegated() {
-		PublishRequest request = new PublishRequest(true, List.of());
+		PublishRequest request = new PublishRequest(true);
 		when(publisher.publish(PROJECT, NoticeContext.REVISIT, request, KEY, HASH, ConsentFixtures.WORKER, "ip"))
 				.thenReturn(entry);
 		assertThat(service.publish(PROJECT, NoticeContext.REVISIT, request, KEY, HASH, ConsentFixtures.WORKER, "ip"))
@@ -207,7 +207,6 @@ class NoticeAuthoringServiceImplTest {
 		assertThat(text.getBody()).isEqualTo("New body");
 		assertThat(text.getDeclaration()).isEqualTo("I agree");
 		assertThat(text.getRepresentativeDeclaration()).isEqualTo("On behalf");
-		assertThat(text.isMachineTranslated()).isFalse();
 		assertThat(text.getTextHash()).isEqualTo(NoticeTextHash.of(text)).hasSize(64);
 		assertThat(text.getTextHashVersion()).as("feature 018: version 2 hash").isEqualTo(2);
 		ArgumentCaptor<NoticeRequest> request = ArgumentCaptor.forClass(NoticeRequest.class);
@@ -240,6 +239,105 @@ class NoticeAuthoringServiceImplTest {
 		verify(notices, never()).findFirstByContextAndProjectIdIsNullAndStatusAndDeletedFalseOrderByVersionNoDesc(
 				any(), any());
 		assertThat(savedText().getLanguageName()).isEqualTo("English");
+	}
+
+	@Test
+	@SuppressWarnings("unchecked")
+	void aNextDraftCopiesTheOtherLanguagesAndUnchangedEnglishRecordings() {
+		when(notices.findFirstByProjectIdAndContextAndDeletedFalseOrderByVersionNoDesc(PROJECT,
+				NoticeContext.REGISTRATION)).thenReturn(Optional.of(notice(41, 2, NoticeStatus.PUBLISHED)));
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(41L)).thenReturn(List.of());
+		NoticeTranslation english = text(41, "en", "I agree");
+		english.setBody("Old body");
+		english.setAudioRef("41/en-message.mp3");
+		english.setAudioSha256("a1");
+		english.setDeclarationAudioRef("41/en-declaration.mp3");
+		english.setDeclarationAudioSha256("d1");
+		english.setRepresentativeDeclaration("On behalf");
+		english.setRepresentativeDeclarationAudioRef("41/en-guardian.mp3");
+		english.setRepresentativeDeclarationAudioSha256("g1");
+		NoticeTranslation tamil = text(41, "ta", "Tamil declaration");
+		tamil.setDataItems("Items ta");
+		tamil.setRetention("Retention ta");
+		tamil.setRecipients("Recipients ta");
+		tamil.setWithdrawalInfo("Withdraw ta");
+		tamil.setGrievanceInfo("Grievance ta");
+		tamil.setRepresentativeDeclaration("Guardian ta");
+		tamil.setHelplineScript("Helpline ta");
+		tamil.setAudioRef("41/ta-message.mp3");
+		tamil.setAudioSha256("a2");
+		tamil.setDeclarationAudioRef("41/ta-declaration.mp3");
+		tamil.setDeclarationAudioSha256("d2");
+		tamil.setRepresentativeDeclarationAudioRef("41/ta-guardian.mp3");
+		tamil.setRepresentativeDeclarationAudioSha256("g2");
+		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(41L))
+				.thenReturn(List.of(english, tamil));
+
+		save(draft("I agree"));
+
+		NoticeTranslation newEnglish = savedText();
+		assertThat(newEnglish.getNoticeVersionId()).isEqualTo(77L);
+		assertThat(newEnglish.getAudioRef()).as("body changed: its recording is dropped").isNull();
+		assertThat(newEnglish.getAudioSha256()).isNull();
+		assertThat(newEnglish.getDeclarationAudioRef()).isEqualTo("41/en-declaration.mp3");
+		assertThat(newEnglish.getDeclarationAudioSha256()).isEqualTo("d1");
+		assertThat(newEnglish.getRepresentativeDeclarationAudioRef()).isEqualTo("41/en-guardian.mp3");
+		assertThat(newEnglish.getRepresentativeDeclarationAudioSha256()).isEqualTo("g1");
+		ArgumentCaptor<List<NoticeTranslation>> copies = ArgumentCaptor.forClass(List.class);
+		verify(translations).saveAll(copies.capture());
+		assertThat(copies.getValue()).hasSize(1);
+		NoticeTranslation copy = copies.getValue().get(0);
+		assertThat(copy).isNotSameAs(tamil);
+		assertThat(copy.getTranslationId()).isNull();
+		assertThat(copy.getNoticeVersionId()).isEqualTo(77L);
+		assertThat(copy).extracting(NoticeTranslation::getLanguageCode, NoticeTranslation::getLanguageName,
+				NoticeTranslation::getBody, NoticeTranslation::getDataItems, NoticeTranslation::getRetention,
+				NoticeTranslation::getRecipients, NoticeTranslation::getWithdrawalInfo,
+				NoticeTranslation::getGrievanceInfo, NoticeTranslation::getDeclaration,
+				NoticeTranslation::getRepresentativeDeclaration, NoticeTranslation::getHelplineScript)
+				.containsExactly("ta", "ta", "Body ta", "Items ta", "Retention ta", "Recipients ta", "Withdraw ta",
+						"Grievance ta", "Tamil declaration", "Guardian ta", "Helpline ta");
+		assertThat(copy).extracting(NoticeTranslation::getAudioRef, NoticeTranslation::getAudioSha256,
+				NoticeTranslation::getDeclarationAudioRef, NoticeTranslation::getDeclarationAudioSha256,
+				NoticeTranslation::getRepresentativeDeclarationAudioRef,
+				NoticeTranslation::getRepresentativeDeclarationAudioSha256)
+				.containsExactly("41/ta-message.mp3", "a2", "41/ta-declaration.mp3", "d2", "41/ta-guardian.mp3", "g2");
+		assertThat(copy.getCreatedBy()).isEqualTo(ConsentFixtures.WORKER.auditName());
+		assertThat(copy.getTextHash()).isNotBlank();
+		assertThat(copy.getTextHashVersion()).isEqualTo(NoticeTextHash.VERSION);
+	}
+
+	@Test
+	void aNextDraftDropsEnglishRecordingsWhoseTextChanged() {
+		when(notices.findFirstByProjectIdAndContextAndDeletedFalseOrderByVersionNoDesc(PROJECT,
+				NoticeContext.REGISTRATION)).thenReturn(Optional.of(notice(41, 2, NoticeStatus.PUBLISHED)));
+		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(41L)).thenReturn(List.of());
+		NoticeTranslation english = text(41, "en", "Old declaration");
+		english.setBody("New body");
+		english.setAudioRef("41/en-message.mp3");
+		english.setDeclarationAudioRef("41/en-declaration.mp3");
+		english.setRepresentativeDeclaration("Old guardian");
+		english.setRepresentativeDeclarationAudioRef("41/en-guardian.mp3");
+		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(41L)).thenReturn(List.of(english));
+
+		save(draft("I agree"));
+
+		NoticeTranslation newEnglish = savedText();
+		assertThat(newEnglish.getAudioRef()).isEqualTo("41/en-message.mp3");
+		assertThat(newEnglish.getDeclarationAudioRef()).isNull();
+		assertThat(newEnglish.getRepresentativeDeclarationAudioRef()).isNull();
+		verify(translations).saveAll(List.of());
+	}
+
+	@Test
+	void anExistingDraftCopiesNoLanguages() {
+		when(notices.findFirstByProjectIdAndContextAndStatusAndDeletedFalse(PROJECT, NoticeContext.REGISTRATION,
+				NoticeStatus.DRAFT)).thenReturn(Optional.of(notice(50, 3, NoticeStatus.DRAFT)));
+
+		save(draft("I agree"));
+
+		verify(translations, never()).findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(anyLong());
+		verify(translations, never()).saveAll(any());
 	}
 
 	@Test
