@@ -39,20 +39,25 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import com.iemr.consent.data.notice.Language;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.data.notice.NoticePurpose;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.data.notice.Purpose;
+import com.iemr.consent.data.notice.PurposeTranslation;
 import com.iemr.consent.model.notice.ActiveNotice;
 import com.iemr.consent.model.notice.GrievanceContact;
+import com.iemr.consent.model.notice.LanguageView;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.NoticePurposeView;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.repository.notice.PurposeRepository;
+import com.iemr.consent.repository.notice.PurposeTranslationRepository;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.exception.ConsentApiException;
@@ -70,6 +75,10 @@ class NoticeServiceImplTest {
 
 	private PurposeRepository purposes;
 
+	private LanguageRepository languages;
+
+	private PurposeTranslationRepository purposeNames;
+
 	private NoticeServiceImpl service;
 
 	@BeforeEach
@@ -78,6 +87,11 @@ class NoticeServiceImplTest {
 		translations = mock(NoticeTranslationRepository.class);
 		links = mock(NoticePurposeRepository.class);
 		purposes = mock(PurposeRepository.class);
+		languages = mock(LanguageRepository.class);
+		purposeNames = mock(PurposeTranslationRepository.class);
+		when(languages.findByActiveTrueAndDeletedFalseOrderByDisplayRankAsc()).thenReturn(List.of(
+				language("en", "English", "English", "LTR", true, 1), language("hi", "Hindi", "हिन्दी", "LTR", true, 2),
+				language("ur", "Urdu", "اردو", "RTL", false, 23)));
 		service = service("https://audio/");
 		Notice notice = ConsentFixtures.notice(NoticeStatus.PUBLISHED);
 		when(notices.findFirstByContextAndProjectIdIsNullAndStatusAndDeletedFalseOrderByVersionNoDesc(NoticeContext.REGISTRATION,
@@ -92,8 +106,22 @@ class NoticeServiceImplTest {
 	}
 
 	private NoticeServiceImpl service(String audioBase) {
-		return new NoticeServiceImpl(notices, translations, links, purposes,
+		return new NoticeServiceImpl(notices, translations, links, purposes, languages, purposeNames,
 				TestFixtures.consentProperties(1048576L, TestFixtures.STORAGE_DIR, audioBase));
+	}
+
+	private static Language language(String code, String name, String nativeName, String direction,
+			boolean mandatory, int rank) {
+		Language l = new Language();
+		l.setLanguageCode(code);
+		l.setLanguageName(name);
+		l.setNativeName(nativeName);
+		l.setScript("script-" + code);
+		l.setTextDirection(direction);
+		l.setMandatory(mandatory);
+		l.setDisplayRank(rank);
+		l.setActive(true);
+		return l;
 	}
 
 	private static NoticePurpose link(String code, int rank) {
@@ -152,7 +180,8 @@ class NoticeServiceImplTest {
 				List.of(ConsentFixtures.translation("en", "a.mp3"), ConsentFixtures.translation("hi", null)));
 
 		assertThat(service.languages(NoticeContext.REGISTRATION, null)).containsExactly(
-				new NoticeLanguage("en", "name-en", true), new NoticeLanguage("hi", "name-hi", false));
+				new NoticeLanguage("en", "name-en", true, "English", "LTR"),
+				new NoticeLanguage("hi", "name-hi", false, "हिन्दी", "LTR"));
 	}
 
 	@Test
@@ -181,6 +210,69 @@ class NoticeServiceImplTest {
 		assertThat(notice.declaration()).isNull();
 		assertThat(notice.representativeDeclaration()).isNull();
 		assertThat(notice.grievance()).as("no grievance_* column set").isNull();
+		assertThat(notice.declarationAudioUrl()).isNull();
+		assertThat(notice.representativeDeclarationAudioUrl()).isNull();
+		assertThat(notice.textDirection()).isEqualTo("LTR");
+		assertThat(notice.purposes().get(0).name()).isEqualTo("name P-REG");
+		verify(purposeNames, never()).findByPurposeIdInAndLanguageCodeAndDeletedFalse(any(), any());
+	}
+
+	@Test
+	@DisplayName("018: declaration recordings, text direction and purpose names in the notice language")
+	void languageDetailsOfTheNotice() {
+		NoticeTranslation urdu = ConsentFixtures.translation("ur", "ur/msg.mp3");
+		urdu.setDeclarationAudioRef("ur/decl.mp3");
+		urdu.setRepresentativeDeclarationAudioRef("ur/guardian.mp3");
+		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "ur")).thenReturn(Optional.of(urdu));
+		Purpose reg = ConsentFixtures.purpose("P-REG", true, null, 1);
+		reg.setPurposeId(1L);
+		Purpose rem = ConsentFixtures.purpose("P-REM", false, 365, 2);
+		rem.setPurposeId(9L);
+		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenReturn(List.of(reg, rem));
+		PurposeTranslation regUr = new PurposeTranslation();
+		regUr.setPurposeId(1L);
+		regUr.setName("رجسٹریشن");
+		regUr.setDescription("ریکارڈ");
+		PurposeTranslation duplicate = new PurposeTranslation();
+		duplicate.setPurposeId(1L);
+		duplicate.setName("other");
+		when(purposeNames.findByPurposeIdInAndLanguageCodeAndDeletedFalse(List.of(1L, 9L), "ur"))
+				.thenReturn(List.of(regUr, duplicate));
+
+		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "ur", null);
+
+		assertThat(notice.audioUrl()).isEqualTo("https://audio/ur/msg.mp3");
+		assertThat(notice.declarationAudioUrl()).isEqualTo("https://audio/ur/decl.mp3");
+		assertThat(notice.representativeDeclarationAudioUrl()).isEqualTo("https://audio/ur/guardian.mp3");
+		assertThat(notice.textDirection()).isEqualTo("RTL");
+		assertThat(notice.purposes().get(0)).isEqualTo(new NoticePurposeView("P-REG", "رجسٹریشن", "ریکارڈ", true,
+				false, null));
+		assertThat(notice.purposes().get(1).name()).as("not translated: English").isEqualTo("name P-REM");
+		assertThat(notice.purposes().get(1).description()).isEqualTo("desc P-REM");
+	}
+
+	@Test
+	@DisplayName("018: a language missing from cm_language is LTR; a notice without purposes reads no names")
+	void languageNotInTheMasterAndNoPurposes() {
+		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "kn"))
+				.thenReturn(Optional.of(ConsentFixtures.translation("kn", null)));
+		when(links.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(ID)).thenReturn(List.of());
+		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenReturn(List.of());
+
+		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "kn", null);
+
+		assertThat(notice.textDirection()).isEqualTo("LTR");
+		assertThat(notice.purposes()).isEmpty();
+		verify(purposeNames, never()).findByPurposeIdInAndLanguageCodeAndDeletedFalse(any(), any());
+	}
+
+	@Test
+	@DisplayName("018, API 23: the active languages in display order")
+	void languageMasterListsTheActiveLanguages() {
+		assertThat(service.languageMaster()).containsExactly(
+				new LanguageView("en", "English", "English", "script-en", "LTR", true, 1),
+				new LanguageView("hi", "Hindi", "हिन्दी", "script-hi", "LTR", true, 2),
+				new LanguageView("ur", "Urdu", "اردو", "script-ur", "RTL", false, 23));
 	}
 
 	@Test
@@ -337,8 +429,9 @@ class NoticeServiceImplTest {
 				List.of(projectTranslation("en", "p.mp3"), projectTranslation("hi", null)));
 
 		assertThat(service.languages(NoticeContext.REGISTRATION, 3)).containsExactly(
-				new NoticeLanguage("en", "project-en", true), new NoticeLanguage("hi", "project-hi", false),
-				new NoticeLanguage("kn", "name-kn", false));
+				new NoticeLanguage("en", "project-en", true, "English", "LTR"),
+				new NoticeLanguage("hi", "project-hi", false, "हिन्दी", "LTR"),
+				new NoticeLanguage("kn", "name-kn", false, "name-kn", "LTR"));
 		assertThat(service.languages(NoticeContext.REGISTRATION, 5)).extracting("languageCode")
 				.containsExactly("en", "kn");
 	}

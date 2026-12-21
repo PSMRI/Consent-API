@@ -77,8 +77,33 @@ public class NoticeTranslation extends AuditColumns {
 	@Column(name = "TextHash")
 	private String textHash;
 
+	/**
+	 * How {@link #textHash} was computed (feature 018): 1 = the six notice sections (older rows), 2 = also the
+	 * patient declaration and the guardian message.
+	 */
+	@Column(name = "TextHashVersion")
+	private int textHashVersion = 1;
+
+	/** Recording of the consent message, relative to {@code consent.notice.audio-base-url}. */
 	@Column(name = "AudioRef")
 	private String audioRef;
+
+	/** Recording of the patient declaration (feature 018). */
+	@Column(name = "DeclarationAudioRef")
+	private String declarationAudioRef;
+
+	/** Recording of the guardian message (feature 018). */
+	@Column(name = "RepresentativeDeclarationAudioRef")
+	private String representativeDeclarationAudioRef;
+
+	@Column(name = "AudioSHA256")
+	private String audioSha256;
+
+	@Column(name = "DeclarationAudioSHA256")
+	private String declarationAudioSha256;
+
+	@Column(name = "RepresentativeDeclarationAudioSHA256")
+	private String representativeDeclarationAudioSha256;
 
 	@Column(name = "HelplineScript")
 	private String helplineScript;

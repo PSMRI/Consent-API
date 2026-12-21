@@ -66,34 +66,39 @@ class NoticeControllerTest {
 
 	@Test
 	void languages() throws Exception {
-		when(service.languages(NoticeContext.REGISTRATION, null)).thenReturn(List.of(new NoticeLanguage("hi", "हिन्दी", true)));
+		when(service.languages(NoticeContext.REGISTRATION, null)).thenReturn(List.of(new NoticeLanguage("hi", "Hindi", true, "हिन्दी", "LTR")));
 
 		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION"))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.statusCode").value(200))
 				.andExpect(jsonPath("$.data[0].languageCode").value("hi"))
-				.andExpect(jsonPath("$.data[0].hasAudio").value(true));
+				.andExpect(jsonPath("$.data[0].hasAudio").value(true))
+				.andExpect(jsonPath("$.data[0].nativeName").value("हिन्दी"))
+				.andExpect(jsonPath("$.data[0].textDirection").value("LTR"));
 	}
 
 	@Test
 	void activeNotice() throws Exception {
-		when(service.activeNotice(NoticeContext.REVISIT, "hi", null, null)).thenReturn(new ActiveNotice(11L, "hi", "REVISIT",
-				"b", "h", null, "d", "r", "rc", "w", "g", List.of(), null, null, null));
+		when(service.activeNotice(NoticeContext.REVISIT, "hi", null)).thenReturn(new ActiveNotice(11L, "hi", "REVISIT",
+				"b", "h", null, "d", "r", "rc", "w", "g", List.of(), null, null, null, null, null, "LTR"));
 
 		mvc.perform(get("/consent/v1/notices/active").param("context", "REVISIT").param("lang", "hi"))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.success").value(true))
 				.andExpect(jsonPath("$.data.noticeVersionId").value(11))
 				.andExpect(jsonPath("$.data.declaration").doesNotExist())
 				.andExpect(jsonPath("$.data.representativeDeclaration").doesNotExist())
-				.andExpect(jsonPath("$.data.grievance").value(nullValue()));
+				.andExpect(jsonPath("$.data.grievance").value(nullValue()))
+				.andExpect(jsonPath("$.data.declarationAudioUrl").value(nullValue()))
+				.andExpect(jsonPath("$.data.textDirection").value("LTR"));
 	}
 
 	@Test
 	@DisplayName("US1: projectId is passed through to both endpoints, with the new notice fields")
 	void projectIdIsPassedThrough() throws Exception {
-		when(service.languages(NoticeContext.REGISTRATION, 3)).thenReturn(List.of(new NoticeLanguage("hi", "h", false)));
-		when(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3, "MMU")).thenReturn(new ActiveNotice(77L, "hi",
+		when(service.languages(NoticeContext.REGISTRATION, 3)).thenReturn(List.of(new NoticeLanguage("hi", "h", false, "h", "LTR")));
+		when(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3)).thenReturn(new ActiveNotice(77L, "hi",
 				"REGISTRATION", "b", "h", null, "d", "r", "rc", "w", "g", List.of(), "I agree", "We agree",
-				new GrievanceContact("Officer", "1800", "g@example.org", "Office", "10-5")));
+				new GrievanceContact("Officer", "1800", "g@example.org", "Office", "10-5"), "https://a/d.mp3",
+				"https://a/g.mp3", "RTL"));
 
 		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION")
 				.param("projectId", "3")).andExpect(status().isOk()).andExpect(jsonPath("$.data[0].languageCode").value("hi"));
@@ -103,7 +108,10 @@ class NoticeControllerTest {
 				.andExpect(jsonPath("$.data.declaration").value("I agree"))
 				.andExpect(jsonPath("$.data.representativeDeclaration").value("We agree"))
 				.andExpect(jsonPath("$.data.grievance.officerName").value("Officer"))
-				.andExpect(jsonPath("$.data.grievance.officeHours").value("10-5"));
+				.andExpect(jsonPath("$.data.grievance.officeHours").value("10-5"))
+				.andExpect(jsonPath("$.data.declarationAudioUrl").value("https://a/d.mp3"))
+				.andExpect(jsonPath("$.data.representativeDeclarationAudioUrl").value("https://a/g.mp3"))
+				.andExpect(jsonPath("$.data.textDirection").value("RTL"));
 	}
 
 	@Test

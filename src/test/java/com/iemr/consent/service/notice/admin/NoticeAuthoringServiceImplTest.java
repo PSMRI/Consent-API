@@ -133,7 +133,7 @@ class NoticeAuthoringServiceImplTest {
 			return n;
 		});
 		when(noticeService.languages(any(), isNull()))
-				.thenReturn(List.of(new NoticeLanguage("en", "English (India)", true)));
+				.thenReturn(List.of(new NoticeLanguage("en", "English (India)", true, "English", "LTR")));
 		when(mapper.english(PROJECT, NoticeContext.REGISTRATION)).thenReturn(entry);
 	}
 
@@ -209,6 +209,7 @@ class NoticeAuthoringServiceImplTest {
 		assertThat(text.getRepresentativeDeclaration()).isEqualTo("On behalf");
 		assertThat(text.isMachineTranslated()).isFalse();
 		assertThat(text.getTextHash()).isEqualTo(NoticeTextHash.of(text)).hasSize(64);
+		assertThat(text.getTextHashVersion()).as("feature 018: version 2 hash").isEqualTo(2);
 		ArgumentCaptor<NoticeRequest> request = ArgumentCaptor.forClass(NoticeRequest.class);
 		verify(requests).save(request.capture());
 		assertThat(request.getValue().getAction()).isEqualTo(NoticeRequestAction.DRAFT);
@@ -226,7 +227,7 @@ class NoticeAuthoringServiceImplTest {
 		when(notices.findFirstByProjectIdAndContextAndDeletedFalseOrderByVersionNoDesc(PROJECT,
 				NoticeContext.REGISTRATION)).thenReturn(Optional.of(notice(41, 2, NoticeStatus.PUBLISHED)));
 		when(purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(41L)).thenReturn(List.of());
-		when(noticeService.languages(any(), isNull())).thenReturn(List.of(new NoticeLanguage("hi", "Hindi", true)));
+		when(noticeService.languages(any(), isNull())).thenReturn(List.of(new NoticeLanguage("hi", "Hindi", true, "Hindi", "LTR")));
 
 		save(new DraftRequest("en", "Body", null, null, null, null, null, null, null, null));
 

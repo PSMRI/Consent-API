@@ -33,20 +33,20 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.iemr.consent.data.notice.Language;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.data.notice.NoticeRequest;
 import com.iemr.consent.data.notice.NoticeRequestAction;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
-import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.admin.MessageEntry;
 import com.iemr.consent.model.notice.admin.PublishRequest;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeRequestRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.service.audit.AuditLogService;
-import com.iemr.consent.service.notice.NoticeService;
 import com.iemr.consent.service.notice.translate.NoticeTranslator;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 import com.iemr.consent.utils.exception.ConsentApiException;
@@ -61,6 +61,11 @@ import jakarta.persistence.EntityManager;
  * previous version is retired, and the publish is audited and recorded for replay. Any refusal or failure changes
  * nothing. {@code requireReconsent} only marks the version material: re-consent is derived from it (C14); no consent
  * row is written.
+ * <p>
+ * Feature 018: languages whose text was saved from Admin-UI (Admin-API) are published as saved; each must have its
+ * message and patient declaration. Machine translation covers only requested languages without a row, so it is needed
+ * only for those. Before publishing, every row of the draft gets the version 2 {@link NoticeTextHash}. Requested
+ * languages must be active in {@code cm_language}, which also gives the names of translated rows.
  */
 @Service
 public class NoticePublisher {
@@ -73,7 +78,7 @@ public class NoticePublisher {
 
 	private final NoticeRequestRepository requests;
 
-	private final NoticeService noticeService;
+	private final LanguageRepository languageMaster;
 
 	private final NoticeTranslator translator;
 
@@ -86,12 +91,13 @@ public class NoticePublisher {
 	private final Clock clock;
 
 	public NoticePublisher(NoticeRepository notices, NoticeTranslationRepository translations,
-			NoticeRequestRepository requests, NoticeService noticeService, NoticeTranslator translator,
-			NoticeEntryMapper mapper, AuditLogService auditLog, EntityManager entityManager, Clock clock) {
+			NoticeRequestRepository requests, LanguageRepository languageMaster,
+			NoticeTranslator translator, NoticeEntryMapper mapper, AuditLogService auditLog,
+			EntityManager entityManager, Clock clock) {
 		this.notices = notices;
 		this.translations = translations;
 		this.requests = requests;
-		this.noticeService = noticeService;
+		this.languageMaster = languageMaster;
 		this.translator = translator;
 		this.mapper = mapper;
 		this.auditLog = auditLog;
@@ -111,39 +117,74 @@ public class NoticePublisher {
 		}
 		Notice draft = notices.findFirstByProjectIdAndContextAndStatusAndDeletedFalse(projectId, context,
 				NoticeStatus.DRAFT).orElseThrow(() -> refused("Save the message before publishing"));
-		NoticeTranslation english = translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(
-				draft.getNoticeVersionId(), NoticeEntryMapper.ENGLISH)
-				.orElseThrow(() -> refused("Save the message before publishing"));
-		if (english.getDeclaration() == null || english.getDeclaration().isBlank()) {
-			throw refused("Enter the patient declaration");
-		}
-		Set<String> languages = languages(request.translateTo());
-		Map<String, String> names = centralLanguages(context);
-		if (!languages.isEmpty() && !translator.isConfigured()) {
-			throw refused(NOT_CONFIGURED);
-		}
-		for (String language : languages) {
+		List<NoticeTranslation> rows = translations
+				.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(draft.getNoticeVersionId());
+		NoticeTranslation english = checkTexts(rows);
+		Set<String> requested = languages(request.translateTo());
+		Map<String, String> names = activeLanguages();
+		for (String language : requested) {
 			if (!names.containsKey(language)) {
 				throw refused("Unknown language " + language);
 			}
 		}
-		Map<String, Map<String, String>> translated = translateAll(fields(english), languages);
+		Set<String> saved = new LinkedHashSet<>();
+		rows.forEach(t -> saved.add(t.getLanguageCode()));
+		Set<String> toTranslate = new LinkedHashSet<>(requested);
+		toTranslate.removeAll(saved);
+		if (!toTranslate.isEmpty() && !translator.isConfigured()) {
+			throw refused(NOT_CONFIGURED);
+		}
+		Map<String, Map<String, String>> translated = translateAll(fields(english), toTranslate);
 
 		boolean material = Boolean.TRUE.equals(request.requireReconsent());
 		Instant now = clock.instant();
+		rehash(rows, user);
 		if (notices.publishDraft(draft.getNoticeVersionId(), user.auditName(), now, material) == 0) {
 			throw new ConsentApiException(ErrorCode.STALE_VERSION);
 		}
 		translated.forEach((language, text) -> translations
 				.save(translation(draft, language, names.get(language), text, user)));
+		Set<String> published = new LinkedHashSet<>();
+		published.add(NoticeEntryMapper.ENGLISH);
+		published.addAll(saved);
+		published.addAll(translated.keySet());
 		notices.retireOthers(projectId, context, draft.getNoticeVersionId(), user.auditName());
-		auditLog.append(AuditLogService.NOTICE_PUBLISHED, null, null, summary(draft, languages, material),
+		auditLog.append(AuditLogService.NOTICE_PUBLISHED, null, null, summary(draft, published, material),
 				"PUBLISHED", user.userId(), sourceIp);
 		requests.save(NoticeAuthoringServiceImpl.record(user, requestKey, requestHash,
 				NoticeRequestAction.PUBLISH, draft.getNoticeVersionId()));
 		entityManager.flush();
 		entityManager.refresh(draft);
 		return mapper.english(projectId, context);
+	}
+
+	/**
+	 * The English row, after checking it has a declaration and every other saved language its message and patient
+	 * declaration (feature 018).
+	 */
+	private static NoticeTranslation checkTexts(List<NoticeTranslation> rows) {
+		NoticeTranslation english = rows.stream()
+				.filter(t -> NoticeEntryMapper.ENGLISH.equals(t.getLanguageCode())).findFirst()
+				.orElseThrow(() -> refused("Save the message before publishing"));
+		if (isBlank(english.getDeclaration())) {
+			throw refused("Enter the patient declaration");
+		}
+		for (NoticeTranslation row : rows) {
+			if (row != english && (isBlank(row.getBody()) || isBlank(row.getDeclaration()))) {
+				throw refused("Enter the message and the patient declaration in "
+						+ row.getLanguageCode());
+			}
+		}
+		return english;
+	}
+
+	/** Every saved language of the draft gets the version 2 hash of its final text (feature 018). */
+	private void rehash(List<NoticeTranslation> rows, AuthenticatedUser user) {
+		for (NoticeTranslation row : rows) {
+			NoticeTextHash.apply(row);
+			row.setModifiedBy(user.auditName());
+		}
+		translations.saveAll(rows);
 	}
 
 	private static Set<String> languages(List<String> translateTo) {
@@ -154,13 +195,17 @@ public class NoticePublisher {
 		return languages;
 	}
 
-	/** Language code to name from the central notice of the context (API 2's list). */
-	private Map<String, String> centralLanguages(NoticeContext context) {
+	/** Language code to English name of every active language ({@code cm_language}, feature 018). */
+	private Map<String, String> activeLanguages() {
 		Map<String, String> names = new LinkedHashMap<>();
-		for (NoticeLanguage l : noticeService.languages(context, null)) {
-			names.put(l.languageCode(), l.languageName());
+		for (Language l : languageMaster.findByActiveTrueAndDeletedFalseOrderByDisplayRankAsc()) {
+			names.put(l.getLanguageCode(), l.getLanguageName());
 		}
 		return names;
+	}
+
+	private static boolean isBlank(String value) {
+		return value == null || value.isBlank();
 	}
 
 	/** Translates every language first; any failure, including a time-out, publishes nothing (FR-007). */
@@ -214,14 +259,13 @@ public class NoticePublisher {
 		t.setRepresentativeDeclaration(text.get("representativeDeclaration"));
 		t.setMachineTranslated(true);
 		t.setSourceVersion(draft.getVersionNo());
-		t.setTextHash(NoticeTextHash.of(t));
+		NoticeTextHash.apply(t);
 		t.setCreatedBy(user.auditName());
 		return t;
 	}
 
 	private static String summary(Notice draft, Set<String> languages, boolean material) {
-		StringBuilder langs = new StringBuilder(NoticeEntryMapper.ENGLISH);
-		languages.forEach(l -> langs.append(',').append(l));
+		String langs = String.join(",", languages);
 		return "notice:" + draft.getNoticeVersionId() + ";project:" + draft.getProjectId() + ";context:"
 				+ draft.getContext() + ";v:" + draft.getVersionNo() + ";langs:" + langs
 				+ ";material:" + material;

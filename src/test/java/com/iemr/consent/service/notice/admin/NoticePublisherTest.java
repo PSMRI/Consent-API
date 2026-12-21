@@ -47,23 +47,24 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
+import com.iemr.consent.data.notice.Language;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.data.notice.NoticeRequest;
 import com.iemr.consent.data.notice.NoticeRequestAction;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
-import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.admin.MessageEntry;
 import com.iemr.consent.model.notice.admin.PublishRequest;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeRequestRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.service.audit.AuditLogService;
-import com.iemr.consent.service.notice.NoticeService;
 import com.iemr.consent.service.notice.translate.NoticeTranslator;
 import com.iemr.consent.service.notice.translate.TranslationException;
 import com.iemr.consent.support.ConsentFixtures;
@@ -82,7 +83,7 @@ class NoticePublisherTest {
 
 	private NoticeRequestRepository requests;
 
-	private NoticeService noticeService;
+	private LanguageRepository languages;
 
 	private NoticeTranslator translator;
 
@@ -105,12 +106,12 @@ class NoticePublisherTest {
 		notices = mock(NoticeRepository.class);
 		translations = mock(NoticeTranslationRepository.class);
 		requests = mock(NoticeRequestRepository.class);
-		noticeService = mock(NoticeService.class);
+		languages = mock(LanguageRepository.class);
 		translator = mock(NoticeTranslator.class);
 		mapper = mock(NoticeEntryMapper.class);
 		auditLog = mock(AuditLogService.class);
 		entityManager = mock(EntityManager.class);
-		publisher = new NoticePublisher(notices, translations, requests, noticeService, translator, mapper, auditLog,
+		publisher = new NoticePublisher(notices, translations, requests, languages, translator, mapper, auditLog,
 				entityManager, TestFixtures.CLOCK);
 		draft = notice(50, 3, NoticeStatus.DRAFT);
 		english = text(50, "en", "I agree");
@@ -118,10 +119,9 @@ class NoticePublisherTest {
 		when(requests.findByActorUserIdAndRequestKey(any(), any())).thenReturn(Optional.empty());
 		when(notices.findFirstByProjectIdAndContextAndStatusAndDeletedFalse(PROJECT, NoticeContext.REGISTRATION,
 				NoticeStatus.DRAFT)).thenReturn(Optional.of(draft));
-		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(50L, "en")).thenReturn(Optional.of(english));
-		when(noticeService.languages(NoticeContext.REGISTRATION, null)).thenReturn(List.of(
-				new NoticeLanguage("en", "English", true), new NoticeLanguage("hi", "Hindi", true),
-				new NoticeLanguage("kn", "Kannada", false)));
+		draftRows(english);
+		when(languages.findByActiveTrueAndDeletedFalseOrderByDisplayRankAsc()).thenReturn(List.of(
+				language("en", "English"), language("hi", "Hindi"), language("kn", "Kannada")));
 		when(translator.isConfigured()).thenReturn(true);
 		when(translator.translate(any(), eq("en"), anyString())).thenAnswer(i -> {
 			Map<String, String> out = new HashMap<>();
@@ -131,6 +131,18 @@ class NoticePublisherTest {
 		});
 		when(notices.publishDraft(anyLong(), anyString(), any(), anyBoolean())).thenReturn(1);
 		when(mapper.english(PROJECT, NoticeContext.REGISTRATION)).thenReturn(entry);
+	}
+
+	private void draftRows(NoticeTranslation... rows) {
+		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(50L)).thenReturn(List.of(rows));
+	}
+
+	private static Language language(String code, String name) {
+		Language l = new Language();
+		l.setLanguageCode(code);
+		l.setLanguageName(name);
+		l.setActive(true);
+		return l;
 	}
 
 	private MessageEntry publish(PublishRequest request) {
@@ -149,6 +161,7 @@ class NoticePublisherTest {
 	private void assertNothingWritten() {
 		verify(notices, never()).publishDraft(anyLong(), anyString(), any(), anyBoolean());
 		verify(translations, never()).save(any());
+		verify(translations, never()).saveAll(any());
 		verify(notices, never()).retireOthers(any(), any(), any(), any());
 		verify(requests, never()).save(any());
 		verifyNoInteractions(auditLog);
@@ -173,6 +186,7 @@ class NoticePublisherTest {
 		assertThat(hindi.getSourceVersion()).isEqualTo(3);
 		assertThat(hindi.getAudioRef()).isNull();
 		assertThat(hindi.getTextHash()).isEqualTo(NoticeTextHash.of(hindi));
+		assertThat(hindi.getTextHashVersion()).isEqualTo(2);
 		assertThat(hindi.getCreatedBy()).isEqualTo("worker42");
 		assertThat(saved.getAllValues().get(1).getLanguageCode()).isEqualTo("kn");
 		verify(notices).retireOthers(PROJECT, NoticeContext.REGISTRATION, 50L, "worker42");
@@ -184,6 +198,62 @@ class NoticePublisherTest {
 		assertThat(request.getValue().getAction()).isEqualTo(NoticeRequestAction.PUBLISH);
 		assertThat(request.getValue().getNoticeVersionId()).isEqualTo(50L);
 		verify(entityManager).refresh(draft);
+		verify(translations).saveAll(List.of(english));
+		assertThat(english.getTextHash()).as("018: draft rows get the v2 hash").isEqualTo(NoticeTextHash.of(english));
+		assertThat(english.getTextHashVersion()).isEqualTo(2);
+		assertThat(english.getModifiedBy()).isEqualTo("worker42");
+	}
+
+	@Test
+	@DisplayName("018: languages saved from Admin-UI are published as saved, without a translator")
+	void savedLanguagesNeedNoTranslation() {
+		when(translator.isConfigured()).thenReturn(false);
+		NoticeTranslation assamese = text(50, "as", "মই সন্মত");
+		assamese.setTextHash("stale");
+		NoticeTranslation hindi = text(50, "hi", "मैं सहमत हूँ");
+		hindi.setRepresentativeDeclaration("अभिभावक");
+		draftRows(assamese, english, hindi);
+
+		publish(new PublishRequest(false, List.of("hi")));
+
+		verify(translator, never()).translate(any(), any(), any());
+		verify(translations, never()).save(any());
+		verify(translations).saveAll(List.of(assamese, english, hindi));
+		assertThat(assamese.getTextHash()).isEqualTo(NoticeTextHash.of(assamese));
+		assertThat(hindi.getTextHash()).isEqualTo(NoticeTextHash.of(hindi));
+		assertThat(hindi.getTextHashVersion()).isEqualTo(2);
+		verify(auditLog).append(eq(AuditLogService.NOTICE_PUBLISHED), isNull(), isNull(),
+				eq("notice:50;project:3;context:REGISTRATION;v:3;langs:en,as,hi;material:false"), eq("PUBLISHED"),
+				eq(42L), anyString());
+	}
+
+	@Test
+	@DisplayName("018: machine translation covers only requested languages without a row")
+	void translatesOnlyMissingLanguages() {
+		draftRows(english, text(50, "hi", "मैं सहमत हूँ"));
+
+		publish(new PublishRequest(false, List.of("hi", "kn")));
+
+		verify(translator, never()).translate(any(), eq("en"), eq("hi"));
+		ArgumentCaptor<NoticeTranslation> saved = ArgumentCaptor.forClass(NoticeTranslation.class);
+		verify(translations).save(saved.capture());
+		assertThat(saved.getValue().getLanguageCode()).isEqualTo("kn");
+		assertThat(saved.getValue().getLanguageName()).isEqualTo("Kannada");
+	}
+
+	@Test
+	@DisplayName("018: a saved language needs its message and patient declaration")
+	void aSavedLanguageNeedsMessageAndDeclaration() {
+		NoticeTranslation hindi = text(50, "hi", null);
+		draftRows(english, hindi);
+		assertRefused(new PublishRequest(false, List.of()), "Enter the message and the patient declaration in hi");
+		hindi.setDeclaration(" ");
+		assertRefused(new PublishRequest(false, List.of()), "Enter the message and the patient declaration in hi");
+		hindi.setDeclaration("मैं सहमत हूँ");
+		hindi.setBody(null);
+		assertRefused(new PublishRequest(false, List.of()), "Enter the message and the patient declaration in hi");
+		hindi.setBody("");
+		assertRefused(new PublishRequest(false, List.of()), "Enter the message and the patient declaration in hi");
 	}
 
 	@Test
@@ -219,7 +289,7 @@ class NoticePublisherTest {
 
 	@Test
 	void aDraftWithoutEnglishTextIsNotPublished() {
-		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(50L, "en")).thenReturn(Optional.empty());
+		draftRows(text(50, "hi", "मैं सहमत हूँ"));
 		assertRefused(new PublishRequest(false, List.of()), "Save the message before publishing");
 	}
 

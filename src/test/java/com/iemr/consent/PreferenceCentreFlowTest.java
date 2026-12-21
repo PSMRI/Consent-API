@@ -85,11 +85,13 @@ import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.consent.GuardianLinkRepository;
 import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
 import com.iemr.consent.repository.grant.AccessGrantRepository;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.service.notice.NoticeServiceImpl;
 import com.iemr.consent.repository.notice.PurposeRepository;
+import com.iemr.consent.repository.notice.PurposeTranslationRepository;
 import com.iemr.consent.service.audit.AuditLogServiceImpl;
 import com.iemr.consent.service.grant.AccessGrantServiceImpl;
 import com.iemr.consent.service.grant.AccessGrantWriter;
@@ -178,6 +180,12 @@ class PreferenceCentreFlowTest {
 
 	@MockBean
 	private PurposeRepository purposeRepository;
+
+	@MockBean
+	private LanguageRepository languageRepository;
+
+	@MockBean
+	private PurposeTranslationRepository purposeTranslationRepository;
 
 	@MockBean
 	private ConsentRepository consentRepository;

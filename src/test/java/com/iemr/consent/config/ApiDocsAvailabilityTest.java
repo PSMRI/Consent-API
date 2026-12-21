@@ -51,6 +51,7 @@ import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.consent.GuardianLinkRepository;
 import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
 import com.iemr.consent.repository.grant.AccessGrantRepository;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRequestRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
@@ -58,6 +59,7 @@ import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.repository.legacy.LegacyBatchRepository;
 import com.iemr.consent.repository.legacy.LegacyRowRepository;
 import com.iemr.consent.repository.notice.PurposeRepository;
+import com.iemr.consent.repository.notice.PurposeTranslationRepository;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.support.TestTokens;
 
@@ -98,6 +100,12 @@ class ApiDocsAvailabilityTest {
 
 	@MockBean
 	PurposeRepository purposeRepository;
+
+	@MockBean
+	LanguageRepository languageRepository;
+
+	@MockBean
+	PurposeTranslationRepository purposeTranslationRepository;
 
 	@MockBean
 	ConsentRepository consentRepository;
@@ -167,7 +175,7 @@ class ApiDocsAvailabilityTest {
 					"/consent/v1/admin/legacy/batches", "/consent/v1/admin/legacy/batches/{batchId}/import",
 					"/consent/v1/sync/evidence/{evidenceId}", "/consent/v1/sync/evidence/push",
 					"/consent/v1/sync/mobile/saveAll", "/consent/v1/sync/mobile/getAll",
-					"/consent/v1/purposes");
+					"/consent/v1/purposes", "/consent/v1/languages");
 			assertThat(json).doesNotContain("_test").doesNotContain("/error");
 			assertThat(docs.at("/components/schemas/ErrorCode/enum").size()).isEqualTo(26);
 			assertThat(docs.at("/components/securitySchemes").size()).isEqualTo(3);

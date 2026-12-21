@@ -283,7 +283,7 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 		t.setGrievanceInfo(r.grievanceInfo());
 		t.setDeclaration(r.declaration());
 		t.setRepresentativeDeclaration(r.representativeDeclaration());
-		t.setTextHash(NoticeTextHash.of(t));
+		NoticeTextHash.apply(t);
 		return t;
 	}
 

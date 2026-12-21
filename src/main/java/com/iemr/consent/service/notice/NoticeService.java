@@ -29,6 +29,7 @@ import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.notice.ActiveNotice;
+import com.iemr.consent.model.notice.LanguageView;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.NoticePurposeView;
 
@@ -73,4 +74,7 @@ public interface NoticeService {
 	 * central notice covers it (for example the TM purpose {@code P-TELE}).
 	 */
 	List<NoticePurposeView> purposes();
+
+	/** Every active language of the consent language master, in display order (feature 018, API 23). */
+	List<LanguageView> languageMaster();
 }
