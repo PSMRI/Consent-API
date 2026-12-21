@@ -124,8 +124,8 @@ public class NoticeServiceImpl implements NoticeService {
 		return view(notice, t, serviceLine);
 	}
 
-	private ActiveNotice view(Notice notice, NoticeTranslation t) {
-		List<Purpose> shown = purposesOf(notice);
+	private ActiveNotice view(Notice notice, NoticeTranslation t, String serviceLine) {
+		List<Purpose> shown = purposesFor(notice, serviceLine);
 		Map<Long, PurposeTranslation> names = purposeTranslations(shown, t.getLanguageCode());
 		List<NoticePurposeView> purposes = shown.stream()
 				.map(p -> purposeView(p, names.get(p.getPurposeId()))).toList();

@@ -239,7 +239,7 @@ class NoticeServiceImplTest {
 		when(purposeNames.findByPurposeIdInAndLanguageCodeAndDeletedFalse(List.of(1L, 9L), "ur"))
 				.thenReturn(List.of(regUr, duplicate));
 
-		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "ur", null);
+		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "ur", null, null);
 
 		assertThat(notice.audioUrl()).isEqualTo("https://audio/ur/msg.mp3");
 		assertThat(notice.declarationAudioUrl()).isEqualTo("https://audio/ur/decl.mp3");
@@ -259,7 +259,7 @@ class NoticeServiceImplTest {
 		when(links.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(ID)).thenReturn(List.of());
 		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenReturn(List.of());
 
-		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "kn", null);
+		ActiveNotice notice = service.activeNotice(NoticeContext.REGISTRATION, "kn", null, null);
 
 		assertThat(notice.textDirection()).isEqualTo("LTR");
 		assertThat(notice.purposes()).isEmpty();
