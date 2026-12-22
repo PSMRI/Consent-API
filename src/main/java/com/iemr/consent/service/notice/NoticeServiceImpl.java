@@ -24,6 +24,7 @@ package com.iemr.consent.service.notice;
 
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -100,8 +101,7 @@ public class NoticeServiceImpl implements NoticeService {
 	@Override
 	public List<NoticeLanguage> languages(NoticeContext context, Integer projectId) {
 		Map<String, NoticeTranslation> byCode = new TreeMap<>();
-		central(context).ifPresent(n -> addLanguages(byCode, n));
-		project(context, projectId).ifPresent(n -> addLanguages(byCode, n));
+		applicableNotice(context, projectId).ifPresent(n -> addLanguages(byCode, n));
 		if (byCode.isEmpty()) {
 			return List.of();
 		}
@@ -110,15 +110,19 @@ public class NoticeServiceImpl implements NoticeService {
 	}
 
 	@Override
+	public List<NoticeLanguage> languages(NoticeContext context, Integer projectId, Collection<String> configured) {
+		List<NoticeLanguage> published = languages(context, projectId);
+		if (configured == null || configured.isEmpty()) {
+			return published;
+		}
+		return published.stream().filter(l -> configured.contains(l.languageCode())).toList();
+	}
+
+	@Override
 	public ActiveNotice activeNotice(NoticeContext context, String languageCode, Integer projectId,
 			String serviceLine) {
-		Optional<ActiveNotice> fromProject = project(context, projectId)
-				.flatMap(n -> translation(n.getNoticeVersionId(), languageCode)
-						.map(t -> view(n, t, serviceLine)));
-		if (fromProject.isPresent()) {
-			return fromProject.get();
-		}
-		Notice notice = central(context).orElseThrow(() -> new ConsentApiException(ErrorCode.NOT_FOUND));
+		Notice notice = applicableNotice(context, projectId)
+				.orElseThrow(() -> new ConsentApiException(ErrorCode.NOT_FOUND));
 		NoticeTranslation t = translation(notice.getNoticeVersionId(), languageCode)
 				.orElseThrow(() -> new ConsentApiException(ErrorCode.NOT_FOUND));
 		return view(notice, t, serviceLine);

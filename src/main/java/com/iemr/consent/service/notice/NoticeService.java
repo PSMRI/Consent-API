@@ -22,6 +22,7 @@
 
 package com.iemr.consent.service.notice;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,15 +38,21 @@ import com.iemr.consent.model.notice.NoticePurposeView;
 public interface NoticeService {
 
 	/**
-	 * Languages of the active central notice for a context, plus those of the project's own notice when
-	 * {@code projectId} is given (each code once, the project's entry winning); empty when none is published.
+	 * Languages of the notice that applies ({@link #applicableNotice}): the project's own published notice when it
+	 * has one, otherwise the central notice; never a mix of both (feature 018). Empty when none is published.
 	 */
 	List<NoticeLanguage> languages(NoticeContext context, Integer projectId);
 
 	/**
-	 * The project's own notice in that language when {@code projectId} is given and it is published in it,
-	 * otherwise the central notice; {@code NOT_FOUND} when neither exists. Its purposes are those of
-	 * {@link #purposesFor(Notice, String)}.
+	 * {@link #languages(NoticeContext, Integer)}, keeping only the codes in {@code configured}: the project's
+	 * configured languages (Common-API {@code fetchConsentConfig}, feature 018). {@code null} or empty = no filter.
+	 */
+	List<NoticeLanguage> languages(NoticeContext context, Integer projectId, Collection<String> configured);
+
+	/**
+	 * The notice that applies ({@link #applicableNotice}) in that language: a project with its own published notice
+	 * never falls back to the central text of another language (feature 018). {@code NOT_FOUND} when there is no
+	 * notice or it is not published in that language. Its purposes are those of {@link #purposesFor(Notice, String)}.
 	 */
 	ActiveNotice activeNotice(NoticeContext context, String languageCode, Integer projectId, String serviceLine);
 

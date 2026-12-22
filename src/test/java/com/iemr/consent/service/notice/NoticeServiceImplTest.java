@@ -377,14 +377,17 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("US1: central notice when the project has no notice in that language, or no notice at all")
-	void centralFallback() {
+	@DisplayName("018: the central notice only for a project without its own; never central text for a project that has one")
+	void centralOnlyWithoutAProjectNotice() {
 		projectNotice();
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "kn"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("kn", null)));
 
-		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "kn", 3, null).noticeVersionId()).isEqualTo(ID);
 		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "kn", 5, null).noticeVersionId()).isEqualTo(ID);
+		assertThat(service.activeNotice(NoticeContext.REGISTRATION, "kn", null, null).noticeVersionId()).isEqualTo(ID);
+		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REGISTRATION, "kn", 3, null))
+				.as("project 3 has its own notice, not in kn").isInstanceOf(ConsentApiException.class)
+				.extracting("errorCode").isEqualTo(ErrorCode.NOT_FOUND);
 		assertThatThrownBy(() -> service.activeNotice(NoticeContext.REGISTRATION, "xx", 3, null))
 				.isInstanceOf(ConsentApiException.class).extracting("errorCode").isEqualTo(ErrorCode.NOT_FOUND);
 	}
@@ -420,8 +423,8 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("US1: languages are central plus project, each code once, project entry winning")
-	void languageUnion() {
+	@DisplayName("018: a project with its own notice lists only its languages; others list the central ones")
+	void languagesOfTheApplicableNoticeOnly() {
 		projectNotice();
 		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(ID)).thenReturn(
 				List.of(ConsentFixtures.translation("en", null), ConsentFixtures.translation("kn", null)));
@@ -430,10 +433,24 @@ class NoticeServiceImplTest {
 
 		assertThat(service.languages(NoticeContext.REGISTRATION, 3)).containsExactly(
 				new NoticeLanguage("en", "project-en", true, "English", "LTR"),
-				new NoticeLanguage("hi", "project-hi", false, "हिन्दी", "LTR"),
-				new NoticeLanguage("kn", "name-kn", false, "name-kn", "LTR"));
+				new NoticeLanguage("hi", "project-hi", false, "हिन्दी", "LTR"));
 		assertThat(service.languages(NoticeContext.REGISTRATION, 5)).extracting("languageCode")
 				.containsExactly("en", "kn");
+	}
+
+	@Test
+	@DisplayName("018: only the project's configured languages are listed; none given = every published language")
+	void languagesFilteredByTheConfiguredOnes() {
+		projectNotice();
+		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(PROJECT_NOTICE_ID)).thenReturn(
+				List.of(projectTranslation("as", null), projectTranslation("en", null), projectTranslation("hi", null)));
+
+		assertThat(service.languages(NoticeContext.REGISTRATION, 3, List.of("en", "hi", "bn")))
+				.extracting("languageCode").containsExactly("en", "hi");
+		assertThat(service.languages(NoticeContext.REGISTRATION, 3, List.of())).extracting("languageCode")
+				.containsExactly("as", "en", "hi");
+		assertThat(service.languages(NoticeContext.REGISTRATION, 3, null)).extracting("languageCode")
+				.containsExactly("as", "en", "hi");
 	}
 
 	@Test

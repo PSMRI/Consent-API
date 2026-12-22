@@ -66,7 +66,7 @@ class NoticeControllerTest {
 
 	@Test
 	void languages() throws Exception {
-		when(service.languages(NoticeContext.REGISTRATION, null)).thenReturn(List.of(new NoticeLanguage("hi", "Hindi", true, "हिन्दी", "LTR")));
+		when(service.languages(NoticeContext.REGISTRATION, null, null)).thenReturn(List.of(new NoticeLanguage("hi", "Hindi", true, "हिन्दी", "LTR")));
 
 		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION"))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.statusCode").value(200))
@@ -94,7 +94,7 @@ class NoticeControllerTest {
 	@Test
 	@DisplayName("US1: projectId is passed through to both endpoints, with the new notice fields")
 	void projectIdIsPassedThrough() throws Exception {
-		when(service.languages(NoticeContext.REGISTRATION, 3)).thenReturn(List.of(new NoticeLanguage("hi", "h", false, "h", "LTR")));
+		when(service.languages(NoticeContext.REGISTRATION, 3, null)).thenReturn(List.of(new NoticeLanguage("hi", "h", false, "h", "LTR")));
 		when(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3, "MMU")).thenReturn(new ActiveNotice(77L, "hi",
 				"REGISTRATION", "b", "h", null, "d", "r", "rc", "w", "g", List.of(), "I agree", "We agree",
 				new GrievanceContact("Officer", "1800", "g@example.org", "Office", "10-5"), "https://a/d.mp3",
@@ -123,6 +123,20 @@ class NoticeControllerTest {
 		mvc.perform(get("/consent/v1/notices/active").param("context", "REGISTRATION").param("lang", "hi")
 				.param("projectId", "abc")).andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.statusCode").value(400));
+	}
+
+	@Test
+	@DisplayName("018: the configured languages are passed to the service as a list; bad codes are 400")
+	void configuredLanguagesArePassedThrough() throws Exception {
+		when(service.languages(NoticeContext.REGISTRATION, 3, List.of("en", "hi", "bn")))
+				.thenReturn(List.of(new NoticeLanguage("bn", "Bengali", false, "বাংলা", "LTR")));
+
+		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION")
+				.param("projectId", "3").param("languages", "en,hi,bn")).andExpect(status().isOk())
+				.andExpect(jsonPath("$.data[0].languageCode").value("bn"));
+		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION")
+				.param("languages", "en,HINDI")).andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.error.code").value("VALIDATION_FAILED"));
 	}
 
 	@Test
