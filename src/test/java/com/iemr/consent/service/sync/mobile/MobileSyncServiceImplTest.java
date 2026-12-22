@@ -326,7 +326,7 @@ class MobileSyncServiceImplTest {
 				c.languageCode(), c.textHash(), c.channel(), c.mode(), c.capturedBy(), c.providerServiceMapId(),
 				c.facilityId(), c.servicePointId(), c.serviceLine(), deviceId, c.capturedAt(), c.decisions(),
 				c.evidenceIds(), c.proof(), c.guardian(), c.projectId(), c.configVersion(), c.declaration(),
-				c.notifyRequest());
+				c.notifyRequest(), c.audioPlaybacks());
 	}
 
 	@Test

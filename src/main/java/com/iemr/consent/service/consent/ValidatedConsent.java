@@ -35,5 +35,10 @@ import com.iemr.consent.service.notice.PublishedNotice;
  * @param declaration the declaration to store, or {@code null} for a decline (feature 004)
  */
 public record ValidatedConsent(PublishedNotice notice, List<ConsentEvidence> evidence,
-		DeclarationCheck declaration) {
+		DeclarationCheck declaration, List<CheckedPlayback> playbacks) {
+
+	/** Without audio playbacks. */
+	public ValidatedConsent(PublishedNotice notice, List<ConsentEvidence> evidence, DeclarationCheck declaration) {
+		this(notice, evidence, declaration, List.of());
+	}
 }

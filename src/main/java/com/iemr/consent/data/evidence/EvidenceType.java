@@ -24,11 +24,12 @@ package com.iemr.consent.data.evidence;
 
 /**
  * Kind of evidence row: uploaded files, and proof details written at save. {@code PATIENT_PHOTO} is kept only so
- * rows saved before feature 004 still load; new uploads are VOICE_CLIP or SIGNED_FORM_PHOTO.
+ * rows saved before feature 004 still load; new uploads are VOICE_CLIP or SIGNED_FORM_PHOTO. {@code AUDIO_PLAYBACK} is
+ * one playback of a notice recording (feature 019).
  */
 public enum EvidenceType {
 	VOICE_CLIP(true), PATIENT_PHOTO(true), SIGNED_FORM_PHOTO(true), WITNESS(false), WORKER_CONFIRMATION(false),
-	OTP(false), GUARDIAN_WITNESS(false), DECLARATION(false);
+	OTP(false), GUARDIAN_WITNESS(false), DECLARATION(false), AUDIO_PLAYBACK(false);
 
 	private final boolean file;
 

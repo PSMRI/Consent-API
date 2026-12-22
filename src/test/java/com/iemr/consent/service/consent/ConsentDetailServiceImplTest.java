@@ -171,6 +171,18 @@ class ConsentDetailServiceImplTest {
 	}
 
 	@Test
+	void theBeneficiaryReadIsAuditedWithoutAStaffInitiator() {
+		stored(PrincipalFixtures.event(ID, AT));
+		when(decisions.findByConsentIdOrderByConsentPurposeIdAsc(ID)).thenReturn(List.of(
+				PrincipalFixtures.row(ID, "P-REG", PurposeStatus.GRANTED, 1, null)));
+		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenReturn(ConsentFixtures.purposes());
+
+		assertThat(service.beneficiaryView(ID, "10.0.0.9").consentId()).isEqualTo(ID);
+		verify(audit).append(AuditLogService.BENEFICIARY_VIEWED, ID, PrincipalFixtures.BEN, "P-REG:GRANTED",
+				"VIEWED", null, "10.0.0.9");
+	}
+
+	@Test
 	void guardianAndWitnessNamesAreShownAndPhonesMasked() {
 		Consent consent = PrincipalFixtures.event(ID, AT);
 		consent.setConsentingParty(ConsentingParty.GUARDIAN);

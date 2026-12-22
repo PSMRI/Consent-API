@@ -56,7 +56,8 @@ public class OriginFilter extends OncePerRequestFilter {
 	static final String ALLOW_METHODS = "GET, POST, PUT, PATCH, DELETE, OPTIONS";
 
 	static final String ALLOW_HEADERS = "Authorization, Content-Type, Accept, Jwttoken, serverAuthorization,"
-			+ " ServerAuthorization, serverauthorization, Serverauthorization, Idempotency-Key";
+			+ " ServerAuthorization, serverauthorization, Serverauthorization, Idempotency-Key,"
+			+ " X-Consent-View-Token";
 
 	private static final String OPTIONS = "OPTIONS";
 

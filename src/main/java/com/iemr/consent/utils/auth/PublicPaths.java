@@ -35,6 +35,9 @@ import jakarta.servlet.http.HttpServletRequest;
 @Component
 public class PublicPaths {
 
+	/** The beneficiary portal (feature 020): checked by phone OTP and a view token instead of a login. */
+	public static final String PORTAL_PREFIX = "/consent/v1/public/";
+
 	private final boolean docsEnabled;
 
 	public PublicPaths(@Value("${springdoc.api-docs.enabled:false}") boolean docsEnabled) {
@@ -44,7 +47,7 @@ public class PublicPaths {
 	/** {@code true} if the request path (without the context path) is public. */
 	public boolean isPublic(HttpServletRequest request) {
 		String path = request.getRequestURI().substring(request.getContextPath().length());
-		if ("/health".equals(path) || "/version".equals(path)) {
+		if ("/health".equals(path) || "/version".equals(path) || path.startsWith(PORTAL_PREFIX)) {
 			return true;
 		}
 		return docsEnabled && isDocsPath(path);

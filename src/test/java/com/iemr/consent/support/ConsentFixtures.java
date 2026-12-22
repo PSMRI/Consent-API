@@ -40,6 +40,7 @@ import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.data.notice.Purpose;
+import com.iemr.consent.model.consent.AudioPlayback;
 import com.iemr.consent.model.consent.DecisionItem;
 import com.iemr.consent.model.consent.DeclarationInput;
 import com.iemr.consent.model.consent.GuardianInfo;
@@ -142,6 +143,14 @@ public final class ConsentFixtures {
 
 		private NotifyInput notify;
 
+		private List<AudioPlayback> playbacks;
+
+		/** Audio playbacks sent with the consent (feature 019). */
+		public RequestBuilder playbacks(List<AudioPlayback> value) {
+			playbacks = value;
+			return this;
+		}
+
 		/** Overrides the default declaration (by default an accept carries the app's default wording). */
 		public RequestBuilder declaration(DeclarationInput value) {
 			declaration = value;
@@ -217,7 +226,7 @@ public final class ConsentFixtures {
 			}
 			return new SaveConsentRequest(beneficiary, eventType, party, NOTICE_ID, "hi", hash, Channel.FACILITY,
 					mode, 999L, 1, 2, 3, "MMU", "van-07", capturedAt, decisions, evidence, proof, guardian, 12, 3,
-					declaration, notify);
+					declaration, notify, playbacks);
 		}
 	}
 

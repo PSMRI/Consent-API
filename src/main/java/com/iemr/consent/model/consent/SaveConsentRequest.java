@@ -67,6 +67,7 @@ import jakarta.validation.constraints.Size;
  * @param configVersion        configuration version
  * @param declaration          declaration agreed to; required on an accept, absent on a decline (feature 004)
  * @param notifyRequest        JSON {@code notify}: where to send the Consent ID by SMS, or {@code null} (004)
+ * @param audioPlaybacks       each playback of a recording of the notice shown, or {@code null} (feature 019)
  */
 public record SaveConsentRequest(@NotNull @Positive Long beneficiaryRegId, @NotNull EventType eventType,
 		@NotNull ConsentingParty consentingParty, @NotNull Long noticeVersionId,
@@ -79,7 +80,8 @@ public record SaveConsentRequest(@NotNull @Positive Long beneficiaryRegId, @NotN
 		@NotNull Instant capturedAt, @NotEmpty List<@Valid @NotNull DecisionItem> decisions,
 		List<@NotNull UUID> evidenceIds, @Valid Proof proof, @Valid GuardianInfo guardian, Integer projectId,
 		Integer configVersion, @Valid DeclarationInput declaration,
-		@JsonProperty("notify") @Valid NotifyInput notifyRequest) {
+		@JsonProperty("notify") @Valid NotifyInput notifyRequest,
+		@Size(max = 50) List<@Valid @NotNull AudioPlayback> audioPlaybacks) {
 
 	@Override
 	public String toString() {

@@ -64,6 +64,9 @@ public interface AuditLogService {
 	 */
 	String CONSENT_VIEWED = "CONSENT_VIEWED";
 
+	/** The beneficiary read their consent on the portal after an OTP (feature 020); no staff initiator. */
+	String BENEFICIARY_VIEWED = "BENEFICIARY_VIEWED";
+
 	/**
 	 * Audit action for a published notice (feature 006). Its {@code consentId} is null and its purpose summary is
 	 * {@code notice:<id>;project:<id>;context:<ctx>;v:<n>;langs:<codes>;material:<bool>}; no notice text.

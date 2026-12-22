@@ -100,7 +100,7 @@ class OriginFilterTest {
 				.isEqualTo("GET, POST, PUT, PATCH, DELETE, OPTIONS");
 		assertThat(response.getHeader("Access-Control-Allow-Headers")).isEqualTo("Authorization, Content-Type, Accept,"
 				+ " Jwttoken, serverAuthorization, ServerAuthorization, serverauthorization, Serverauthorization,"
-				+ " Idempotency-Key");
+				+ " Idempotency-Key, X-Consent-View-Token");
 		assertThat(response.getHeader("Access-Control-Allow-Credentials")).isEqualTo("true");
 		assertThat(response.getHeader("Access-Control-Max-Age")).isEqualTo("3600");
 		assertThat(response.getHeader("Access-Control-Expose-Headers")).isEqualTo("X-Trace-Id");

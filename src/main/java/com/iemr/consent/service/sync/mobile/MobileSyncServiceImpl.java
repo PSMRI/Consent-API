@@ -234,7 +234,7 @@ public class MobileSyncServiceImpl implements MobileSyncService {
 				c.languageCode(), c.textHash(), Channel.FACILITY, c.mode(), c.capturedBy(), c.providerServiceMapId(),
 				c.facilityId(), c.servicePointId(), SERVICE_LINE, c.deviceId(), c.capturedAt(), c.decisions(),
 				c.evidenceIds(), c.proof(), c.guardian(), c.projectId(), c.configVersion(), c.declaration(),
-				c.notifyRequest());
+				c.notifyRequest(), c.audioPlaybacks());
 	}
 
 	@Override

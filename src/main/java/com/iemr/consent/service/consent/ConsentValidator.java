@@ -63,6 +63,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
  * SIGNATURE_PHOTO or OTP. VOICE_CLIP has no rule any more, so it is refused as "not supported" (feature 004).
  * A decline with no mode is allowed only when every decision is DENY.</li>
  * <li>Every evidence id can be linked; a guardian's details pass {@link GuardianRule}.</li>
+ * <li>Audio playbacks pass {@link AudioPlaybackRule} (feature 019).</li>
  * </ul>
  */
 @Component
@@ -79,14 +80,18 @@ public class ConsentValidator {
 
 	private final DeclarationRule declarationRule;
 
+	private final AudioPlaybackRule audioPlaybackRule;
+
 	private final Map<ConsentMode, ModeProofRule> rules = new EnumMap<>(ConsentMode.class);
 
 	public ConsentValidator(NoticeService noticeService, EvidenceService evidenceService,
-			GuardianRule guardianRule, DeclarationRule declarationRule, List<ModeProofRule> rules) {
+			GuardianRule guardianRule, DeclarationRule declarationRule, AudioPlaybackRule audioPlaybackRule,
+			List<ModeProofRule> rules) {
 		this.noticeService = noticeService;
 		this.evidenceService = evidenceService;
 		this.guardianRule = guardianRule;
 		this.declarationRule = declarationRule;
+		this.audioPlaybackRule = audioPlaybackRule;
 		rules.forEach(rule -> this.rules.put(rule.mode(), rule));
 	}
 
@@ -101,6 +106,7 @@ public class ConsentValidator {
 		checkProject(request, notice);
 		checkDecisions(request.decisions(), notice.purposes());
 		DeclarationCheck declaration = declarationRule.check(request, notice);
+		List<CheckedPlayback> playbacks = audioPlaybackRule.check(request, notice.translation());
 		boolean anyGrant = request.decisions().stream().anyMatch(d -> d.decision() == Decision.GRANT);
 		if (anyGrant && request.mode() == null) {
 			throw ConsentRules.invalid("mode", "is required when any purpose is granted");
@@ -121,7 +127,7 @@ public class ConsentValidator {
 			guardianRule.check(request, user);
 			all.addAll(evidenceService.requireLinkable(orEmpty(request.guardian().evidenceIds()), user));
 		}
-		return new ValidatedConsent(notice, all, declaration);
+		return new ValidatedConsent(notice, all, declaration, playbacks);
 	}
 
 	/** FR-012a: a project's own notice may only be used for that project; a central notice for any. */

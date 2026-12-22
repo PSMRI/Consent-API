@@ -70,6 +70,8 @@ public class ConsentWriter {
 
 	private final DeclarationProofWriter declarationWriter;
 
+	private final AudioPlaybackProofWriter playbackWriter;
+
 	private final ConsentNotifier notifier;
 
 	private final AuditLogService auditLogService;
@@ -80,12 +82,14 @@ public class ConsentWriter {
 
 	public ConsentWriter(ConsentRepository consentRepository, ConsentDecisionWriter decisionWriter,
 			List<ConsentProofWriter> proofWriters, DeclarationProofWriter declarationWriter,
+			AudioPlaybackProofWriter playbackWriter,
 			ConsentNotifier notifier, AuditLogService auditLogService, Clock clock,
 			ConsentProperties properties) {
 		this.consentRepository = consentRepository;
 		this.decisionWriter = decisionWriter;
 		this.proofWriters = proofWriters;
 		this.declarationWriter = declarationWriter;
+		this.playbackWriter = playbackWriter;
 		this.notifier = notifier;
 		this.auditLogService = auditLogService;
 		this.clock = clock;
@@ -105,6 +109,7 @@ public class ConsentWriter {
 		}
 		proofWriters.forEach(writer -> writer.write(consent, request, user));
 		declarationWriter.write(consent, validated.declaration(), user);
+		playbackWriter.write(consent, validated.playbacks(), user);
 		notifier.record(consent.getConsentId(), request.notifyRequest(), user);
 		auditLogService.append(AuditLogService.CONSENT_CAPTURED, consent.getConsentId(),
 				consent.getBeneficiaryRegId(), summary(results, validated.declaration()),

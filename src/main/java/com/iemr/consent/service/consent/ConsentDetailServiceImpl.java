@@ -111,6 +111,16 @@ public class ConsentDetailServiceImpl implements ConsentDetailService {
 	@Override
 	@Transactional
 	public ConsentDetail detail(String consentId, AuthenticatedUser user, String sourceIp) {
+		return read(consentId, AuditLogService.CONSENT_VIEWED, user.userId(), sourceIp);
+	}
+
+	@Override
+	@Transactional
+	public ConsentDetail beneficiaryView(String consentId, String sourceIp) {
+		return read(consentId, AuditLogService.BENEFICIARY_VIEWED, null, sourceIp);
+	}
+
+	private ConsentDetail read(String consentId, String action, Long initiator, String sourceIp) {
 		String id = ConsentIds.normalise(consentId);
 		Consent consent = (id == null ? null : consents.findById(id).orElse(null));
 		if (consent == null) {
@@ -124,10 +134,10 @@ public class ConsentDetailServiceImpl implements ConsentDetailService {
 				consent.getConsentingParty(), consent.getChannel(), consent.getMode(),
 				consent.getLanguageCode(), consent.getTextHash(), capture(consent), notice(consent),
 				purposeDecisions, guardian, proofs, notifier.stored(id), withdrawal(consent));
-		auditLog.append(AuditLogService.CONSENT_VIEWED, id, consent.getBeneficiaryRegId(),
+		auditLog.append(action, id, consent.getBeneficiaryRegId(),
 				purposeDecisions.stream().map(p -> p.purposeCode() + ":" + p.status())
 						.collect(Collectors.joining(",")),
-				"VIEWED", user.userId(), sourceIp);
+				"VIEWED", initiator, sourceIp);
 		return detail;
 	}
 
@@ -186,6 +196,7 @@ public class ConsentDetailServiceImpl implements ConsentDetailService {
 		return new Proof(e.getEvidenceId(), e.getType(), file, e.getContentType(), e.getSizeBytes(),
 				e.getDurationSec(), decrypt(e.getWitnessNameEncrypted()), e.getWitnessRelationship(),
 				e.getOtpStatus(), e.getMaskedPhone(), e.getDeclarationText(), e.getDeclarationWording(),
+				e.getAudioType(), e.getPlaybackStartedAt(), e.getPlaybackEndedAt(), e.getPlayedToEnd(),
 				e.getCreatedBy(), e.getCreatedAt());
 	}
 

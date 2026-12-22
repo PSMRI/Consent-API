@@ -87,7 +87,7 @@ class ConsentValidatorTest {
 				.thenReturn(Optional.of(ConsentFixtures.publishedNotice()));
 		when(evidence.requireLinkable(anyList(), any())).thenReturn(List.of());
 		validator = new ConsentValidator(notices, evidence, guardianRule, new DeclarationRule(),
-				List.of(selfRule, witnessRule));
+				new AudioPlaybackRule(), List.of(selfRule, witnessRule));
 	}
 
 	private static void assertError(Runnable call, ErrorCode code) {

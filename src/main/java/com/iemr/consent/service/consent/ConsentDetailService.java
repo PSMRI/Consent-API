@@ -35,4 +35,13 @@ public interface ConsentDetailService {
 	 * @return the consent; {@code NOT_FOUND} when no such consent exists
 	 */
 	ConsentDetail detail(String consentId, AuthenticatedUser user, String sourceIp);
+
+	/**
+	 * The same consent, read by the beneficiary on the portal after an OTP (feature 020). Appends
+	 * {@code BENEFICIARY_VIEWED} with no staff initiator.
+	 *
+	 * @param consentId the id as stored
+	 * @return the consent; {@code NOT_FOUND} when no such consent exists
+	 */
+	ConsentDetail beneficiaryView(String consentId, String sourceIp);
 }
