@@ -72,11 +72,20 @@ public class PortalController {
 		this.clock = clock;
 	}
 
+	/**
+	 * The client's IP for the portal limits: {@code X-Real-IP}, which Nginx sets to the connecting address
+	 * ({@code proxy.conf}) and a browser cannot forge, else the usual {@link ClientIp}.
+	 */
+	static String clientIp(HttpServletRequest request) {
+		String real = request.getHeader("X-Real-IP");
+		return real != null && !real.isBlank() ? real.trim() : ClientIp.of(request);
+	}
+
 	@Operation(summary = "P1: send an OTP to the phone the consent SMS went to (same answer if it does not match)")
 	@PostMapping(value = "/{consentId}/otp", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<PortalChallengeView> requestOtp(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@Valid @RequestBody PortalOtpRequest body, HttpServletRequest request) {
-		return ApiResponse.ok(portalService.requestOtp(consentId, body.phone(), ClientIp.of(request)),
+		return ApiResponse.ok(portalService.requestOtp(consentId, body.phone(), clientIp(request)),
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
@@ -85,7 +94,7 @@ public class PortalController {
 	public ApiResponse<PortalTokenView> verify(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@PathVariable @Pattern(regexp = UUID) String challengeId,
 			@Valid @RequestBody OtpVerifyRequest body, HttpServletRequest request) {
-		return ApiResponse.ok(portalService.verify(consentId, challengeId, body.otp(), ClientIp.of(request)),
+		return ApiResponse.ok(portalService.verify(consentId, challengeId, body.otp(), clientIp(request)),
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
@@ -94,7 +103,7 @@ public class PortalController {
 	public ApiResponse<PublicConsentView> view(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@RequestHeader(name = VIEW_TOKEN_HEADER, required = false) String viewToken,
 			HttpServletRequest request) {
-		return ApiResponse.ok(portalService.view(consentId, viewToken, ClientIp.of(request)),
+		return ApiResponse.ok(portalService.view(consentId, viewToken, clientIp(request)),
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 }

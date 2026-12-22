@@ -83,6 +83,21 @@ class PortalControllerTest {
 	}
 
 	@Test
+	void theRealIpFromNginxWinsOverForwardedFor() throws Exception {
+		when(service.requestOtp(ID, "9876543210", "198.51.100.4"))
+				.thenReturn(new PortalChallengeView(CHALLENGE, 600));
+
+		mvc.perform(post("/consent/v1/public/consents/" + ID + "/otp").header("X-Real-IP", " 198.51.100.4 ")
+				.header("X-FORWARDED-FOR", "1.1.1.1, 198.51.100.4").contentType(MediaType.APPLICATION_JSON)
+				.content("{\"phone\":\"9876543210\"}")).andExpect(status().isOk())
+				.andExpect(jsonPath("$.data.challengeId").value(CHALLENGE));
+		mvc.perform(post("/consent/v1/public/consents/" + ID + "/otp").header("X-Real-IP", " ")
+				.header("X-FORWARDED-FOR", "198.51.100.4").contentType(MediaType.APPLICATION_JSON)
+				.content("{\"phone\":\"9876543210\"}")).andExpect(status().isOk())
+				.andExpect(jsonPath("$.data.challengeId").value(CHALLENGE));
+	}
+
+	@Test
 	void aBadPhoneIsRefusedBeforeTheService() throws Exception {
 		mvc.perform(post("/consent/v1/public/consents/" + ID + "/otp").contentType(MediaType.APPLICATION_JSON)
 				.content("{\"phone\":\"12345\"}")).andExpect(status().isBadRequest())
