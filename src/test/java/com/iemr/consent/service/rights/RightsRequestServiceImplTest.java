@@ -301,4 +301,14 @@ class RightsRequestServiceImplTest {
 		assertThatThrownBy(call::execute).isInstanceOfSatisfying(ConsentApiException.class,
 				e -> assertThat(e.getErrorCode()).isEqualTo(code));
 	}
+
+	@Test
+	void everyCallThatWritesTheAuditLogRunsInATransaction() throws Exception {
+		for (String name : List.of("detail", "decide", "complete")) {
+			java.lang.reflect.Method method = java.util.Arrays.stream(RightsRequestServiceImpl.class.getMethods())
+					.filter(m -> m.getName().equals(name)).findFirst().orElseThrow();
+			assertThat(method.isAnnotationPresent(org.springframework.transaction.annotation.Transactional.class))
+					.as(name).isTrue();
+		}
+	}
 }

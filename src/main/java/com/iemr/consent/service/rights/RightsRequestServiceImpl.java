@@ -147,6 +147,7 @@ public class RightsRequestServiceImpl implements RightsRequestService {
 	}
 
 	@Override
+	@Transactional
 	public RightsRequestDetail detail(String referenceNo, AuthenticatedUser user, String sourceIp) {
 		RightsRequest request = repository.findByReferenceNo(referenceNo)
 				.orElseThrow(() -> new ConsentApiException(ErrorCode.NOT_FOUND));
