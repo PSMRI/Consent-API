@@ -107,6 +107,7 @@ import com.iemr.consent.service.principal.PreferenceChangeWriter;
 import com.iemr.consent.service.principal.PrincipalConsentServiceImpl;
 import com.iemr.consent.service.principal.PrincipalEventFactory;
 import com.iemr.consent.service.principal.WithdrawalWriter;
+import com.iemr.consent.service.rights.RightsRequestWriter;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.LogCapture;
 import com.iemr.consent.support.PrincipalFixtures;
@@ -165,6 +166,9 @@ class PreferenceCentreFlowTest {
 
 	@MockBean
 	private TokenDenylist tokenDenylist;
+
+	@MockBean
+	private RightsRequestWriter rightsRequestWriter;
 
 	@MockBean
 	private StringRedisTemplate redis;

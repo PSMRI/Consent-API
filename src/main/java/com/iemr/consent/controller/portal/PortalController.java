@@ -35,11 +35,15 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.iemr.consent.model.otp.OtpVerifyRequest;
 import com.iemr.consent.model.portal.PortalChallengeView;
+import com.iemr.consent.model.portal.PortalErasureRequest;
 import com.iemr.consent.model.portal.PortalOtpRequest;
 import com.iemr.consent.model.portal.PortalTokenView;
+import com.iemr.consent.model.portal.PortalWithdrawalRequest;
 import com.iemr.consent.model.portal.PublicConsentView;
+import com.iemr.consent.model.rights.RightsRequestView;
 import com.iemr.consent.service.portal.PortalService;
 import com.iemr.consent.utils.http.ClientIp;
+import com.iemr.consent.utils.idempotency.IdempotencyKey;
 import com.iemr.consent.utils.http.TraceIdFilter;
 import com.iemr.consent.utils.response.ApiResponse;
 
@@ -49,8 +53,9 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Beneficiary portal APIs P1–P3 (feature 020), opened from the consent SMS link. No login: the beneficiary proves the
- * phone the SMS went to with an OTP and reads that one consent with the view token.
+ * Beneficiary portal APIs P1–P5 (feature 020), opened from the consent SMS link. No login: the beneficiary proves the
+ * phone the SMS went to with an OTP, then, with the view token, reads that one consent, may withdraw its purposes and
+ * may ask for erasure of their data.
  */
 @RestController
 @RequestMapping(value = "/consent/v1/public/consents", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -104,6 +109,26 @@ public class PortalController {
 			@RequestHeader(name = VIEW_TOKEN_HEADER, required = false) String viewToken,
 			HttpServletRequest request) {
 		return ApiResponse.ok(portalService.view(consentId, viewToken, clientIp(request)),
+				TraceIdFilter.currentTraceId(request), clock);
+	}
+
+	@Operation(summary = "P4: the beneficiary withdraws purposes of this consent (X-Consent-View-Token, Idempotency-Key)")
+	@PostMapping(value = "/{consentId}/withdrawal", consumes = MediaType.APPLICATION_JSON_VALUE)
+	public ApiResponse<PublicConsentView> withdraw(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
+			@RequestHeader(name = VIEW_TOKEN_HEADER, required = false) String viewToken,
+			@Valid @RequestBody PortalWithdrawalRequest body, HttpServletRequest request) {
+		String key = IdempotencyKey.require(request);
+		return ApiResponse.ok(portalService.withdraw(consentId, viewToken, body, key, clientIp(request)),
+				TraceIdFilter.currentTraceId(request), clock);
+	}
+
+	@Operation(summary = "P5: the beneficiary asks for their data to be erased (X-Consent-View-Token, Idempotency-Key)")
+	@PostMapping(value = "/{consentId}/erasure-request", consumes = MediaType.APPLICATION_JSON_VALUE)
+	public ApiResponse<RightsRequestView> requestErasure(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
+			@RequestHeader(name = VIEW_TOKEN_HEADER, required = false) String viewToken,
+			@Valid @RequestBody PortalErasureRequest body, HttpServletRequest request) {
+		String key = IdempotencyKey.require(request);
+		return ApiResponse.ok(portalService.requestErasure(consentId, viewToken, body, key, clientIp(request)),
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 }

@@ -31,12 +31,15 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.iemr.consent.jobs.EvidenceCleanupJob;
+import com.iemr.consent.jobs.WithdrawalReviewJob;
 
 /** Quartz schedule of the evidence clean-up job (feature 004, R8); in-memory store, cron from settings. */
 @Configuration
 public class QuartzConfig {
 
 	static final String CLEANUP_JOB = "evidenceCleanupJob";
+
+	static final String REVIEW_JOB = "withdrawalReviewJob";
 
 	@Bean
 	public JobDetail evidenceCleanupJobDetail() {
@@ -48,5 +51,17 @@ public class QuartzConfig {
 		CronScheduleBuilder schedule = CronScheduleBuilder.cronSchedule(properties.evidence().cleanupCron());
 		return TriggerBuilder.newTrigger().forJob(evidenceCleanupJobDetail)
 				.withIdentity(CLEANUP_JOB + "Trigger").withSchedule(schedule).build();
+	}
+
+	@Bean
+	public JobDetail withdrawalReviewJobDetail() {
+		return JobBuilder.newJob(WithdrawalReviewJob.class).withIdentity(REVIEW_JOB).storeDurably().build();
+	}
+
+	@Bean
+	public Trigger withdrawalReviewTrigger(JobDetail withdrawalReviewJobDetail, RightsProperties rights) {
+		CronScheduleBuilder schedule = CronScheduleBuilder.cronSchedule(rights.sweepCron());
+		return TriggerBuilder.newTrigger().forJob(withdrawalReviewJobDetail)
+				.withIdentity(REVIEW_JOB + "Trigger").withSchedule(schedule).build();
 	}
 }

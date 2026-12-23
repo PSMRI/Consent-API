@@ -22,6 +22,7 @@
 
 package com.iemr.consent.controller.portal;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -35,10 +36,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.model.portal.PortalChallengeView;
 import com.iemr.consent.model.portal.PortalTokenView;
 import com.iemr.consent.model.portal.PublicConsentView;
@@ -119,7 +122,8 @@ class PortalControllerTest {
 	@Test
 	void viewWithAndWithoutToken() throws Exception {
 		when(service.view(eq(ID), eq("tok"), anyString()))
-				.thenReturn(PublicConsentView.from(PortalFixtures.detail(ID), "Ramesh Kumar"));
+				.thenReturn(PublicConsentView.from(PortalFixtures.detail(ID), "Ramesh Kumar", java.util.Map.of(),
+						java.util.List.of()));
 		when(service.view(eq(ID), isNull(), anyString()))
 				.thenThrow(new ConsentApiException(ErrorCode.UNAUTHENTICATED));
 
@@ -130,5 +134,41 @@ class PortalControllerTest {
 				.andExpect(jsonPath("$.data.smsPhone").value("******3210"));
 		mvc.perform(get("/consent/v1/public/consents/" + ID)).andExpect(status().isUnauthorized())
 				.andExpect(jsonPath("$.statusCode").value(401));
+	}
+
+	@Test
+	void erasureRequestNeedsAnIdempotencyKey() throws Exception {
+		String key = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
+		when(service.requestErasure(eq(ID), eq("tok"), any(), eq(key), anyString())).thenReturn(
+				new com.iemr.consent.model.rights.RightsRequestView("RR26122312345",
+						com.iemr.consent.data.rights.RightsRequestType.ERASURE,
+						com.iemr.consent.data.rights.RightsStatus.OPEN, null, java.util.List.of(), PortalFixtures.AT,
+						PortalFixtures.AT, null, null));
+
+		mvc.perform(post("/consent/v1/public/consents/" + ID + "/erasure-request")
+				.header("X-Consent-View-Token", "tok").header("Idempotency-Key", key)
+				.contentType(MediaType.APPLICATION_JSON).content("{\"remarks\":\"delete my data\"}"))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.data.referenceNo").value("RR26122312345"));
+		mvc.perform(post("/consent/v1/public/consents/" + ID + "/erasure-request")
+				.header("X-Consent-View-Token", "tok").contentType(MediaType.APPLICATION_JSON).content("{}"))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void withdrawNeedsAnIdempotencyKeyAndReturnsTheConsent() throws Exception {
+		String key = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
+		when(service.withdraw(eq(ID), eq("tok"), any(), eq(key), anyString()))
+				.thenReturn(PublicConsentView.from(PortalFixtures.detail(ID), "Ramesh Kumar", java.util.Map.of(
+						"P-REG", new PublicConsentView.Now(PurposeStatus.WITHDRAWN, PortalFixtures.AT)), java.util.List.of()));
+
+		mvc.perform(post("/consent/v1/public/consents/" + ID + "/withdrawal").header("X-Consent-View-Token", "tok")
+				.header("Idempotency-Key", key).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"purposeCodes\":\"ALL\",\"reason\":\"NO_LONGER_NEEDED\"}"))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.data.purposes[0].statusNow").value("WITHDRAWN"))
+				.andExpect(jsonPath("$.data.purposes[0].canWithdraw").value(false));
+		mvc.perform(post("/consent/v1/public/consents/" + ID + "/withdrawal").header("X-Consent-View-Token", "tok")
+				.contentType(MediaType.APPLICATION_JSON).content("{\"purposeCodes\":\"ALL\"}"))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.error.code").value("VALIDATION_FAILED"));
+		Mockito.verify(service).withdraw(eq(ID), eq("tok"), any(), eq(key), anyString());
 	}
 }

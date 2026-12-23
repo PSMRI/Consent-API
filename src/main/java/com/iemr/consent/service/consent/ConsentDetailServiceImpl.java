@@ -126,7 +126,7 @@ public class ConsentDetailServiceImpl implements ConsentDetailService {
 		if (consent == null) {
 			throw new ConsentApiException(ErrorCode.NOT_FOUND);
 		}
-		List<PurposeDecision> purposeDecisions = purposes(id);
+		List<PurposeDecision> purposeDecisions = purposes(consent);
 		Guardian guardian = guardians.findFirstByConsentIdAndDeletedFalse(id).map(this::guardian).orElse(null);
 		List<Proof> proofs = evidence.findByConsentIdAndDeletedFalseOrderByCreatedAtAsc(id).stream()
 				.map(this::proof).toList();
@@ -141,21 +141,22 @@ public class ConsentDetailServiceImpl implements ConsentDetailService {
 		return detail;
 	}
 
-	private List<PurposeDecision> purposes(String consentId) {
-		List<ConsentPurpose> rows = decisions.findByConsentIdOrderByConsentPurposeIdAsc(consentId);
+	private List<PurposeDecision> purposes(Consent consent) {
+		List<ConsentPurpose> rows = decisions.findByConsentIdOrderByConsentPurposeIdAsc(consent.getConsentId());
 		List<String> codes = rows.stream().map(ConsentPurpose::getPurposeCode).toList();
 		Map<String, Purpose> byCode = ConsentViewMapper.latestByCode(
 				purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(codes));
 		return rows.stream().sorted(Comparator.comparing(ConsentPurpose::getPurposeCode))
-				.map(row -> decision(row, byCode.get(row.getPurposeCode()))).toList();
+				.map(row -> decision(consent, row, byCode.get(row.getPurposeCode()))).toList();
 	}
 
-	private PurposeDecision decision(ConsentPurpose row, Purpose purpose) {
+	/** A replaced row shows the decision this consent recorded, not SUPERSEDED; {@code current} says it was replaced. */
+	private PurposeDecision decision(Consent consent, ConsentPurpose row, Purpose purpose) {
 		boolean known = purpose != null;
 		return new PurposeDecision(row.getPurposeCode(), known ? purpose.getName() : null,
 				known ? purpose.getDescription() : null, known ? purpose.getLegalBasis() : null,
 				known && purpose.isMandatory(), known && purpose.isWithdrawable(), row.getDecision(),
-				row.isCurrent() ? effectiveStatus.of(row) : row.getStatus(), row.getVersionNo(),
+				row.isCurrent() ? effectiveStatus.of(row) : ConsentViewMapper.recorded(consent, row), row.getVersionNo(),
 				row.isCurrent(), row.getValidUntil());
 	}
 

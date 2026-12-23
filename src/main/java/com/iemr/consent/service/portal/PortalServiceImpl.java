@@ -37,6 +37,9 @@ import com.iemr.consent.model.portal.PortalChallengeView;
 import com.iemr.consent.model.portal.PortalTokenView;
 import com.iemr.consent.model.portal.PublicConsentView;
 import com.iemr.consent.model.consent.ConsentDetail;
+import com.iemr.consent.model.portal.PortalErasureRequest;
+import com.iemr.consent.model.portal.PortalWithdrawalRequest;
+import com.iemr.consent.model.rights.RightsRequestView;
 import com.iemr.consent.repository.consent.BeneficiaryName;
 import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
@@ -83,11 +86,13 @@ public class PortalServiceImpl implements PortalService {
 
 	private final ConsentRepository consents;
 
+	private final PortalWithdrawals withdrawals;
+
 	private final SecureRandom random = new SecureRandom();
 
 	public PortalServiceImpl(ConsentNotificationRepository notifications, FieldEncryptor encryptor,
 			CommonApiOtpClient otpClient, PortalStore store, ConsentDetailService details,
-			PortalProperties settings, ConsentRepository consents) {
+			PortalProperties settings, ConsentRepository consents, PortalWithdrawals withdrawals) {
 		this.notifications = notifications;
 		this.encryptor = encryptor;
 		this.otpClient = otpClient;
@@ -95,6 +100,7 @@ public class PortalServiceImpl implements PortalService {
 		this.details = details;
 		this.settings = settings;
 		this.consents = consents;
+		this.withdrawals = withdrawals;
 	}
 
 	@Override
@@ -140,15 +146,37 @@ public class PortalServiceImpl implements PortalService {
 
 	@Override
 	public PublicConsentView view(String consentId, String viewToken, String clientIp) {
+		String id = tokenConsent(consentId, viewToken);
+		ConsentDetail detail = details.beneficiaryView(id, firstIp(clientIp));
+		String name = consents.findBeneficiaryName(detail.beneficiaryRegId()).map(BeneficiaryName::fullName)
+				.orElse(null);
+		return PublicConsentView.from(detail, name, withdrawals.now(detail.beneficiaryRegId()),
+				withdrawals.erasureRequests(detail.beneficiaryRegId()));
+	}
+
+	@Override
+	public PublicConsentView withdraw(String consentId, String viewToken, PortalWithdrawalRequest body,
+			String requestKey, String clientIp) {
+		String id = tokenConsent(consentId, viewToken);
+		withdrawals.withdraw(id, body, requestKey, firstIp(clientIp));
+		return view(id, viewToken, clientIp);
+	}
+
+	@Override
+	public RightsRequestView requestErasure(String consentId, String viewToken, PortalErasureRequest body,
+			String requestKey, String clientIp) {
+		String id = tokenConsent(consentId, viewToken);
+		return withdrawals.requestErasure(id, body.remarks(), requestKey, firstIp(clientIp));
+	}
+
+	/** The consent the view token opens; {@code UNAUTHENTICATED} unless it is {@code consentId}. */
+	private String tokenConsent(String consentId, String viewToken) {
 		String id = ConsentIds.normalise(consentId);
 		if (id == null || viewToken == null || viewToken.isBlank()
 				|| !store.tokenConsent(Sha256.hex(viewToken)).filter(id::equals).isPresent()) {
 			throw new ConsentApiException(ErrorCode.UNAUTHENTICATED);
 		}
-		ConsentDetail detail = details.beneficiaryView(id, firstIp(clientIp));
-		String name = consents.findBeneficiaryName(detail.beneficiaryRegId()).map(BeneficiaryName::fullName)
-				.orElse(null);
-		return PublicConsentView.from(detail, name);
+		return id;
 	}
 
 	private static String consentIdOf(String consentId) {

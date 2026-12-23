@@ -23,8 +23,11 @@
 package com.iemr.consent.service.portal;
 
 import com.iemr.consent.model.portal.PortalChallengeView;
+import com.iemr.consent.model.portal.PortalErasureRequest;
 import com.iemr.consent.model.portal.PortalTokenView;
+import com.iemr.consent.model.portal.PortalWithdrawalRequest;
 import com.iemr.consent.model.portal.PublicConsentView;
+import com.iemr.consent.model.rights.RightsRequestView;
 
 /**
  * The beneficiary portal (feature 020): the beneficiary opens the consent link from the SMS, proves the phone the SMS
@@ -40,4 +43,15 @@ public interface PortalService {
 
 	/** P3: the consent, for a valid view token of that consent. */
 	PublicConsentView view(String consentId, String viewToken, String clientIp);
+
+	/**
+	 * P4: the beneficiary withdraws purposes of that consent (recorded like API 11, nothing deleted) and gets the
+	 * consent back with each purpose's state today.
+	 */
+	PublicConsentView withdraw(String consentId, String viewToken, PortalWithdrawalRequest body, String requestKey,
+			String clientIp);
+
+	/** P5: the beneficiary asks for their data to be erased; returns the reference number to quote. */
+	RightsRequestView requestErasure(String consentId, String viewToken, PortalErasureRequest body, String requestKey,
+			String clientIp);
 }

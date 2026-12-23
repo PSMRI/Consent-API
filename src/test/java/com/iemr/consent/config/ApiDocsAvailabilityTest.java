@@ -44,6 +44,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.iemr.consent.repository.rights.RightsRequestRepository;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
 import com.iemr.consent.repository.audit.AuditLogRepository;
 import com.iemr.consent.repository.consent.ConsentPurposeRepository;
@@ -143,6 +144,9 @@ class ApiDocsAvailabilityTest {
 	@MockBean
 	LegacyRowRepository legacyRowRepository;
 
+	@MockBean
+	RightsRequestRepository rightsRequestRepository;
+
 	@Nested
 	@TestPropertySource(properties = { "springdoc.api-docs.enabled=true", "springdoc.swagger-ui.enabled=true" })
 	@DisplayName("US4-1: docs enabled")
@@ -177,7 +181,13 @@ class ApiDocsAvailabilityTest {
 					"/consent/v1/sync/mobile/saveAll", "/consent/v1/sync/mobile/getAll",
 					"/consent/v1/purposes", "/consent/v1/languages", "/consent/v1/public/consents/{consentId}/otp",
 					"/consent/v1/public/consents/{consentId}/otp/{challengeId}/verify",
-					"/consent/v1/public/consents/{consentId}");
+					"/consent/v1/public/consents/{consentId}",
+					"/consent/v1/public/consents/{consentId}/withdrawal",
+					"/consent/v1/public/consents/{consentId}/erasure-request", "/consent/v1/rights-requests",
+					"/consent/v1/principals/{benRegId}/rights-requests", "/consent/v1/check",
+					"/consent/v1/admin/rights-requests", "/consent/v1/admin/rights-requests/{referenceNo}",
+					"/consent/v1/admin/rights-requests/{referenceNo}/decision",
+					"/consent/v1/admin/rights-requests/{referenceNo}/completion");
 			assertThat(json).doesNotContain("_test").doesNotContain("/error");
 			assertThat(docs.at("/components/schemas/ErrorCode/enum").size()).isEqualTo(26);
 			assertThat(docs.at("/components/securitySchemes").size()).isEqualTo(3);

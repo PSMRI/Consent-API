@@ -47,7 +47,10 @@ import com.iemr.consent.config.PortalProperties;
 import com.iemr.consent.data.notify.ConsentNotification;
 import com.iemr.consent.model.consent.ConsentDetail;
 import com.iemr.consent.model.portal.PortalChallengeView;
+import com.iemr.consent.model.portal.PortalErasureRequest;
 import com.iemr.consent.model.portal.PortalTokenView;
+import com.iemr.consent.model.portal.PortalWithdrawalRequest;
+import com.iemr.consent.model.principal.PurposeSelection;
 import com.iemr.consent.repository.consent.BeneficiaryName;
 import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
@@ -84,6 +87,8 @@ class PortalServiceImplTest {
 
 	private ConsentRepository consents;
 
+	private PortalWithdrawals withdrawals;
+
 	private PortalServiceImpl service;
 
 	@BeforeEach
@@ -93,9 +98,10 @@ class PortalServiceImplTest {
 		store = mock(PortalStore.class);
 		details = mock(ConsentDetailService.class);
 		consents = mock(ConsentRepository.class);
+		withdrawals = mock(PortalWithdrawals.class);
 		when(store.count(anyString(), any())).thenReturn(1L);
 		service = new PortalServiceImpl(notifications, encryptor, otpClient, store, details, PortalProperties.DEFAULTS,
-				consents);
+				consents, withdrawals);
 	}
 
 	private void smsSentTo(String phone) {
@@ -235,6 +241,32 @@ class PortalServiceImplTest {
 		assertThat(service.view(ID, "tok", IP).beneficiaryName()).isEqualTo("Ramesh Kumar");
 		assertThat(service.view(ID, "tok", IP).beneficiaryName()).isNull();
 		assertThat(name("A", "B", "C").fullName()).isEqualTo("A B C");
+	}
+
+	@Test
+	@DisplayName("P4: the token of that consent withdraws, then the consent is shown again")
+	void withdrawNeedsTheTokenOfThatConsent() {
+		when(store.tokenConsent(Sha256.hex("tok"))).thenReturn(Optional.of(ID));
+		ConsentDetail detail = PortalFixtures.detail(ID);
+		when(details.beneficiaryView(ID, "203.0.113.7")).thenReturn(detail);
+		PortalWithdrawalRequest body = new PortalWithdrawalRequest(PurposeSelection.everything(), null, null);
+
+		assertThat(service.withdraw(ID, "tok", body, "key", IP).consentId()).isEqualTo(ID);
+		verify(withdrawals).withdraw(ID, body, "key", "203.0.113.7");
+
+		assertCode(() -> service.withdraw(ID, "other", body, "key", IP), ErrorCode.UNAUTHENTICATED);
+		verify(withdrawals, times(1)).withdraw(any(), any(), any(), any());
+	}
+
+	@Test
+	@DisplayName("P5: the token of that consent raises an erasure request")
+	void erasureNeedsTheTokenOfThatConsent() {
+		when(store.tokenConsent(Sha256.hex("tok"))).thenReturn(Optional.of(ID));
+
+		service.requestErasure(ID, "tok", new PortalErasureRequest("delete"), "key", IP);
+		verify(withdrawals).requestErasure(ID, "delete", "key", "203.0.113.7");
+		assertCode(() -> service.requestErasure(ID, null, new PortalErasureRequest(null), "key", IP),
+				ErrorCode.UNAUTHENTICATED);
 	}
 
 	private static BeneficiaryName name(String first, String middle, String last) {

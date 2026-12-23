@@ -92,6 +92,21 @@ public interface AuditLogService {
 	String LEGACY_IMPORTED = "LEGACY_IMPORTED";
 
 	/**
+	 * Audit action for a new rights request (feature 021): the review of a withdrawal or an erasure request. Summary
+	 * {@code ref:<referenceNo>;type:<type>;channel:<channel>}; no remarks.
+	 */
+	String RIGHTS_REQUEST_RAISED = "RIGHTS_REQUEST_RAISED";
+
+	/** Audit action for a reviewer reading a rights request in full (A12). Summary {@code ref:<referenceNo>}. */
+	String RIGHTS_REQUEST_VIEWED = "RIGHTS_REQUEST_VIEWED";
+
+	/** Audit action for a review decision (A13). Summary {@code ref:<referenceNo>;decision:<decision>}; no notes. */
+	String RIGHTS_REQUEST_DECIDED = "RIGHTS_REQUEST_DECIDED";
+
+	/** Audit action for a completed anonymisation or deletion (A14). Summary {@code ref:<referenceNo>}; no notes. */
+	String RIGHTS_REQUEST_COMPLETED = "RIGHTS_REQUEST_COMPLETED";
+
+	/**
 	 * @param purposeSummary purpose codes with statuses, e.g. {@code P-REG:GRANTED,P-REM:DENIED}; no
 	 *                       personal values
 	 */

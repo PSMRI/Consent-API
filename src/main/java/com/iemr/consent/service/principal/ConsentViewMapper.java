@@ -35,6 +35,9 @@ import org.springframework.stereotype.Component;
 
 import com.iemr.consent.data.consent.Consent;
 import com.iemr.consent.data.consent.ConsentPurpose;
+import com.iemr.consent.data.consent.Decision;
+import com.iemr.consent.data.consent.EventType;
+import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.principal.ConsentEventView;
 import com.iemr.consent.model.principal.ConsentEventView.PurposeOutcome;
@@ -80,15 +83,34 @@ public class ConsentViewMapper {
 	 * @param rows   the events' purpose rows, in row-id order
 	 */
 	public List<ConsentEventView> history(List<Consent> events, List<ConsentPurpose> rows) {
-		Map<String, List<PurposeOutcome>> byEvent = rows.stream().collect(Collectors.groupingBy(
-				ConsentPurpose::getConsentId, LinkedHashMap::new,
-				Collectors.mapping(ConsentViewMapper::outcome, Collectors.toList())));
-		return events.stream().map(e -> event(e, byEvent.getOrDefault(e.getConsentId(), List.of())))
-				.toList();
+		Map<String, List<ConsentPurpose>> byEvent = rows.stream().collect(Collectors.groupingBy(
+				ConsentPurpose::getConsentId, LinkedHashMap::new, Collectors.toList()));
+		return events.stream().map(e -> event(e, byEvent.getOrDefault(e.getConsentId(), List.of()).stream()
+				.map(row -> outcome(e, row)).toList())).toList();
 	}
 
-	private static PurposeOutcome outcome(ConsentPurpose row) {
-		return new PurposeOutcome(row.getPurposeCode(), row.getStatus(), row.getVersionNo());
+	/**
+	 * The decision as the event recorded it. The supersede step overwrites a replaced row's status with SUPERSEDED,
+	 * so the recorded decision comes back from the event (a withdrawal) or the row's own decision (grant or deny).
+	 */
+	static PurposeOutcome outcome(Consent event, ConsentPurpose row) {
+		return new PurposeOutcome(row.getPurposeCode(), recorded(event, row), row.getVersionNo(), row.isCurrent());
+	}
+
+	/**
+	 * @param event the event that wrote the row
+	 * @param row   one of its purpose rows
+	 * @return the decision the event recorded: the row's status, or for a replaced row (SUPERSEDED) WITHDRAWN on a
+	 *         withdrawal, else GRANTED or DENIED from the row's decision
+	 */
+	public static PurposeStatus recorded(Consent event, ConsentPurpose row) {
+		if (row.getStatus() != PurposeStatus.SUPERSEDED) {
+			return row.getStatus();
+		}
+		if (event.getEventType() == EventType.WITHDRAWAL) {
+			return PurposeStatus.WITHDRAWN;
+		}
+		return row.getDecision() == Decision.GRANT ? PurposeStatus.GRANTED : PurposeStatus.DENIED;
 	}
 
 	private ConsentEventView event(Consent e, List<PurposeOutcome> purposes) {

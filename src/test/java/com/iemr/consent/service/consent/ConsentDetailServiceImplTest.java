@@ -236,7 +236,7 @@ class ConsentDetailServiceImplTest {
 	}
 
 	@Test
-	void expiredCurrentGrantShowsExpiredAndReplacedRowsKeepTheirStatus() {
+	void expiredCurrentGrantShowsExpiredAndReplacedRowsShowTheirRecordedDecision() {
 		stored(PrincipalFixtures.event(ID, AT));
 		when(decisions.findByConsentIdOrderByConsentPurposeIdAsc(ID)).thenReturn(List.of(
 				PrincipalFixtures.row(ID, "P-REM", PurposeStatus.GRANTED, 2, AT),
@@ -246,7 +246,7 @@ class ConsentDetailServiceImplTest {
 
 		assertThat(detail.purposes().get(0).status()).isEqualTo(PurposeStatus.EXPIRED);
 		assertThat(detail.purposes().get(0).current()).isTrue();
-		assertThat(detail.purposes().get(1).status()).isEqualTo(PurposeStatus.SUPERSEDED);
+		assertThat(detail.purposes().get(1).status()).isEqualTo(PurposeStatus.DENIED);
 		assertThat(detail.purposes().get(1).current()).isFalse();
 		assertThat(detail.purposes().get(1).name()).isNull();
 		assertThat(detail.purposes().get(1).isMandatory()).isFalse();

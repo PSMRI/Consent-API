@@ -24,6 +24,7 @@ package com.iemr.consent.model.portal;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 import com.iemr.consent.data.consent.ConsentMode;
 import com.iemr.consent.data.consent.ConsentingParty;
@@ -31,6 +32,7 @@ import com.iemr.consent.data.consent.Decision;
 import com.iemr.consent.data.consent.EventType;
 import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.model.consent.ConsentDetail;
+import com.iemr.consent.model.rights.RightsRequestView;
 
 /**
  * One consent as the beneficiary sees it (portal API P3, feature 020): what was agreed, when, in which language, the
@@ -51,34 +53,50 @@ import com.iemr.consent.model.consent.ConsentDetail;
  * @param withdrawalReason reason code of a WITHDRAWAL event
  * @param smsPhone         the phone the SMS went to, masked
  */
-public record PublicConsentView(String consentId, String beneficiaryName, EventType eventType, ConsentingParty consentingParty,
-		ConsentMode mode, String languageCode, Instant capturedAt, String serviceLine, Integer projectId,
-		Notice notice, List<Purpose> purposes, String withdrawalReason, String smsPhone) {
+public record PublicConsentView(String consentId, String beneficiaryName, EventType eventType,
+		ConsentingParty consentingParty, ConsentMode mode, String languageCode, Instant capturedAt,
+		String serviceLine, Integer projectId, Notice notice, List<Purpose> purposes, String withdrawalReason,
+		String smsPhone, List<RightsRequestView> erasureRequests) {
 
 	/** The notice shown, in the language shown. */
 	public record Notice(Integer versionNo, Instant publishedAt, String languageName, String body, String dataItems,
 			String recipients, String retention, String withdrawalInfo, String grievanceInfo) {
 	}
 
-	/** One purpose: the decision given and its state today ({@code current} false once replaced). */
+	/**
+	 * One purpose: the decision given in this consent ({@code status}, {@code current} false once replaced) and
+	 * the patient's decision today ({@code statusNow}, e.g. WITHDRAWN, since {@code statusNowSince});
+	 * {@code canWithdraw} when it is granted today (P4).
+	 */
 	public record Purpose(String purposeCode, String name, String description, boolean isMandatory,
-			Decision decision, PurposeStatus status, boolean current, Instant validUntil) {
+			Decision decision, PurposeStatus status, boolean current, Instant validUntil, PurposeStatus statusNow,
+			Instant statusNowSince, boolean canWithdraw) {
 	}
 
-	/** The beneficiary's part of a consent read in full, with their name. */
-	public static PublicConsentView from(ConsentDetail d, String beneficiaryName) {
+	/** A purpose's decision today. */
+	public record Now(PurposeStatus status, Instant since) {
+	}
+
+	/** The beneficiary's part of a consent read in full, with their name and each purpose's state today. */
+	public static PublicConsentView from(ConsentDetail d, String beneficiaryName, Map<String, Now> today,
+			List<RightsRequestView> erasureRequests) {
 		ConsentDetail.NoticeShown n = d.notice();
 		Notice notice = n == null ? null
 				: new Notice(n.versionNo(), n.publishedAt(), n.languageName(), n.body(), n.dataItems(),
 						n.recipients(), n.retention(), n.withdrawalInfo(), n.grievanceInfo());
 		List<Purpose> purposes = d.purposes().stream()
-				.map(p -> new Purpose(p.purposeCode(), p.name(), p.description(), p.isMandatory(),
-						p.decision(), p.status(), p.current(), p.validUntil()))
+				.map(p -> {
+					Now now = today.get(p.purposeCode());
+					PurposeStatus statusNow = now == null ? null : now.status();
+					return new Purpose(p.purposeCode(), p.name(), p.description(), p.isMandatory(), p.decision(),
+							p.status(), p.current(), p.validUntil(), statusNow, now == null ? null : now.since(),
+							statusNow == PurposeStatus.GRANTED);
+				})
 				.toList();
 		ConsentDetail.Capture capture = d.capture();
 		return new PublicConsentView(d.consentId(), beneficiaryName, d.eventType(), d.consentingParty(), d.mode(),
 				d.languageCode(), capture.capturedAt(), capture.serviceLine(), capture.projectId(), notice, purposes,
 				d.withdrawal() == null ? null : d.withdrawal().reason(),
-				d.notification() == null ? null : d.notification().maskedPhone());
+				d.notification() == null ? null : d.notification().maskedPhone(), erasureRequests);
 	}
 }

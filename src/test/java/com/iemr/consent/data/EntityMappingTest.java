@@ -217,6 +217,19 @@ class EntityMappingTest {
 	}
 
 	@Test
+	void rightsRequestMapsTheV46Columns() {
+		Set<String> want = new TreeSet<>(List.of("RightsRequestID", "ReferenceNo", "RequestType", "SourceKey",
+				"BeneficiaryRegID", "ConsentID", "PurposeCodes", "Channel", "ServiceLine", "ProviderServiceMapID",
+				"FacilityID", "RequestedBy", "RemarksEncrypted", "Status", "RaisedAt", "DueAt", "Decision",
+				"LegalReason", "DecisionNoteEncrypted", "DecidedBy", "DecidedAt", "CompletionNoteEncrypted",
+				"CompletedBy", "CompletedAt"));
+		want.addAll(AUDIT);
+		assertThat(com.iemr.consent.data.rights.RightsRequest.class.getAnnotation(Table.class).name())
+				.isEqualTo("cm_rights_request");
+		assertThat(columns(com.iemr.consent.data.rights.RightsRequest.class)).isEqualTo(want);
+	}
+
+	@Test
 	void appendOnlyTablesExtendAuditColumns() {
 		for (Class<?> entity : APPEND_ONLY) {
 			assertThat(AuditColumns.class.isAssignableFrom(entity)).as(entity.getSimpleName()).isTrue();

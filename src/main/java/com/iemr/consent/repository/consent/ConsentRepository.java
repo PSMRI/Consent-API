@@ -73,4 +73,13 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 			+ " where o.createdBy = :user and o.deleted = false) order by c.serverReceivedAt asc")
 	List<Consent> findChangesForPatientsOf(@Param("user") String createdBy, @Param("from") Instant from,
 			@Param("to") Instant to);
+
+	/**
+	 * Withdrawals captured since {@code since} that have no review yet (feature 021): van withdrawals uploaded to
+	 * central, or any missed. At most 500 a run, oldest first.
+	 */
+	@Query(value = "SELECT c.* FROM cm_consent c WHERE c.EventType = 'WITHDRAWAL' AND c.CapturedAt >= :since"
+			+ " AND NOT EXISTS (SELECT 1 FROM cm_rights_request r WHERE r.SourceKey = CONCAT('W:', c.ConsentID))"
+			+ " ORDER BY c.CapturedAt LIMIT 500", nativeQuery = true)
+	List<Consent> findWithdrawalsWithoutReview(@Param("since") Instant since);
 }

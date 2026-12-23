@@ -24,11 +24,15 @@ package com.iemr.consent.model.portal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 
 import com.iemr.consent.data.consent.Decision;
 import com.iemr.consent.data.consent.EventType;
+import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.model.consent.ConsentDetail;
+import com.iemr.consent.model.principal.PurposeSelection;
 import com.iemr.consent.service.portal.PortalFixtures;
 
 /** Feature 020: what the beneficiary sees of a consent. */
@@ -36,7 +40,8 @@ class PublicConsentViewTest {
 
 	@Test
 	void theBeneficiaryPartOfAConsent() {
-		PublicConsentView view = PublicConsentView.from(PortalFixtures.detail("26122212345"), "Ramesh Kumar");
+		PublicConsentView view = PublicConsentView.from(PortalFixtures.detail("26122212345"), "Ramesh Kumar",
+				Map.of("P-REG", new PublicConsentView.Now(PurposeStatus.GRANTED, PortalFixtures.AT)), java.util.List.of());
 
 		assertThat(view.consentId()).isEqualTo("26122212345");
 		assertThat(view.beneficiaryName()).isEqualTo("Ramesh Kumar");
@@ -53,6 +58,9 @@ class PublicConsentViewTest {
 			assertThat(p.name()).isEqualTo("Registration");
 			assertThat(p.decision()).isEqualTo(Decision.GRANT);
 			assertThat(p.current()).isTrue();
+			assertThat(p.statusNow()).isEqualTo(PurposeStatus.GRANTED);
+			assertThat(p.statusNowSince()).isEqualTo(PortalFixtures.AT);
+			assertThat(p.canWithdraw()).isTrue();
 		});
 		assertThat(view.smsPhone()).isEqualTo("******3210");
 		assertThat(view.withdrawalReason()).isNull();
@@ -61,11 +69,23 @@ class PublicConsentViewTest {
 	@Test
 	void noNoticeNoSmsAndAWithdrawalReason() {
 		PublicConsentView view = PublicConsentView.from(PortalFixtures.detail("26122212345", null, null,
-				new ConsentDetail.Withdrawal("NO_LONGER_NEEDED", "private remarks")), null);
+				new ConsentDetail.Withdrawal("NO_LONGER_NEEDED", "private remarks")), null,
+				Map.of("P-REG", new PublicConsentView.Now(PurposeStatus.WITHDRAWN, PortalFixtures.AT)), java.util.List.of());
 
 		assertThat(view.notice()).isNull();
 		assertThat(view.smsPhone()).isNull();
 		assertThat(view.withdrawalReason()).isEqualTo("NO_LONGER_NEEDED");
+		assertThat(view.purposes()).singleElement().satisfies(p -> {
+			assertThat(p.statusNow()).isEqualTo(PurposeStatus.WITHDRAWN);
+			assertThat(p.canWithdraw()).isFalse();
+		});
+		assertThat(PublicConsentView.from(PortalFixtures.detail("26122212345"), null, Map.of(), java.util.List.of())
+				.purposes())
+				.singleElement().satisfies(p -> {
+					assertThat(p.statusNow()).isNull();
+					assertThat(p.statusNowSince()).isNull();
+					assertThat(p.canWithdraw()).isFalse();
+				});
 		assertThat(view.toString()).doesNotContain("private remarks");
 	}
 
@@ -73,5 +93,7 @@ class PublicConsentViewTest {
 	void requestsHidePhoneAndToken() {
 		assertThat(new PortalOtpRequest("9876543210").toString()).doesNotContain("9876543210");
 		assertThat(new PortalTokenView("secret", 900).toString()).doesNotContain("secret");
+		assertThat(new PortalWithdrawalRequest(PurposeSelection.everything(), "R", "my remarks").toString())
+				.doesNotContain("my remarks");
 	}
 }

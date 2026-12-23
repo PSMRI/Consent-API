@@ -60,6 +60,7 @@ import com.iemr.consent.repository.consent.GuardianLinkRepository;
 import com.iemr.consent.repository.grant.AccessGrantRepository;
 import com.iemr.consent.service.audit.AuditLogService;
 import com.iemr.consent.service.grant.AccessGrantService;
+import com.iemr.consent.service.rights.RightsRequestWriter;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.PrincipalFixtures;
 import com.iemr.consent.support.TestFixtures;
@@ -85,6 +86,8 @@ class WithdrawalWriterTest {
 
 	private AuditLogService audit;
 
+	private RightsRequestWriter reviews;
+
 	private WithdrawalWriter writer;
 
 	private final List<ConsentPurpose> saved = new ArrayList<>();
@@ -109,7 +112,8 @@ class WithdrawalWriterTest {
 		PrincipalEventFactory events = new PrincipalEventFactory(consents, decisions, links,
 				new FieldEncryptor(TestFixtures.consentProperties()), TestFixtures.CLOCK,
 				TestFixtures.consentProperties());
-		writer = new WithdrawalWriter(decisions, grants, grantService, events, status, audit);
+		reviews = mock(RightsRequestWriter.class);
+		writer = new WithdrawalWriter(decisions, grants, grantService, events, status, audit, reviews);
 	}
 
 	private void current(ConsentPurpose... rows) {
@@ -161,6 +165,7 @@ class WithdrawalWriterTest {
 		verify(grantService).revokeForWithdrawal(open, Set.of("P-REM"), ConsentFixtures.WORKER, IP);
 		verify(audit).append(AuditLogService.CONSENT_WITHDRAWN, event.getValue().getConsentId(), BEN,
 				"P-REM:WITHDRAWN", "WITHDRAWN", 42L, IP);
+		verify(reviews).openWithdrawalReview(event.getValue(), Set.of("P-REM"), IP);
 	}
 
 	@Test
