@@ -29,6 +29,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -47,6 +48,8 @@ import com.iemr.consent.data.notify.ConsentNotification;
 import com.iemr.consent.model.consent.ConsentDetail;
 import com.iemr.consent.model.portal.PortalChallengeView;
 import com.iemr.consent.model.portal.PortalTokenView;
+import com.iemr.consent.repository.consent.BeneficiaryName;
+import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
 import com.iemr.consent.service.consent.ConsentDetailService;
 import com.iemr.consent.service.otp.CommonApiOtpClient;
@@ -79,6 +82,8 @@ class PortalServiceImplTest {
 
 	private ConsentDetailService details;
 
+	private ConsentRepository consents;
+
 	private PortalServiceImpl service;
 
 	@BeforeEach
@@ -87,8 +92,10 @@ class PortalServiceImplTest {
 		otpClient = mock(CommonApiOtpClient.class);
 		store = mock(PortalStore.class);
 		details = mock(ConsentDetailService.class);
+		consents = mock(ConsentRepository.class);
 		when(store.count(anyString(), any())).thenReturn(1L);
-		service = new PortalServiceImpl(notifications, encryptor, otpClient, store, details, PortalProperties.DEFAULTS);
+		service = new PortalServiceImpl(notifications, encryptor, otpClient, store, details, PortalProperties.DEFAULTS,
+				consents);
 	}
 
 	private void smsSentTo(String phone) {
@@ -205,13 +212,49 @@ class PortalServiceImplTest {
 		when(details.beneficiaryView(ID, "203.0.113.7")).thenReturn(detail);
 
 		assertThat(service.view(ID, "tok", IP).consentId()).isEqualTo(ID);
+		assertThat(service.view(ID, "tok", IP).beneficiaryName()).as("identity has no row yet").isNull();
 
 		assertCode(() -> service.view("26122200000", "tok", IP), ErrorCode.UNAUTHENTICATED);
 		assertCode(() -> service.view(ID, "other", IP), ErrorCode.UNAUTHENTICATED);
 		assertCode(() -> service.view(ID, null, IP), ErrorCode.UNAUTHENTICATED);
 		assertCode(() -> service.view(ID, " ", IP), ErrorCode.UNAUTHENTICATED);
 		assertCode(() -> service.view("x", "tok", IP), ErrorCode.UNAUTHENTICATED);
-		verify(details).beneficiaryView(ID, "203.0.113.7");
+		verify(details, times(2)).beneficiaryView(ID, "203.0.113.7");
+	}
+
+	@Test
+	@DisplayName("P3: shows the beneficiary's full name from identity, blank parts left out")
+	void viewShowsTheBeneficiaryName() {
+		when(store.tokenConsent(Sha256.hex("tok"))).thenReturn(Optional.of(ID));
+		ConsentDetail detail = PortalFixtures.detail(ID);
+		when(details.beneficiaryView(ID, "203.0.113.7")).thenReturn(detail);
+		when(consents.findBeneficiaryName(detail.beneficiaryRegId()))
+				.thenReturn(Optional.of(name(" Ramesh ", null, "Kumar")))
+				.thenReturn(Optional.of(name(" ", "", null)));
+
+		assertThat(service.view(ID, "tok", IP).beneficiaryName()).isEqualTo("Ramesh Kumar");
+		assertThat(service.view(ID, "tok", IP).beneficiaryName()).isNull();
+		assertThat(name("A", "B", "C").fullName()).isEqualTo("A B C");
+	}
+
+	private static BeneficiaryName name(String first, String middle, String last) {
+		return new BeneficiaryName() {
+
+			@Override
+			public String getFirstName() {
+				return first;
+			}
+
+			@Override
+			public String getMiddleName() {
+				return middle;
+			}
+
+			@Override
+			public String getLastName() {
+				return last;
+			}
+		};
 	}
 
 	@Test

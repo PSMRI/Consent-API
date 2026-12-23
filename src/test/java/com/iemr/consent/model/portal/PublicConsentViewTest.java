@@ -36,9 +36,10 @@ class PublicConsentViewTest {
 
 	@Test
 	void theBeneficiaryPartOfAConsent() {
-		PublicConsentView view = PublicConsentView.from(PortalFixtures.detail("26122212345"));
+		PublicConsentView view = PublicConsentView.from(PortalFixtures.detail("26122212345"), "Ramesh Kumar");
 
 		assertThat(view.consentId()).isEqualTo("26122212345");
+		assertThat(view.beneficiaryName()).isEqualTo("Ramesh Kumar");
 		assertThat(view.eventType()).isEqualTo(EventType.NEW);
 		assertThat(view.capturedAt()).isEqualTo(PortalFixtures.AT);
 		assertThat(view.serviceLine()).isEqualTo("MMU");
@@ -60,7 +61,7 @@ class PublicConsentViewTest {
 	@Test
 	void noNoticeNoSmsAndAWithdrawalReason() {
 		PublicConsentView view = PublicConsentView.from(PortalFixtures.detail("26122212345", null, null,
-				new ConsentDetail.Withdrawal("NO_LONGER_NEEDED", "private remarks")));
+				new ConsentDetail.Withdrawal("NO_LONGER_NEEDED", "private remarks")), null);
 
 		assertThat(view.notice()).isNull();
 		assertThat(view.smsPhone()).isNull();

@@ -38,6 +38,7 @@ import com.iemr.consent.model.consent.ConsentDetail;
  * phone is masked.
  *
  * @param consentId        the consent ID in the SMS
+ * @param beneficiaryName  the beneficiary's full name from identity; {@code null} when identity has none yet
  * @param eventType        NEW, UPDATE, RENEWAL, WITHDRAWAL or LEGACY
  * @param consentingParty  SELF or GUARDIAN
  * @param mode             how the consent was taken
@@ -50,7 +51,7 @@ import com.iemr.consent.model.consent.ConsentDetail;
  * @param withdrawalReason reason code of a WITHDRAWAL event
  * @param smsPhone         the phone the SMS went to, masked
  */
-public record PublicConsentView(String consentId, EventType eventType, ConsentingParty consentingParty,
+public record PublicConsentView(String consentId, String beneficiaryName, EventType eventType, ConsentingParty consentingParty,
 		ConsentMode mode, String languageCode, Instant capturedAt, String serviceLine, Integer projectId,
 		Notice notice, List<Purpose> purposes, String withdrawalReason, String smsPhone) {
 
@@ -64,8 +65,8 @@ public record PublicConsentView(String consentId, EventType eventType, Consentin
 			Decision decision, PurposeStatus status, boolean current, Instant validUntil) {
 	}
 
-	/** The beneficiary's part of a consent read in full. */
-	public static PublicConsentView from(ConsentDetail d) {
+	/** The beneficiary's part of a consent read in full, with their name. */
+	public static PublicConsentView from(ConsentDetail d, String beneficiaryName) {
 		ConsentDetail.NoticeShown n = d.notice();
 		Notice notice = n == null ? null
 				: new Notice(n.versionNo(), n.publishedAt(), n.languageName(), n.body(), n.dataItems(),
@@ -75,7 +76,7 @@ public record PublicConsentView(String consentId, EventType eventType, Consentin
 						p.decision(), p.status(), p.current(), p.validUntil()))
 				.toList();
 		ConsentDetail.Capture capture = d.capture();
-		return new PublicConsentView(d.consentId(), d.eventType(), d.consentingParty(), d.mode(),
+		return new PublicConsentView(d.consentId(), beneficiaryName, d.eventType(), d.consentingParty(), d.mode(),
 				d.languageCode(), capture.capturedAt(), capture.serviceLine(), capture.projectId(), notice, purposes,
 				d.withdrawal() == null ? null : d.withdrawal().reason(),
 				d.notification() == null ? null : d.notification().maskedPhone());

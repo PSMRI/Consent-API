@@ -119,12 +119,13 @@ class PortalControllerTest {
 	@Test
 	void viewWithAndWithoutToken() throws Exception {
 		when(service.view(eq(ID), eq("tok"), anyString()))
-				.thenReturn(PublicConsentView.from(PortalFixtures.detail(ID)));
+				.thenReturn(PublicConsentView.from(PortalFixtures.detail(ID), "Ramesh Kumar"));
 		when(service.view(eq(ID), isNull(), anyString()))
 				.thenThrow(new ConsentApiException(ErrorCode.UNAUTHENTICATED));
 
 		mvc.perform(get("/consent/v1/public/consents/" + ID).header("X-Consent-View-Token", "tok"))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.data.consentId").value(ID))
+				.andExpect(jsonPath("$.data.beneficiaryName").value("Ramesh Kumar"))
 				.andExpect(jsonPath("$.data.purposes[0].purposeCode").value("P-REG"))
 				.andExpect(jsonPath("$.data.smsPhone").value("******3210"));
 		mvc.perform(get("/consent/v1/public/consents/" + ID)).andExpect(status().isUnauthorized())

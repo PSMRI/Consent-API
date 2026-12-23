@@ -36,6 +36,9 @@ import com.iemr.consent.data.notify.ConsentNotification;
 import com.iemr.consent.model.portal.PortalChallengeView;
 import com.iemr.consent.model.portal.PortalTokenView;
 import com.iemr.consent.model.portal.PublicConsentView;
+import com.iemr.consent.model.consent.ConsentDetail;
+import com.iemr.consent.repository.consent.BeneficiaryName;
+import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
 import com.iemr.consent.service.consent.ConsentDetailService;
 import com.iemr.consent.service.consent.ConsentIds;
@@ -54,7 +57,8 @@ import com.iemr.consent.utils.response.FieldErrorDetail;
  * learns whether a phone matched. Limited per consent ID and per client IP.</li>
  * <li>P2: wrong codes count against the challenge; after {@code max-attempts} it is locked. A right code ends the
  * challenge and returns a random view token; only its SHA-256 is kept, in Redis, for {@code view-token-minutes}.</li>
- * <li>P3: the token opens only its own consent. Every read is audited as {@code BENEFICIARY_VIEWED}.</li>
+ * <li>P3: the token opens only its own consent, shown with the beneficiary's full name from identity (the reader
+ * proved the phone the consent SMS went to). Every read is audited as {@code BENEFICIARY_VIEWED}.</li>
  * </ul>
  * Phones, codes and tokens are never logged.
  */
@@ -77,17 +81,20 @@ public class PortalServiceImpl implements PortalService {
 
 	private final PortalProperties settings;
 
+	private final ConsentRepository consents;
+
 	private final SecureRandom random = new SecureRandom();
 
 	public PortalServiceImpl(ConsentNotificationRepository notifications, FieldEncryptor encryptor,
 			CommonApiOtpClient otpClient, PortalStore store, ConsentDetailService details,
-			PortalProperties settings) {
+			PortalProperties settings, ConsentRepository consents) {
 		this.notifications = notifications;
 		this.encryptor = encryptor;
 		this.otpClient = otpClient;
 		this.store = store;
 		this.details = details;
 		this.settings = settings;
+		this.consents = consents;
 	}
 
 	@Override
@@ -138,7 +145,10 @@ public class PortalServiceImpl implements PortalService {
 				|| !store.tokenConsent(Sha256.hex(viewToken)).filter(id::equals).isPresent()) {
 			throw new ConsentApiException(ErrorCode.UNAUTHENTICATED);
 		}
-		return PublicConsentView.from(details.beneficiaryView(id, firstIp(clientIp)));
+		ConsentDetail detail = details.beneficiaryView(id, firstIp(clientIp));
+		String name = consents.findBeneficiaryName(detail.beneficiaryRegId()).map(BeneficiaryName::fullName)
+				.orElse(null);
+		return PublicConsentView.from(detail, name);
 	}
 
 	private static String consentIdOf(String consentId) {
