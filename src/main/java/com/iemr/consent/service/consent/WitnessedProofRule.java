@@ -27,11 +27,17 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 import com.iemr.consent.data.consent.ConsentMode;
+import com.iemr.consent.data.consent.ConsentingParty;
 import com.iemr.consent.data.evidence.ConsentEvidence;
 import com.iemr.consent.model.consent.SaveConsentRequest;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** WITNESSED mode: witness name and relationship (proposal §3.1, M3). */
+/**
+ * WITNESSED mode ("Guardian / Representative"): with consenting party SELF, the representative's name and
+ * relationship in the witness fields (proposal §3.1, M3). With consenting party GUARDIAN the guardian is the
+ * representative: the guardian block ({@link GuardianRule}) carries the name and relationship, and the witness
+ * fields are optional.
+ */
 @Component
 public class WitnessedProofRule implements ModeProofRule {
 
@@ -42,6 +48,9 @@ public class WitnessedProofRule implements ModeProofRule {
 
 	@Override
 	public void check(SaveConsentRequest request, AuthenticatedUser user, List<ConsentEvidence> evidence) {
+		if (request.consentingParty() == ConsentingParty.GUARDIAN) {
+			return;
+		}
 		if (request.proof() == null || ConsentRules.blank(request.proof().witnessName())
 				|| ConsentRules.blank(request.proof().witnessRelationship())) {
 			throw ConsentRules.invalid("proof.witnessName", "witness name and relationship are required");

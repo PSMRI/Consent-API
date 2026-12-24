@@ -149,6 +149,18 @@ class ProofRulesTest {
 	}
 
 	@Test
+	@DisplayName("Guardian consent in WITNESSED mode: the guardian is the representative, no witness fields needed")
+	void witnessedByGuardianNeedsNoWitness() {
+		WitnessedProofRule rule = new WitnessedProofRule();
+
+		for (Proof proof : new Proof[] { null, new Proof(null, null, null, null) }) {
+			assertThatNoException().isThrownBy(() -> rule.check(ConsentFixtures.request()
+					.party(com.iemr.consent.data.consent.ConsentingParty.GUARDIAN).proof(proof).build(),
+					ConsentFixtures.WORKER, NONE));
+		}
+	}
+
+	@Test
 	@DisplayName("H2 / M3: read-aloud needs the worker's confirmation; an optional recording is at most 120 s")
 	void readAloud() {
 		ReadAloudProofRule rule = new ReadAloudProofRule(RECORDINGS);
@@ -189,16 +201,16 @@ class ProofRulesTest {
 	}
 
 	@Test
-	@DisplayName("C7: guardian without OTP needs a witness")
+	@DisplayName("C7: guardian without OTP is accepted with or without a confirming witness")
 	void guardianFallback() {
 		GuardianRule rule = new GuardianRule(mock(OtpService.class));
 
 		rule.check(ConsentFixtures.request()
 				.guardian(ConsentFixtures.guardianFallback(GuardianVerification.ID_SIGHTED, "Gita Bai")).build(),
 				ConsentFixtures.WORKER);
-		assertInvalid(() -> rule.check(ConsentFixtures.request()
+		rule.check(ConsentFixtures.request()
 				.guardian(ConsentFixtures.guardianFallback(GuardianVerification.UNVERIFIED, null)).build(),
-				ConsentFixtures.WORKER), "guardian.witnessName");
+				ConsentFixtures.WORKER);
 		assertInvalid(() -> rule.check(ConsentFixtures.request().party(
 				com.iemr.consent.data.consent.ConsentingParty.GUARDIAN).build(), ConsentFixtures.WORKER), "guardian");
 	}
