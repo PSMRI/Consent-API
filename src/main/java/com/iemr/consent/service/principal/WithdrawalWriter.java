@@ -42,6 +42,7 @@ import com.iemr.consent.repository.consent.ConsentPurposeRepository;
 import com.iemr.consent.repository.grant.AccessGrantRepository;
 import com.iemr.consent.service.audit.AuditLogService;
 import com.iemr.consent.service.grant.AccessGrantService;
+import com.iemr.consent.service.rights.RightsRequestWriter;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
@@ -49,7 +50,8 @@ import com.iemr.consent.utils.exception.ErrorCode;
 /**
  * Writes one withdrawal (front-end API 11; FR-009 – FR-012) in a single transaction: lock and check the
  * named decisions, record a WITHDRAWAL event with each purpose WITHDRAWN at the next version, end every
- * pending or active access grant covering a withdrawn purpose, and audit it.
+ * pending or active access grant covering a withdrawn purpose, audit it, and open its review for the admin or
+ * grievance officer (feature 021, C13).
  *
  * <p>The patient may withdraw any purpose they granted, mandatory ones included: the mandatory flag applies
  * only when consent is taken. Checks run in this order (research R3): no current decision (422), stale
@@ -70,15 +72,18 @@ public class WithdrawalWriter {
 
 	private final AuditLogService auditLogService;
 
+	private final RightsRequestWriter reviews;
+
 	public WithdrawalWriter(ConsentPurposeRepository purposeRepository, AccessGrantRepository grantRepository,
 			AccessGrantService grantService, PrincipalEventFactory events, EffectiveStatus effectiveStatus,
-			AuditLogService auditLogService) {
+			AuditLogService auditLogService, RightsRequestWriter reviews) {
 		this.purposeRepository = purposeRepository;
 		this.grantRepository = grantRepository;
 		this.grantService = grantService;
 		this.events = events;
 		this.effectiveStatus = effectiveStatus;
 		this.auditLogService = auditLogService;
+		this.reviews = reviews;
 	}
 
 	@Transactional
@@ -105,6 +110,7 @@ public class WithdrawalWriter {
 				.collect(Collectors.joining(","));
 		auditLogService.append(AuditLogService.CONSENT_WITHDRAWN, event.getConsentId(), benRegId, summary,
 				PurposeStatus.WITHDRAWN.name(), user.userId(), sourceIp);
+		reviews.openWithdrawalReview(event, codes, sourceIp);
 	}
 
 	/** {@code ALL}: every purpose the patient currently has granted. */

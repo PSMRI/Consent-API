@@ -27,7 +27,11 @@ package com.iemr.consent.model.notice;
  *
  * @param languageCode e.g. {@code hi}
  * @param languageName e.g. {@code हिन्दी}
- * @param hasAudio     the notice has a recorded audio version
+ * @param hasAudio      the notice has a recorded audio version
+ * @param nativeName    name in its own script ({@code cm_language}, feature 018); the {@code languageName} when the
+ *                      code is not in the language master
+ * @param textDirection {@code LTR} or {@code RTL} ({@code cm_language}); {@code LTR} when not in the master
  */
-public record NoticeLanguage(String languageCode, String languageName, boolean hasAudio) {
+public record NoticeLanguage(String languageCode, String languageName, boolean hasAudio, String nativeName,
+		String textDirection) {
 }

@@ -70,7 +70,8 @@ class LegacyRowCheckerTest {
 				.filter(p -> i.<Collection<String>>getArgument(0)
 								.contains(p.getPurposeCode())).toList());
 		when(noticeService.languages(NoticeContext.REGISTRATION, null)).thenReturn(List.of(
-				new NoticeLanguage("en", "English", true), new NoticeLanguage("hi", "Hindi", false)));
+				new NoticeLanguage("en", "English", true, "English", "LTR"),
+				new NoticeLanguage("hi", "Hindi", false, "Hindi", "LTR")));
 		checker = new LegacyRowChecker(purposes, noticeService, legacyRows, TestFixtures.CLOCK);
 	}
 

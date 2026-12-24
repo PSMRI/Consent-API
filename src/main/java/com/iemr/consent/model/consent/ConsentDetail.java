@@ -36,6 +36,7 @@ import com.iemr.consent.data.consent.GuardianType;
 import com.iemr.consent.data.consent.GuardianVerification;
 import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.data.consent.SyncStatus;
+import com.iemr.consent.data.evidence.AudioType;
 import com.iemr.consent.data.evidence.EvidenceType;
 import com.iemr.consent.data.notice.NoticeContext;
 
@@ -99,11 +100,14 @@ public record ConsentDetail(String consentId, Long beneficiaryRegId, EventType e
 
 	/**
 	 * One proof row. Files ({@code isFile}) are played with
-	 * {@code GET /consent/v1/evidence/{evidenceId}/content}.
+	 * {@code GET /consent/v1/evidence/{evidenceId}/content}. An {@code AUDIO_PLAYBACK} row (feature 019) has
+	 * {@code audioType}, the device times play started and ended, {@code playedToEnd} and the seconds played in
+	 * {@code durationSec}.
 	 */
 	public record Proof(String evidenceId, EvidenceType type, boolean isFile, String contentType, Long sizeBytes,
 			BigDecimal durationSec, String witnessName, String witnessRelationship, String otpStatus,
 			String maskedPhone, String declarationText, DeclarationWording declarationWording,
+			AudioType audioType, Instant playbackStartedAt, Instant playbackEndedAt, Boolean playedToEnd,
 			String createdBy,
 			Instant createdAt) {
 	}

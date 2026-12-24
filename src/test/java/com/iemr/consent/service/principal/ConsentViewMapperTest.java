@@ -33,6 +33,7 @@ import org.junit.jupiter.api.Test;
 import com.iemr.consent.data.consent.Consent;
 import com.iemr.consent.data.consent.ConsentMode;
 import com.iemr.consent.data.consent.ConsentPurpose;
+import com.iemr.consent.data.consent.EventType;
 import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.data.notice.Purpose;
 import com.iemr.consent.model.principal.ConsentEventView;
@@ -89,7 +90,7 @@ class ConsentViewMapperTest {
 
 		assertThat(history).extracting(ConsentEventView::consentId).containsExactly("c-2", "c-1", "c-0");
 		assertThat(history.get(0).purposes())
-				.containsExactly(new PurposeOutcome("P-REM", PurposeStatus.WITHDRAWN, 2));
+				.containsExactly(new PurposeOutcome("P-REM", PurposeStatus.WITHDRAWN, 2, true));
 		assertThat(history.get(1).purposes()).extracting(PurposeOutcome::purposeCode).containsExactly("P-REG",
 				"P-REM");
 		assertThat(history.get(2).purposes()).isEmpty();
@@ -97,6 +98,37 @@ class ConsentViewMapperTest {
 		assertThat(history.get(0).deviceId()).isEqualTo(newer.getDeviceId());
 		assertThat(history.get(0).withdrawalReason()).isNull();
 		assertThat(history.get(0).withdrawalRemarks()).isNull();
+	}
+
+	@Test
+	@DisplayName("A later change never rewrites history: a replaced row shows the decision its event recorded")
+	void historyKeepsTheRecordedDecisionOfReplacedRows() {
+		Consent granted = PrincipalFixtures.event("c-1", TestFixtures.NOW.minusSeconds(120));
+		Consent denied = PrincipalFixtures.event("c-2", TestFixtures.NOW.minusSeconds(60));
+		denied.setEventType(EventType.UPDATE);
+		Consent withdrawn = PrincipalFixtures.event("c-3", TestFixtures.NOW);
+		withdrawn.setEventType(EventType.WITHDRAWAL);
+		ConsentPurpose grantRow = PrincipalFixtures.row("c-1", "P-FAM", PurposeStatus.GRANTED, 1, null);
+		grantRow.setStatus(PurposeStatus.SUPERSEDED);
+		grantRow.setCurrent(false);
+		ConsentPurpose denyRow = PrincipalFixtures.row("c-2", "P-FAM", PurposeStatus.DENIED, 2, null);
+		denyRow.setStatus(PurposeStatus.SUPERSEDED);
+		denyRow.setCurrent(false);
+		ConsentPurpose withdrawRow = PrincipalFixtures.row("c-3", "P-REM", PurposeStatus.WITHDRAWN, 2, null);
+		withdrawRow.setStatus(PurposeStatus.SUPERSEDED);
+		withdrawRow.setCurrent(false);
+		ConsentPurpose nowRow = PrincipalFixtures.row("c-3", "P-FAM", PurposeStatus.GRANTED, 3, null);
+
+		List<ConsentEventView> history = mapper.history(List.of(withdrawn, denied, granted),
+				List.of(grantRow, denyRow, withdrawRow, nowRow));
+
+		assertThat(history.get(2).purposes())
+				.containsExactly(new PurposeOutcome("P-FAM", PurposeStatus.GRANTED, 1, false));
+		assertThat(history.get(1).purposes())
+				.containsExactly(new PurposeOutcome("P-FAM", PurposeStatus.DENIED, 2, false));
+		assertThat(history.get(0).purposes()).containsExactly(
+				new PurposeOutcome("P-REM", PurposeStatus.WITHDRAWN, 2, false),
+				new PurposeOutcome("P-FAM", PurposeStatus.GRANTED, 3, true));
 	}
 
 	@Test
@@ -123,7 +155,7 @@ class ConsentViewMapperTest {
 
 		assertThat(history).singleElement().satisfies(view -> {
 			assertThat(view.mode()).isEqualTo(ConsentMode.VOICE_CLIP);
-			assertThat(view.purposes()).containsExactly(new PurposeOutcome("P-REG", PurposeStatus.GRANTED, 1));
+			assertThat(view.purposes()).containsExactly(new PurposeOutcome("P-REG", PurposeStatus.GRANTED, 1, true));
 		});
 	}
 }

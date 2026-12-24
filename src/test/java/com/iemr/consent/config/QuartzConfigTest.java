@@ -46,4 +46,15 @@ class QuartzConfigTest {
 		assertThat(trigger.getJobKey()).isEqualTo(job.getKey());
 		assertThat(((CronTrigger) trigger).getCronExpression()).isEqualTo("0 0 * * * ?");
 	}
+
+	@Test
+	void withdrawalReviewJobRunsOnTheConfiguredCron() {
+		QuartzConfig config = new QuartzConfig();
+		JobDetail job = config.withdrawalReviewJobDetail();
+		Trigger trigger = config.withdrawalReviewTrigger(job, RightsProperties.DEFAULTS);
+
+		assertThat(job.getJobClass()).isEqualTo(com.iemr.consent.jobs.WithdrawalReviewJob.class);
+		assertThat(trigger.getJobKey()).isEqualTo(job.getKey());
+		assertThat(((CronTrigger) trigger).getCronExpression()).isEqualTo("0 */15 * * * ?");
+	}
 }

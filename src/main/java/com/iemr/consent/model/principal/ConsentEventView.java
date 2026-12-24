@@ -40,7 +40,11 @@ public record ConsentEventView(String consentId, EventType eventType, Consenting
 		Integer facilityId, String serviceLine, String deviceId, SyncStatus syncStatus,
 		List<PurposeOutcome> purposes, String withdrawalReason, String withdrawalRemarks) {
 
-	/** The outcome for one purpose within the event, as stored. */
-	public record PurposeOutcome(String purposeCode, PurposeStatus status, Integer versionNo) {
+	/**
+	 * The decision this event recorded for one purpose: GRANTED, DENIED or WITHDRAWN, never SUPERSEDED, so a later
+	 * change does not rewrite history. {@code current} = still the patient's decision today; false once a later event
+	 * replaced it.
+	 */
+	public record PurposeOutcome(String purposeCode, PurposeStatus status, Integer versionNo, boolean current) {
 	}
 }

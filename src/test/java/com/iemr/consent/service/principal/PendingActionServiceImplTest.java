@@ -57,10 +57,12 @@ import com.iemr.consent.model.principal.PendingReason;
 import com.iemr.consent.repository.consent.ConsentPurposeRepository;
 import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.consent.GuardianLinkRepository;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.repository.notice.PurposeRepository;
+import com.iemr.consent.repository.notice.PurposeTranslationRepository;
 import com.iemr.consent.service.notice.NoticeServiceImpl;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.PrincipalFixtures;
@@ -114,7 +116,8 @@ class PendingActionServiceImplTest {
 				.thenReturn(List.of(link("P-REG"), link("P-REM")));
 		when(consents.findByConsentIdIn(any())).thenReturn(events);
 		NoticeServiceImpl noticeService = new NoticeServiceImpl(notices, mock(NoticeTranslationRepository.class),
-				noticePurposes, purposes, TestFixtures.consentProperties());
+				noticePurposes, purposes, mock(LanguageRepository.class),
+				mock(PurposeTranslationRepository.class), TestFixtures.consentProperties());
 		service = new PendingActionServiceImpl(decisions, consents, notices, noticeService, links,
 				new EffectiveStatus(TestFixtures.CLOCK), TestFixtures.CLOCK);
 	}

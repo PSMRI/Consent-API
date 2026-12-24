@@ -22,7 +22,9 @@
 
 package com.iemr.consent.service.notice;
 
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -34,31 +36,40 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.iemr.consent.config.ConsentProperties;
+import com.iemr.consent.data.notice.Language;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.data.notice.NoticePurpose;
 import com.iemr.consent.data.notice.NoticeStatus;
 import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.data.notice.Purpose;
+import com.iemr.consent.data.notice.PurposeTranslation;
 import com.iemr.consent.model.notice.ActiveNotice;
 import com.iemr.consent.model.notice.GrievanceContact;
+import com.iemr.consent.model.notice.LanguageView;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.NoticePurposeView;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.repository.notice.PurposeRepository;
+import com.iemr.consent.repository.notice.PurposeTranslationRepository;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Serves the active (highest PUBLISHED) notice of a context, in the language the patient chose, with the purposes
- * the caller's service line shows (feature 016: the Admin-UI mapping, else the notice's own purposes in display
- * order), mandatory first (proposal §3.1 rule 4, research R5). Draft and retired versions are never served (FR-003).
+ * Serves the active (highest PUBLISHED) notice of a context, in the language the patient chose,
+ * with the purposes it covers: mandatory first, then display order (proposal §3.1 rule 4,
+ * research R5). Draft and retired versions are never served (FR-003). Feature 018: languages carry their native
+ * name and text direction from {@code cm_language}, the notice its declaration recordings, and purposes their name
+ * and description in the notice language ({@code cm_purpose_translation}) when translated.
  */
 @Service
 @Transactional(readOnly = true)
 public class NoticeServiceImpl implements NoticeService {
+
+	private static final String ENGLISH = "en";
 
 	private final NoticeRepository noticeRepository;
 
@@ -68,55 +79,94 @@ public class NoticeServiceImpl implements NoticeService {
 
 	private final PurposeRepository purposeRepository;
 
+	private final LanguageRepository languageRepository;
+
+	private final PurposeTranslationRepository purposeTranslationRepository;
+
 	private final String audioBaseUrl;
 
 	public NoticeServiceImpl(NoticeRepository noticeRepository, NoticeTranslationRepository translationRepository,
 			NoticePurposeRepository noticePurposeRepository, PurposeRepository purposeRepository,
-			ConsentProperties properties) {
+			LanguageRepository languageRepository,
+			PurposeTranslationRepository purposeTranslationRepository, ConsentProperties properties) {
 		this.noticeRepository = noticeRepository;
 		this.translationRepository = translationRepository;
 		this.noticePurposeRepository = noticePurposeRepository;
 		this.purposeRepository = purposeRepository;
+		this.languageRepository = languageRepository;
+		this.purposeTranslationRepository = purposeTranslationRepository;
 		this.audioBaseUrl = properties.notice().audioBaseUrl();
 	}
 
 	@Override
 	public List<NoticeLanguage> languages(NoticeContext context, Integer projectId) {
-		Map<String, NoticeLanguage> byCode = new TreeMap<>();
-		central(context).ifPresent(n -> addLanguages(byCode, n));
-		project(context, projectId).ifPresent(n -> addLanguages(byCode, n));
-		return List.copyOf(byCode.values());
+		Map<String, NoticeTranslation> byCode = new TreeMap<>();
+		applicableNotice(context, projectId).ifPresent(n -> addLanguages(byCode, n));
+		if (byCode.isEmpty()) {
+			return List.of();
+		}
+		Map<String, Language> master = activeLanguages();
+		return byCode.values().stream().map(t -> language(t, master.get(t.getLanguageCode()))).toList();
+	}
+
+	@Override
+	public List<NoticeLanguage> languages(NoticeContext context, Integer projectId, Collection<String> configured) {
+		List<NoticeLanguage> published = languages(context, projectId);
+		if (configured == null || configured.isEmpty()) {
+			return published;
+		}
+		return published.stream().filter(l -> configured.contains(l.languageCode())).toList();
 	}
 
 	@Override
 	public ActiveNotice activeNotice(NoticeContext context, String languageCode, Integer projectId,
 			String serviceLine) {
-		Optional<ActiveNotice> fromProject = project(context, projectId)
-				.flatMap(n -> translation(n.getNoticeVersionId(), languageCode)
-						.map(t -> view(n, t, serviceLine)));
-		if (fromProject.isPresent()) {
-			return fromProject.get();
-		}
-		Notice notice = central(context).orElseThrow(() -> new ConsentApiException(ErrorCode.NOT_FOUND));
+		Notice notice = applicableNotice(context, projectId)
+				.orElseThrow(() -> new ConsentApiException(ErrorCode.NOT_FOUND));
 		NoticeTranslation t = translation(notice.getNoticeVersionId(), languageCode)
 				.orElseThrow(() -> new ConsentApiException(ErrorCode.NOT_FOUND));
 		return view(notice, t, serviceLine);
 	}
 
 	private ActiveNotice view(Notice notice, NoticeTranslation t, String serviceLine) {
-		List<NoticePurposeView> purposes = purposesFor(notice, serviceLine).stream()
-				.map(NoticeServiceImpl::purposeView).toList();
+		List<Purpose> shown = purposesFor(notice, serviceLine);
+		Map<Long, PurposeTranslation> names = purposeTranslations(shown, t.getLanguageCode());
+		List<NoticePurposeView> purposes = shown.stream()
+				.map(p -> purposeView(p, names.get(p.getPurposeId()))).toList();
+		Language language = activeLanguages().get(t.getLanguageCode());
 		return new ActiveNotice(notice.getNoticeVersionId(), t.getLanguageCode(), notice.getContext().name(),
 				t.getBody(), t.getTextHash(), audioUrl(t.getAudioRef()), t.getDataItems(),
 				t.getRetention(), t.getRecipients(), t.getWithdrawalInfo(), t.getGrievanceInfo(),
 				purposes, t.getDeclaration(), t.getRepresentativeDeclaration(),
-				GrievanceContact.from(notice));
+				GrievanceContact.from(notice), audioUrl(t.getDeclarationAudioRef()),
+				audioUrl(t.getRepresentativeDeclarationAudioRef()), direction(language));
 	}
 
-	private void addLanguages(Map<String, NoticeLanguage> byCode, Notice notice) {
+	/** Purpose names in the notice language for the purpose versions shown; none for English (feature 018). */
+	private Map<Long, PurposeTranslation> purposeTranslations(List<Purpose> shown, String languageCode) {
+		if (ENGLISH.equals(languageCode) || shown.isEmpty()) {
+			return Collections.emptyMap();
+		}
+		List<Long> ids = shown.stream().map(Purpose::getPurposeId).toList();
+		return purposeTranslationRepository.findByPurposeIdInAndLanguageCodeAndDeletedFalse(ids, languageCode)
+				.stream().collect(Collectors.toMap(PurposeTranslation::getPurposeId,
+						Function.identity(), (a, b) -> a));
+	}
+
+	private void addLanguages(Map<String, NoticeTranslation> byCode, Notice notice) {
 		Long id = notice.getNoticeVersionId();
 		translationRepository.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(id)
-				.forEach(t -> byCode.put(t.getLanguageCode(), language(t)));
+				.forEach(t -> byCode.put(t.getLanguageCode(), t));
+	}
+
+	/** Active languages of the master by code (feature 018). */
+	private Map<String, Language> activeLanguages() {
+		return languageRepository.findByActiveTrueAndDeletedFalseOrderByDisplayRankAsc().stream()
+				.collect(Collectors.toMap(Language::getLanguageCode, Function.identity(), (a, b) -> a));
+	}
+
+	private static String direction(Language language) {
+		return language == null ? Language.LTR : language.getTextDirection();
 	}
 
 	@Override
@@ -137,8 +187,9 @@ public class NoticeServiceImpl implements NoticeService {
 				languageCode);
 	}
 
-	private static NoticeLanguage language(NoticeTranslation t) {
-		return new NoticeLanguage(t.getLanguageCode(), t.getLanguageName(), t.getAudioRef() != null);
+	private static NoticeLanguage language(NoticeTranslation t, Language master) {
+		return new NoticeLanguage(t.getLanguageCode(), t.getLanguageName(), t.getAudioRef() != null,
+				master == null ? t.getLanguageName() : master.getNativeName(), direction(master));
 	}
 
 	private Optional<Notice> central(NoticeContext context) {
@@ -193,11 +244,23 @@ public class NoticeServiceImpl implements NoticeService {
 		return latestByCode(purposeRepository.findByActiveTrueAndDeletedFalse())
 				.values().stream()
 				.sorted(Comparator.comparing((Purpose p) -> !p.isMandatory()).thenComparing(Purpose::getPurposeId))
-				.map(NoticeServiceImpl::purposeView).toList();
+				.map(p -> purposeView(p, null)).toList();
 	}
 
-	private static NoticePurposeView purposeView(Purpose p) {
-		return new NoticePurposeView(p.getPurposeCode(), p.getName(), p.getDescription(), p.isMandatory(),
+	@Override
+	public List<LanguageView> languageMaster() {
+		return languageRepository.findByActiveTrueAndDeletedFalseOrderByDisplayRankAsc().stream()
+				.map(l -> new LanguageView(l.getLanguageCode(), l.getLanguageName(),
+						l.getNativeName(), l.getScript(), l.getTextDirection(), l.isMandatory(),
+						l.getDisplayRank()))
+				.toList();
+	}
+
+	/** The purpose in English, or with the name and description of {@code translated} when there is one. */
+	private static NoticePurposeView purposeView(Purpose p, PurposeTranslation translated) {
+		String name = translated == null ? p.getName() : translated.getName();
+		String description = translated == null ? p.getDescription() : translated.getDescription();
+		return new NoticePurposeView(p.getPurposeCode(), name, description, p.isMandatory(),
 				p.isWithdrawable(), p.getValidityDays());
 	}
 

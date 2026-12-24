@@ -77,8 +77,33 @@ public class NoticeTranslation extends AuditColumns {
 	@Column(name = "TextHash")
 	private String textHash;
 
+	/**
+	 * How {@link #textHash} was computed (feature 018): 1 = the six notice sections (older rows), 2 = also the
+	 * patient declaration and the guardian message.
+	 */
+	@Column(name = "TextHashVersion")
+	private int textHashVersion = 1;
+
+	/** Recording of the consent message, relative to {@code consent.notice.audio-base-url}. */
 	@Column(name = "AudioRef")
 	private String audioRef;
+
+	/** Recording of the patient declaration (feature 018). */
+	@Column(name = "DeclarationAudioRef")
+	private String declarationAudioRef;
+
+	/** Recording of the guardian message (feature 018). */
+	@Column(name = "RepresentativeDeclarationAudioRef")
+	private String representativeDeclarationAudioRef;
+
+	@Column(name = "AudioSHA256")
+	private String audioSha256;
+
+	@Column(name = "DeclarationAudioSHA256")
+	private String declarationAudioSha256;
+
+	@Column(name = "RepresentativeDeclarationAudioSHA256")
+	private String representativeDeclarationAudioSha256;
 
 	@Column(name = "HelplineScript")
 	private String helplineScript;
@@ -90,12 +115,4 @@ public class NoticeTranslation extends AuditColumns {
 	/** Guardian / representative declaration; {@code null} = use {@link #declaration}. */
 	@Column(name = "RepresentativeDeclaration")
 	private String representativeDeclaration;
-
-	/** {@code true} when the text was produced by machine translation of the English version (feature 006). */
-	@Column(name = "MachineTranslated")
-	private boolean machineTranslated;
-
-	/** For machine translations: the English version number they came from; otherwise {@code null}. */
-	@Column(name = "SourceVersion")
-	private Integer sourceVersion;
 }

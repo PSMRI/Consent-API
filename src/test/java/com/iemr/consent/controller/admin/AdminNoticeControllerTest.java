@@ -37,6 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -45,6 +46,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.model.notice.admin.MessageEntry;
+import com.iemr.consent.model.notice.admin.PublishRequest;
 import com.iemr.consent.service.notice.admin.NoticeAuthoringService;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.TestFixtures;
@@ -158,7 +160,7 @@ class AdminNoticeControllerTest {
 	void publishIs200AndRefusalsKeepTheirCode() throws Exception {
 		when(service.publish(eq(3), eq(NoticeContext.REVISIT), any(), eq(KEY), anyString(),
 				eq(ConsentFixtures.WORKER), anyString())).thenReturn(ENTRY);
-		mvc.perform(publish("{\"requireReconsent\":true,\"translateTo\":[\"hi\"]}")).andExpect(status().isOk());
+		mvc.perform(publish("{\"requireReconsent\":true}")).andExpect(status().isOk());
 
 		when(service.publish(any(), any(), any(), any(), any(), any(), any())).thenThrow(
 				new ConsentApiException(ErrorCode.BUSINESS_RULE_VIOLATION, "Enter the patient declaration"));
@@ -167,10 +169,13 @@ class AdminNoticeControllerTest {
 	}
 
 	@Test
-	void publishOptionsAreChecked() throws Exception {
-		mvc.perform(publish("{\"translateTo\":[\"HIN1\"]}")).andExpect(status().isBadRequest());
-		String tooMany = "\"hi\",".repeat(23) + "\"kn\"";
-		mvc.perform(publish("{\"translateTo\":[" + tooMany + "]}")).andExpect(status().isBadRequest());
-		verify(service, never()).publish(any(), any(), any(), any(), any(), any(), any());
+	@DisplayName("018: an old client's translateTo is ignored (no machine translation)")
+	void translateToIsIgnored() throws Exception {
+		when(service.publish(any(), any(), any(), any(), any(), any(), any())).thenReturn(ENTRY);
+
+		mvc.perform(publish("{\"requireReconsent\":true,\"translateTo\":[\"HIN1\"]}")).andExpect(status().isOk());
+
+		verify(service).publish(eq(3), eq(NoticeContext.REVISIT), eq(new PublishRequest(true)), eq(KEY), anyString(),
+				eq(ConsentFixtures.WORKER), anyString());
 	}
 }

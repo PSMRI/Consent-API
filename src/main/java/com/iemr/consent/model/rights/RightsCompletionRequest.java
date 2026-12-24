@@ -20,25 +20,16 @@
  * along with this program.  If not, see https://www.gnu.org/licenses/.
  */
 
-package com.iemr.consent.service.notice.translate;
+package com.iemr.consent.model.rights;
 
-import java.util.Map;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-/**
- * Machine translation of notice text (feature 006, research R9). The service is an open decision (TODO-LEGAL /
- * tech lead); until one is configured {@link DisabledNoticeTranslator} is used and only English is published.
- */
-public interface NoticeTranslator {
+/** A14 body: what was anonymised or deleted, by whom and where; stored encrypted. */
+public record RightsCompletionRequest(@NotBlank @Size(max = 1000) String note) {
 
-	/** Whether a translation service is configured. */
-	boolean isConfigured();
-
-	/**
-	 * Translates every given field.
-	 *
-	 * @param fields field name to English text; only non-null fields are passed
-	 * @return the same field names with the translated text
-	 * @throws TranslationException on any failure or time-out
-	 */
-	Map<String, String> translate(Map<String, String> fields, String from, String to);
+	@Override
+	public String toString() {
+		return "RightsCompletionRequest[]";
+	}
 }

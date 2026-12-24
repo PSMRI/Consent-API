@@ -54,9 +54,6 @@ public class GuardianRule {
 			throw ConsentRules.invalid("guardian", "is required when the guardian consents");
 		}
 		if (guardian.verification() != GuardianVerification.OTP) {
-			if (ConsentRules.blank(guardian.witnessName())) {
-				throw ConsentRules.invalid("guardian.witnessName", "required without OTP");
-			}
 			return;
 		}
 		if (ConsentRules.blank(guardian.phone()) || guardian.otpChallengeId() == null) {

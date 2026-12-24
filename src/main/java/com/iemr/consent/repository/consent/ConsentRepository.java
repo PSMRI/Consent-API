@@ -39,6 +39,15 @@ import com.iemr.consent.data.consent.EventType;
 @Repository
 public interface ConsentRepository extends JpaRepository<Consent, String> {
 
+	/**
+	 * The beneficiary's name from identity (same database, {@code db_identity}), for the beneficiary portal (feature
+	 * 020): the newest mapping of the registration ID that is not deleted. Empty when identity has no row yet.
+	 */
+	@Query(value = "SELECT d.FirstName AS firstName, d.MiddleName AS middleName, d.LastName AS lastName"
+			+ " FROM i_beneficiarymapping m JOIN i_beneficiarydetails d ON m.BenDetailsId = d.BeneficiaryDetailsID"
+			+ " WHERE m.BenRegId = :benRegId AND m.Deleted = 0 ORDER BY m.BenMapId DESC LIMIT 1", nativeQuery = true)
+	Optional<BeneficiaryName> findBeneficiaryName(@Param("benRegId") Long benRegId);
+
 	Optional<Consent> findByCapturedByAndRequestKey(Long capturedBy, String requestKey);
 
 	/** A patient's consent events, newest first (API 8 history). */
@@ -64,4 +73,13 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 			+ " where o.createdBy = :user and o.deleted = false) order by c.serverReceivedAt asc")
 	List<Consent> findChangesForPatientsOf(@Param("user") String createdBy, @Param("from") Instant from,
 			@Param("to") Instant to);
+
+	/**
+	 * Withdrawals captured since {@code since} that have no review yet (feature 021): van withdrawals uploaded to
+	 * central, or any missed. At most 500 a run, oldest first.
+	 */
+	@Query(value = "SELECT c.* FROM cm_consent c WHERE c.EventType = 'WITHDRAWAL' AND c.CapturedAt >= :since"
+			+ " AND NOT EXISTS (SELECT 1 FROM cm_rights_request r WHERE r.SourceKey = CONCAT('W:', c.ConsentID))"
+			+ " ORDER BY c.CapturedAt LIMIT 500", nativeQuery = true)
+	List<Consent> findWithdrawalsWithoutReview(@Param("since") Instant since);
 }

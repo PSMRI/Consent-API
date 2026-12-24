@@ -26,7 +26,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatNoException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.headerDoesNotExist;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
@@ -43,6 +46,7 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
 import com.iemr.consent.config.CommonApiClientConfig;
+import com.iemr.consent.config.ConsentProperties;
 import com.iemr.consent.support.LogCapture;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.exception.ConsentApiException;
@@ -66,7 +70,7 @@ class CommonApiOtpClientTest {
 	void setUp() {
 		RestClient.Builder builder = RestClient.builder().baseUrl("http://common");
 		server = MockRestServiceServer.bindTo(builder).build();
-		client = new CommonApiOtpClient(builder.build());
+		client = new CommonApiOtpClient(builder.build(), TestFixtures.consentProperties());
 	}
 
 	private static String legacy(int statusCode) {
@@ -122,6 +126,36 @@ class CommonApiOtpClientTest {
 		assertThat(client.validate(PHONE, "000000", AUTH)).isFalse();
 		assertCode(() -> client.validate(PHONE, "123456", AUTH), ErrorCode.DEPENDENCY_UNAVAILABLE);
 		logs.assertNoneContain(PHONE, "123456");
+	}
+
+	@Test
+	void thePortalSendsTheServiceKeyAndNoLogin() {
+		server.expect(requestTo("http://common/beneficiaryConsent/sendConsent"))
+				.andExpect(header("X-Consent-Service-Key", TestFixtures.SERVICE_KEY))
+				.andExpect(headerDoesNotExist("JwtToken")).andExpect(headerDoesNotExist("Authorization"))
+				.andExpect(content().json("{\"mobNo\":\"9876543210\"}"))
+				.andRespond(withSuccess(legacy(200), MediaType.APPLICATION_JSON));
+		server.expect(requestTo("http://common/beneficiaryConsent/validateConsent"))
+				.andExpect(header("X-Consent-Service-Key", TestFixtures.SERVICE_KEY))
+				.andExpect(content().json("{\"mobNo\":\"9876543210\",\"otp\":123456}"))
+				.andRespond(withSuccess(legacy(200), MediaType.APPLICATION_JSON));
+
+		assertThatNoException().isThrownBy(() -> client.sendAsService(PHONE));
+		assertThat(client.validateAsService(PHONE, "123456")).isTrue();
+		server.verify();
+		logs.assertNoneContain(PHONE, TestFixtures.SERVICE_KEY);
+	}
+
+	@Test
+	void withoutAServiceKeyThePortalOtpIsUnavailable() {
+		for (String key : new String[] { "", null }) {
+			ConsentProperties properties = mock(ConsentProperties.class);
+			when(properties.admin()).thenReturn(new ConsentProperties.Admin(key));
+			CommonApiOtpClient unset = new CommonApiOtpClient(RestClient.builder().baseUrl("http://common").build(),
+					properties);
+
+			assertCode(() -> unset.sendAsService(PHONE), ErrorCode.DEPENDENCY_UNAVAILABLE);
+		}
 	}
 
 	@Test

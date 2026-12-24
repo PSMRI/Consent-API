@@ -25,9 +25,11 @@ package com.iemr.consent.data.consent;
 import java.time.Instant;
 
 import com.iemr.consent.data.AuditColumns;
+import com.iemr.consent.service.check.ConsentCheckEviction;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
@@ -49,6 +51,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Entity
+@EntityListeners(ConsentCheckEviction.class)
 @Table(name = "cm_consent_purpose")
 public class ConsentPurpose extends AuditColumns {
 

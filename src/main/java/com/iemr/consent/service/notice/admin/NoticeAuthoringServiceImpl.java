@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -67,6 +68,8 @@ import jakarta.persistence.EntityManager;
  * translation, never served to patients. Each save is recorded for idempotent replay and audited in the same
  * transaction, without any notice text. A draft may set its own purposes (feature 013), for example the TM
  * teleconsultation purpose; otherwise it covers the previous version's purposes, or the central notice's.
+ * A new version also starts with the previous version's other languages and their recordings, and keeps each English
+ * recording whose text did not change (feature 018), so Admin does not enter every language again.
  */
 @Service
 public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
@@ -132,8 +135,9 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 				NoticeStatus.DRAFT).orElse(null);
 		boolean created = draft == null;
 		Long purposeSource = null;
+		Notice latest = null;
 		if (created) {
-			Notice latest = notices
+			latest = notices
 					.findFirstByProjectIdAndContextAndDeletedFalseOrderByVersionNoDesc(
 							projectId, context)
 					.orElse(null);
@@ -161,7 +165,11 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 		NoticeTranslation english = created ? null
 				: translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(draftId,
 						NoticeEntryMapper.ENGLISH).orElse(null);
-		translations.save(englishText(draft, english, request, context, user));
+		NoticeTranslation newEnglish = englishText(draft, english, request, context, user);
+		if (latest != null) {
+			copyLanguages(latest.getNoticeVersionId(), newEnglish, user);
+		}
+		translations.save(newEnglish);
 		requests.save(record(user, requestKey, requestHash, NoticeRequestAction.DRAFT, draftId));
 		auditLog.append(AuditLogService.NOTICE_DRAFT_SAVED, null, null, summary(draft), "DRAFT", user.userId(),
 				sourceIp);
@@ -255,6 +263,63 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 		purposes.saveAll(kept);
 	}
 
+	/**
+	 * Feature 018: the new version starts with every other language of {@code fromId} as it was (text and
+	 * recordings), and with each English recording whose text is unchanged. Recording files are shared, not copied:
+	 * Admin-API only ever deletes files in the draft's own directory.
+	 */
+	private void copyLanguages(Long fromId, NoticeTranslation newEnglish, AuthenticatedUser user) {
+		List<NoticeTranslation> copies = new ArrayList<>();
+		for (NoticeTranslation from : translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(fromId)) {
+			if (NoticeEntryMapper.ENGLISH.equals(from.getLanguageCode())) {
+				keepEnglishRecordings(from, newEnglish);
+			} else {
+				copies.add(copy(from, newEnglish.getNoticeVersionId(), user));
+			}
+		}
+		translations.saveAll(copies);
+	}
+
+	private static void keepEnglishRecordings(NoticeTranslation from, NoticeTranslation to) {
+		if (Objects.equals(from.getBody(), to.getBody())) {
+			to.setAudioRef(from.getAudioRef());
+			to.setAudioSha256(from.getAudioSha256());
+		}
+		if (Objects.equals(from.getDeclaration(), to.getDeclaration())) {
+			to.setDeclarationAudioRef(from.getDeclarationAudioRef());
+			to.setDeclarationAudioSha256(from.getDeclarationAudioSha256());
+		}
+		if (Objects.equals(from.getRepresentativeDeclaration(), to.getRepresentativeDeclaration())) {
+			to.setRepresentativeDeclarationAudioRef(from.getRepresentativeDeclarationAudioRef());
+			to.setRepresentativeDeclarationAudioSha256(from.getRepresentativeDeclarationAudioSha256());
+		}
+	}
+
+	private static NoticeTranslation copy(NoticeTranslation from, Long draftId, AuthenticatedUser user) {
+		NoticeTranslation t = new NoticeTranslation();
+		t.setNoticeVersionId(draftId);
+		t.setLanguageCode(from.getLanguageCode());
+		t.setLanguageName(from.getLanguageName());
+		t.setBody(from.getBody());
+		t.setDataItems(from.getDataItems());
+		t.setRetention(from.getRetention());
+		t.setRecipients(from.getRecipients());
+		t.setWithdrawalInfo(from.getWithdrawalInfo());
+		t.setGrievanceInfo(from.getGrievanceInfo());
+		t.setDeclaration(from.getDeclaration());
+		t.setRepresentativeDeclaration(from.getRepresentativeDeclaration());
+		t.setHelplineScript(from.getHelplineScript());
+		t.setAudioRef(from.getAudioRef());
+		t.setAudioSha256(from.getAudioSha256());
+		t.setDeclarationAudioRef(from.getDeclarationAudioRef());
+		t.setDeclarationAudioSha256(from.getDeclarationAudioSha256());
+		t.setRepresentativeDeclarationAudioRef(from.getRepresentativeDeclarationAudioRef());
+		t.setRepresentativeDeclarationAudioSha256(from.getRepresentativeDeclarationAudioSha256());
+		t.setCreatedBy(user.auditName());
+		NoticeTextHash.apply(t);
+		return t;
+	}
+
 	private static void applyGrievance(Notice notice, GrievanceInput g) {
 		notice.setGrievanceOfficerName(g == null ? null : g.officerName());
 		notice.setGrievancePhone(g == null ? null : g.phone());
@@ -283,7 +348,7 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 		t.setGrievanceInfo(r.grievanceInfo());
 		t.setDeclaration(r.declaration());
 		t.setRepresentativeDeclaration(r.representativeDeclaration());
-		t.setTextHash(NoticeTextHash.of(t));
+		NoticeTextHash.apply(t);
 		return t;
 	}
 

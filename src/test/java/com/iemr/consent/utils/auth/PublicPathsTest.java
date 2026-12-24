@@ -46,6 +46,14 @@ class PublicPathsTest {
 	}
 
 	@ParameterizedTest
+	@ValueSource(strings = { "", "/consentapi" })
+	void theBeneficiaryPortalIsPublic(String contextPath) {
+		assertThat(new PublicPaths(false).isPublic(request(contextPath, "/consent/v1/public/consents/26122212345")))
+				.isTrue();
+		assertThat(new PublicPaths(false).isPublic(request(contextPath, "/consent/v1/publicx"))).isFalse();
+	}
+
+	@ParameterizedTest
 	@ValueSource(strings = { "/v3/api-docs", "/v3/api-docs/swagger-config", "/swagger-ui.html",
 		"/swagger-ui/index.html" })
 	void docsArePublicOnlyWhenEnabled(String path) {

@@ -129,7 +129,6 @@ public class NoticeEntryMapper {
 		return new PublishedView(t.getBody(), t.getDataItems(), t.getRetention(), t.getRecipients(),
 				t.getWithdrawalInfo(), t.getGrievanceInfo(), t.getDeclaration(),
 				t.getRepresentativeDeclaration(), GrievanceContact.from(n), n.getNoticeVersionId(),
-				n.getVersionNo(), n.getApprovedBy(), n.getPublishedAt(), t.isMachineTranslated(),
-				t.getSourceVersion(), n.isMaterial(), purposeCodes);
+				n.getVersionNo(), n.getApprovedBy(), n.getPublishedAt(), n.isMaterial(), purposeCodes);
 	}
 }

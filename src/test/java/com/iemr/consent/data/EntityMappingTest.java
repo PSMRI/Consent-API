@@ -44,6 +44,7 @@ import com.iemr.consent.data.legacy.LegacyBatchStatus;
 import com.iemr.consent.data.legacy.LegacyRow;
 import com.iemr.consent.data.legacy.LegacyRowStatus;
 import com.iemr.consent.data.evidence.EvidenceType;
+import com.iemr.consent.data.notice.Language;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notify.ConsentNotification;
 import com.iemr.consent.data.notice.NoticePurpose;
@@ -52,6 +53,7 @@ import com.iemr.consent.data.notice.NoticeRequest;
 import com.iemr.consent.data.notice.NoticeRequestAction;
 import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.data.notice.Purpose;
+import com.iemr.consent.data.notice.PurposeTranslation;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
@@ -85,7 +87,9 @@ class EntityMappingTest {
 							"Recipients",
 					"WithdrawalInfo", "GrievanceInfo", "TextHash", "AudioRef",
 							"HelplineScript", "Declaration",
-					"RepresentativeDeclaration", "MachineTranslated", "SourceVersion"),
+					"RepresentativeDeclaration", "TextHashVersion",
+					"DeclarationAudioRef", "RepresentativeDeclarationAudioRef", "AudioSHA256",
+					"DeclarationAudioSHA256", "RepresentativeDeclarationAudioSHA256"),
 			NoticePurpose.class, List.of("cm_notice_purpose", "NoticeVersionID", "PurposeCode",
 					"DisplayRank"),
 			Consent.class, List.of("cm_consent", "ConsentID", "BeneficiaryRegID", "EventType",
@@ -108,7 +112,8 @@ class EntityMappingTest {
 					"OTPStatus", "MaskedPhone", "CallID", "UploadedBy", "RequestKey",
 							"RequestHash",
 					"CreatedAt", "DeclarationText", "DeclarationWording",
-							"DeclarationAppDefault", "FilePushed", "FilePushedDate", "FilePushFailureReason"),
+							"DeclarationAppDefault", "AudioType", "PlaybackStartedAt", "PlaybackEndedAt", "PlayedToEnd",
+							"FilePushed", "FilePushedDate", "FilePushFailureReason"),
 			GuardianLink.class, List.of("cm_guardian_link", "GuardianLinkID", "ConsentID",
 					"BeneficiaryRegID",
 					"GuardianType", "GuardianName", "GuardianPhone", "Relationship",
@@ -194,6 +199,34 @@ class EntityMappingTest {
 		row.setRemarksEncrypted("enc-remarks");
 		row.setBeneficiaryId("100245678901");
 		assertThat(row).hasToString("LegacyRow[rowId=5, rowNo=2, status=VALID]");
+	}
+
+	@Test
+	void languageTablesMapTheV46Columns() {
+		Set<String> language = new TreeSet<>(List.of("LanguageID", "LanguageCode", "LanguageName", "NativeName",
+				"Script", "TextDirection", "IsMandatory", "DisplayRank", "IsActive"));
+		language.addAll(AUDIT);
+		assertThat(Language.class.getAnnotation(Table.class).name()).isEqualTo("cm_language");
+		assertThat(columns(Language.class)).isEqualTo(language);
+		Set<String> purpose = new TreeSet<>(List.of("PurposeTranslationID", "PurposeID", "PurposeCode",
+				"LanguageCode", "Name", "Description"));
+		purpose.addAll(AUDIT);
+		assertThat(PurposeTranslation.class.getAnnotation(Table.class).name()).isEqualTo("cm_purpose_translation");
+		assertThat(columns(PurposeTranslation.class)).isEqualTo(purpose);
+		assertThat(AuditColumns.class).isAssignableFrom(Language.class).isAssignableFrom(PurposeTranslation.class);
+	}
+
+	@Test
+	void rightsRequestMapsTheV46Columns() {
+		Set<String> want = new TreeSet<>(List.of("RightsRequestID", "ReferenceNo", "RequestType", "SourceKey",
+				"BeneficiaryRegID", "ConsentID", "PurposeCodes", "Channel", "ServiceLine", "ProviderServiceMapID",
+				"FacilityID", "RequestedBy", "RemarksEncrypted", "Status", "RaisedAt", "DueAt", "Decision",
+				"LegalReason", "DecisionNoteEncrypted", "DecidedBy", "DecidedAt", "CompletionNoteEncrypted",
+				"CompletedBy", "CompletedAt"));
+		want.addAll(AUDIT);
+		assertThat(com.iemr.consent.data.rights.RightsRequest.class.getAnnotation(Table.class).name())
+				.isEqualTo("cm_rights_request");
+		assertThat(columns(com.iemr.consent.data.rights.RightsRequest.class)).isEqualTo(want);
 	}
 
 	@Test

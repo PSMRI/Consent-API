@@ -44,6 +44,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.iemr.consent.repository.rights.RightsRequestRepository;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
 import com.iemr.consent.repository.audit.AuditLogRepository;
 import com.iemr.consent.repository.consent.ConsentPurposeRepository;
@@ -51,6 +52,7 @@ import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.consent.GuardianLinkRepository;
 import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
 import com.iemr.consent.repository.grant.AccessGrantRepository;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRequestRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
@@ -58,6 +60,7 @@ import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.repository.legacy.LegacyBatchRepository;
 import com.iemr.consent.repository.legacy.LegacyRowRepository;
 import com.iemr.consent.repository.notice.PurposeRepository;
+import com.iemr.consent.repository.notice.PurposeTranslationRepository;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.support.TestTokens;
 
@@ -100,6 +103,12 @@ class ApiDocsAvailabilityTest {
 	PurposeRepository purposeRepository;
 
 	@MockBean
+	LanguageRepository languageRepository;
+
+	@MockBean
+	PurposeTranslationRepository purposeTranslationRepository;
+
+	@MockBean
 	ConsentRepository consentRepository;
 
 	@MockBean
@@ -135,6 +144,9 @@ class ApiDocsAvailabilityTest {
 	@MockBean
 	LegacyRowRepository legacyRowRepository;
 
+	@MockBean
+	RightsRequestRepository rightsRequestRepository;
+
 	@Nested
 	@TestPropertySource(properties = { "springdoc.api-docs.enabled=true", "springdoc.swagger-ui.enabled=true" })
 	@DisplayName("US4-1: docs enabled")
@@ -167,7 +179,15 @@ class ApiDocsAvailabilityTest {
 					"/consent/v1/admin/legacy/batches", "/consent/v1/admin/legacy/batches/{batchId}/import",
 					"/consent/v1/sync/evidence/{evidenceId}", "/consent/v1/sync/evidence/push",
 					"/consent/v1/sync/mobile/saveAll", "/consent/v1/sync/mobile/getAll",
-					"/consent/v1/purposes");
+					"/consent/v1/purposes", "/consent/v1/languages", "/consent/v1/public/consents/{consentId}/otp",
+					"/consent/v1/public/consents/{consentId}/otp/{challengeId}/verify",
+					"/consent/v1/public/consents/{consentId}",
+					"/consent/v1/public/consents/{consentId}/withdrawal",
+					"/consent/v1/public/consents/{consentId}/erasure-request", "/consent/v1/rights-requests",
+					"/consent/v1/principals/{benRegId}/rights-requests", "/consent/v1/check",
+					"/consent/v1/admin/rights-requests", "/consent/v1/admin/rights-requests/{referenceNo}",
+					"/consent/v1/admin/rights-requests/{referenceNo}/decision",
+					"/consent/v1/admin/rights-requests/{referenceNo}/completion");
 			assertThat(json).doesNotContain("_test").doesNotContain("/error");
 			assertThat(docs.at("/components/schemas/ErrorCode/enum").size()).isEqualTo(26);
 			assertThat(docs.at("/components/securitySchemes").size()).isEqualTo(3);

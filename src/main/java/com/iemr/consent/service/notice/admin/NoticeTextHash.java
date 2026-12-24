@@ -30,18 +30,31 @@ import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
- * The {@code TextHash} of a notice translation (feature 006, research R10): SHA-256 of the six text sections joined
- * with a newline, skipping empty (null) sections, exactly like MySQL {@code SHA2(CONCAT_WS('\n', ...), 256)} used
- * by the demo seed. API 7 compares the client's hash with it.
+ * The {@code TextHash} of a notice translation. Version 2 (feature 018, the one every new row gets): SHA-256 of the
+ * six text sections, the patient declaration and the guardian message, joined with a newline, skipping empty (null)
+ * sections, like MySQL {@code SHA2(CONCAT_WS('\n', ...), 256)}. Version 1 (feature 006, research R10) covered only
+ * the six sections; rows hashed that way keep their stored hash, since consents point at it. API 7 compares the
+ * client's hash with the stored one.
  */
 public final class NoticeTextHash {
+
+	/** The {@code TextHashVersion} of rows hashed by {@link #of}. */
+	public static final int VERSION = 2;
 
 	private NoticeTextHash() {
 	}
 
+	/** The version 2 hash of the row's current text. */
 	public static String of(NoticeTranslation t) {
 		return Sha256.hex(Stream.of(t.getBody(), t.getDataItems(), t.getRetention(), t.getRecipients(),
-				t.getWithdrawalInfo(), t.getGrievanceInfo()).filter(Objects::nonNull)
+				t.getWithdrawalInfo(), t.getGrievanceInfo(), t.getDeclaration(),
+				t.getRepresentativeDeclaration()).filter(Objects::nonNull)
 				.collect(Collectors.joining("\n")));
+	}
+
+	/** Sets the row's hash and {@code TextHashVersion} from its current text. */
+	public static void apply(NoticeTranslation t) {
+		t.setTextHash(of(t));
+		t.setTextHashVersion(VERSION);
 	}
 }

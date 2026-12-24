@@ -60,12 +60,16 @@ public class NoticeController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "Languages the active notice is published in (central plus the project's own)")
+	@Operation(summary = "Languages the notice that applies is published in: the project's own, else the central notice")
 	@GetMapping("/active/languages")
 	public ApiResponse<List<NoticeLanguage>> languages(@RequestParam NoticeContext context,
-			@Parameter(description = "Project; adds the languages of its own published notice")
-			@RequestParam(required = false) @Positive Integer projectId, HttpServletRequest request) {
-		List<NoticeLanguage> languages = noticeService.languages(context, projectId);
+			@Parameter(description = "Project; its own published notice replaces the central one")
+			@RequestParam(required = false) @Positive Integer projectId,
+			@Parameter(description = "The project's configured languages (fetchConsentConfig), e.g. en,hi,bn; only these "
+					+ "are listed. Omitted = every published language")
+			@RequestParam(name = "languages", required = false) @Size(max = 23)
+			List<@Pattern(regexp = "^[a-z]{2,3}$") String> configured, HttpServletRequest request) {
+		List<NoticeLanguage> languages = noticeService.languages(context, projectId, configured);
 		return ApiResponse.ok(languages, TraceIdFilter.currentTraceId(request), clock);
 	}
 

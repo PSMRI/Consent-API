@@ -171,6 +171,18 @@ class ConsentDetailServiceImplTest {
 	}
 
 	@Test
+	void theBeneficiaryReadIsAuditedWithoutAStaffInitiator() {
+		stored(PrincipalFixtures.event(ID, AT));
+		when(decisions.findByConsentIdOrderByConsentPurposeIdAsc(ID)).thenReturn(List.of(
+				PrincipalFixtures.row(ID, "P-REG", PurposeStatus.GRANTED, 1, null)));
+		when(purposes.findByPurposeCodeInAndActiveTrueAndDeletedFalse(any())).thenReturn(ConsentFixtures.purposes());
+
+		assertThat(service.beneficiaryView(ID, "10.0.0.9").consentId()).isEqualTo(ID);
+		verify(audit).append(AuditLogService.BENEFICIARY_VIEWED, ID, PrincipalFixtures.BEN, "P-REG:GRANTED",
+				"VIEWED", null, "10.0.0.9");
+	}
+
+	@Test
 	void guardianAndWitnessNamesAreShownAndPhonesMasked() {
 		Consent consent = PrincipalFixtures.event(ID, AT);
 		consent.setConsentingParty(ConsentingParty.GUARDIAN);
@@ -224,7 +236,7 @@ class ConsentDetailServiceImplTest {
 	}
 
 	@Test
-	void expiredCurrentGrantShowsExpiredAndReplacedRowsKeepTheirStatus() {
+	void expiredCurrentGrantShowsExpiredAndReplacedRowsShowTheirRecordedDecision() {
 		stored(PrincipalFixtures.event(ID, AT));
 		when(decisions.findByConsentIdOrderByConsentPurposeIdAsc(ID)).thenReturn(List.of(
 				PrincipalFixtures.row(ID, "P-REM", PurposeStatus.GRANTED, 2, AT),
@@ -234,7 +246,7 @@ class ConsentDetailServiceImplTest {
 
 		assertThat(detail.purposes().get(0).status()).isEqualTo(PurposeStatus.EXPIRED);
 		assertThat(detail.purposes().get(0).current()).isTrue();
-		assertThat(detail.purposes().get(1).status()).isEqualTo(PurposeStatus.SUPERSEDED);
+		assertThat(detail.purposes().get(1).status()).isEqualTo(PurposeStatus.DENIED);
 		assertThat(detail.purposes().get(1).current()).isFalse();
 		assertThat(detail.purposes().get(1).name()).isNull();
 		assertThat(detail.purposes().get(1).isMandatory()).isFalse();

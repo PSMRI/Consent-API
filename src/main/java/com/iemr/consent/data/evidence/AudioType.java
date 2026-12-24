@@ -20,27 +20,14 @@
  * along with this program.  If not, see https://www.gnu.org/licenses/.
  */
 
-package com.iemr.consent.service.notice.translate;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-
-import com.iemr.consent.config.ConsentProperties;
+package com.iemr.consent.data.evidence;
 
 /**
- * Chooses the {@link NoticeTranslator} from {@code consent.translation.provider} (feature 006). No provider is built
- * yet, so a non-blank value stops start-up instead of being silently ignored; a real service is added here as one
- * more choice once it is decided.
+ * Which recording of a notice translation was played (feature 019): the consent message ({@code AudioRef}), the
+ * patient declaration ({@code DeclarationAudioRef}) or the guardian message
+ * ({@code RepresentativeDeclarationAudioRef}).
+ * The same names as Admin-API's recording types (feature 018).
  */
-@Configuration
-public class TranslationConfig {
-
-	@Bean
-	public NoticeTranslator noticeTranslator(ConsentProperties properties) {
-		String provider = properties.translation().provider();
-		if (provider == null || provider.isBlank()) {
-			return new DisabledNoticeTranslator();
-		}
-		throw new IllegalStateException("Unknown consent.translation.provider: " + provider);
-	}
+public enum AudioType {
+	MESSAGE, DECLARATION, GUARDIAN
 }

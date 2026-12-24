@@ -41,7 +41,7 @@ import jakarta.validation.constraints.Size;
  * purposes (or the central notice's), and an existing draft keeps its own.</p>
  */
 public record DraftRequest(
-		@NotNull @Pattern(regexp = "^en$", message = "must be en; translations are generated on publish")
+		@NotNull @Pattern(regexp = "^en$", message = "must be en; enter other languages in Admin")
 		String languageCode, @NotBlank @Size(max = 20000) String body, @Size(max = 4000) String dataItems,
 		@Size(max = 4000) String retention, @Size(max = 4000) String recipients,
 		@Size(max = 4000) String withdrawalInfo, @Size(max = 4000) String grievanceInfo,

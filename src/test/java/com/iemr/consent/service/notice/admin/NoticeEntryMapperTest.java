@@ -117,8 +117,6 @@ class NoticeEntryMapperTest {
 		registration(NoticeStatus.PUBLISHED, published);
 		registration(NoticeStatus.DRAFT, draft);
 		NoticeTranslation hindi = text(41, "hi", "Hindi declaration");
-		hindi.setMachineTranslated(true);
-		hindi.setSourceVersion(2);
 		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(41L))
 				.thenReturn(List.of(text(41, "en", "English declaration"), hindi));
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(50L, "en"))
@@ -142,13 +140,10 @@ class NoticeEntryMapperTest {
 		assertThat(english.published().noticeVersionId()).isEqualTo(41L);
 		assertThat(english.published().version()).isEqualTo(2);
 		assertThat(english.published().publishedBy()).isEqualTo("publisher");
-		assertThat(english.published().machineTranslated()).isFalse();
 		assertThat(english.published().material()).isTrue();
 		assertThat(english.published().grievance().officerName()).isEqualTo("A. Kumar");
 		MessageEntry hindiEntry = registration.get(1);
 		assertThat(hindiEntry.draft()).isNull();
-		assertThat(hindiEntry.published().machineTranslated()).isTrue();
-		assertThat(hindiEntry.published().sourceVersion()).isEqualTo(2);
 		assertThat(hindiEntry.published().noticeVersionId()).isEqualTo(41L);
 		assertThat(hindiEntry.published().purposeCodes()).containsExactly("P-REG", "P-TRT");
 	}

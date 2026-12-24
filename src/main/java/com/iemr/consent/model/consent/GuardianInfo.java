@@ -43,7 +43,8 @@ import jakarta.validation.constraints.Size;
  * @param phone          10-digit mobile; required for OTP verification
  * @param verification   OTP, ID_SIGHTED or UNVERIFIED (D-03)
  * @param otpChallengeId verified GUARDIAN challenge, for OTP
- * @param witnessName    required for ID_SIGHTED and UNVERIFIED
+ * @param witnessName    optional: a person confirming the guardian when OTP is not used (the consent is
+ *                       flagged for follow-up either way)
  * @param evidenceIds    optional photos of the guardian's signature or ID
  */
 public record GuardianInfo(@NotNull GuardianType guardianType,

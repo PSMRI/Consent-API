@@ -64,6 +64,9 @@ public interface AuditLogService {
 	 */
 	String CONSENT_VIEWED = "CONSENT_VIEWED";
 
+	/** The beneficiary read their consent on the portal after an OTP (feature 020); no staff initiator. */
+	String BENEFICIARY_VIEWED = "BENEFICIARY_VIEWED";
+
 	/**
 	 * Audit action for a published notice (feature 006). Its {@code consentId} is null and its purpose summary is
 	 * {@code notice:<id>;project:<id>;context:<ctx>;v:<n>;langs:<codes>;material:<bool>}; no notice text.
@@ -87,6 +90,21 @@ public interface AuditLogService {
 	 * {@code P-REG:GRANTED,…;batch:<id>;row:<n>}; no names, remarks or Beneficiary IDs.
 	 */
 	String LEGACY_IMPORTED = "LEGACY_IMPORTED";
+
+	/**
+	 * Audit action for a new rights request (feature 021): the review of a withdrawal or an erasure request. Summary
+	 * {@code ref:<referenceNo>;type:<type>;channel:<channel>}; no remarks.
+	 */
+	String RIGHTS_REQUEST_RAISED = "RIGHTS_REQUEST_RAISED";
+
+	/** Audit action for a reviewer reading a rights request in full (A12). Summary {@code ref:<referenceNo>}. */
+	String RIGHTS_REQUEST_VIEWED = "RIGHTS_REQUEST_VIEWED";
+
+	/** Audit action for a review decision (A13). Summary {@code ref:<referenceNo>;decision:<decision>}; no notes. */
+	String RIGHTS_REQUEST_DECIDED = "RIGHTS_REQUEST_DECIDED";
+
+	/** Audit action for a completed anonymisation or deletion (A14). Summary {@code ref:<referenceNo>}; no notes. */
+	String RIGHTS_REQUEST_COMPLETED = "RIGHTS_REQUEST_COMPLETED";
 
 	/**
 	 * @param purposeSummary purpose codes with statuses, e.g. {@code P-REG:GRANTED,P-REM:DENIED}; no

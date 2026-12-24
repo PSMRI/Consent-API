@@ -20,20 +20,21 @@
  * along with this program.  If not, see https://www.gnu.org/licenses/.
  */
 
-package com.iemr.consent.service.notice.translate;
+package com.iemr.consent.model.rights;
 
-import java.util.Map;
+import java.time.Instant;
+import java.util.List;
 
-/** The default when {@code consent.translation.provider} is blank: nothing can be translated (Q1 = A). */
-public class DisabledNoticeTranslator implements NoticeTranslator {
+import com.iemr.consent.data.rights.RightsDecision;
+import com.iemr.consent.data.rights.RightsRequestType;
+import com.iemr.consent.data.rights.RightsStatus;
 
-	@Override
-	public boolean isConfigured() {
-		return false;
-	}
-
-	@Override
-	public Map<String, String> translate(Map<String, String> fields, String from, String to) {
-		throw new TranslationException("Translation is not configured");
-	}
+/**
+ * A rights request as staff and the beneficiary see it (APIs 24, 26, portal P3 and P5): no remarks or notes.
+ *
+ * @param purposeCodes empty = all of the beneficiary's data
+ */
+public record RightsRequestView(String referenceNo, RightsRequestType requestType, RightsStatus status,
+		RightsDecision decision, List<String> purposeCodes, Instant raisedAt, Instant dueAt, Instant decidedAt,
+		Instant completedAt) {
 }

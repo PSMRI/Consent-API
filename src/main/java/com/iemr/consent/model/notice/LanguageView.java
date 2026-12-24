@@ -20,14 +20,19 @@
  * along with this program.  If not, see https://www.gnu.org/licenses/.
  */
 
-package com.iemr.consent.service.notice.translate;
+package com.iemr.consent.model.notice;
 
-/** A notice could not be translated; publishing then changes nothing (feature 006, FR-007). No text in the message. */
-public class TranslationException extends RuntimeException {
-
-	private static final long serialVersionUID = 1L;
-
-	public TranslationException(String message) {
-		super(message);
-	}
+/**
+ * A language of the consent language master (API 23, feature 018).
+ *
+ * @param languageCode  ISO 639 code, e.g. {@code hi}
+ * @param languageName  English name, e.g. {@code Hindi}
+ * @param nativeName    name in its own script, e.g. {@code हिन्दी}
+ * @param script        writing system, e.g. {@code Devanagari}
+ * @param textDirection {@code LTR} or {@code RTL}
+ * @param mandatory     always in every project ({@code en}, {@code hi})
+ * @param displayRank   order to list it in
+ */
+public record LanguageView(String languageCode, String languageName, String nativeName, String script,
+		String textDirection, boolean mandatory, Integer displayRank) {
 }

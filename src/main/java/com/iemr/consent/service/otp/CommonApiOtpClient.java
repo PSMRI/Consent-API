@@ -23,15 +23,18 @@
 package com.iemr.consent.service.otp;
 
 import java.util.Map;
+import java.util.function.Consumer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.iemr.consent.config.ConsentProperties;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.http.ForwardedAuth;
@@ -57,10 +60,16 @@ public class CommonApiOtpClient {
 
 	private static final int TOO_MANY = 429;
 
+	/** Header with the key Common-API shares with Consent-API ({@code consent-api.service-key}). */
+	static final String SERVICE_KEY_HEADER = "X-Consent-Service-Key";
+
 	private final RestClient restClient;
 
-	public CommonApiOtpClient(RestClient commonApiRestClient) {
+	private final String serviceKey;
+
+	public CommonApiOtpClient(RestClient commonApiRestClient, ConsentProperties properties) {
 		this.restClient = commonApiRestClient;
+		this.serviceKey = properties.admin().serviceKey();
 	}
 
 	/** Common-API's legacy response; only {@code statusCode} is used. */
@@ -70,7 +79,19 @@ public class CommonApiOtpClient {
 
 	/** Sends the OTP SMS. */
 	public void send(String phone, ForwardedAuth auth) {
-		int status = call(SEND_PATH, Map.of("mobNo", phone), auth);
+		send(phone, (Consumer<HttpHeaders>) auth::applyTo);
+	}
+
+	/**
+	 * Sends the OTP SMS for the beneficiary portal (feature 020): no staff login to forward, so Consent-API
+	 * identifies itself with the shared service key instead.
+	 */
+	public void sendAsService(String phone) {
+		send(phone, this::applyServiceKey);
+	}
+
+	private void send(String phone, Consumer<HttpHeaders> headers) {
+		int status = call(SEND_PATH, Map.of("mobNo", phone), headers);
 		if (status == TOO_MANY) {
 			throw new ConsentApiException(ErrorCode.RATE_LIMITED);
 		}
@@ -82,13 +103,27 @@ public class CommonApiOtpClient {
 
 	/** @return {@code true} when Common-API accepts the code */
 	public boolean validate(String phone, String otp, ForwardedAuth auth) {
-		return call(VALIDATE_PATH, Map.of("mobNo", phone, "otp", Integer.parseInt(otp)), auth) == OK;
+		return call(VALIDATE_PATH, Map.of("mobNo", phone, "otp", Integer.parseInt(otp)), auth::applyTo) == OK;
 	}
 
-	private int call(String path, Map<String, Object> body, ForwardedAuth auth) {
+	/** Checks a portal OTP with the shared service key (feature 020). */
+	public boolean validateAsService(String phone, String otp) {
+		return call(VALIDATE_PATH, Map.of("mobNo", phone, "otp", Integer.parseInt(otp)),
+				this::applyServiceKey) == OK;
+	}
+
+	private void applyServiceKey(HttpHeaders headers) {
+		if (serviceKey == null || serviceKey.isBlank()) {
+			LOGGER.warn("consent.admin.service-key is not set; the portal OTP cannot be sent");
+			throw new ConsentApiException(ErrorCode.DEPENDENCY_UNAVAILABLE);
+		}
+		headers.set(SERVICE_KEY_HEADER, serviceKey);
+	}
+
+	private int call(String path, Map<String, Object> body, Consumer<HttpHeaders> headers) {
 		try {
 			LegacyResponse response = restClient.post().uri(path).contentType(MediaType.APPLICATION_JSON)
-					.headers(auth::applyTo).body(body).retrieve().body(LegacyResponse.class);
+					.headers(headers).body(body).retrieve().body(LegacyResponse.class);
 			return response == null || response.statusCode() == null ? -1 : response.statusCode();
 		} catch (RestClientException e) {
 			LOGGER.warn("Common-API OTP call failed ({})", e.getClass().getSimpleName());

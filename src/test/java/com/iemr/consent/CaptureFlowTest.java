@@ -87,14 +87,18 @@ import com.iemr.consent.repository.consent.ConsentPurposeRepository;
 import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.repository.consent.GuardianLinkRepository;
 import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
+import com.iemr.consent.repository.notice.LanguageRepository;
 import com.iemr.consent.repository.notice.NoticePurposeRepository;
 import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 import com.iemr.consent.repository.notice.PurposeRepository;
+import com.iemr.consent.repository.notice.PurposeTranslationRepository;
 import com.iemr.consent.service.audit.AuditLogServiceImpl;
 import com.iemr.consent.service.consent.ConsentServiceImpl;
 import com.iemr.consent.service.consent.ConsentDecisionWriter;
 import com.iemr.consent.service.consent.ConsentDetailService;
+import com.iemr.consent.service.consent.AudioPlaybackProofWriter;
+import com.iemr.consent.service.consent.AudioPlaybackRule;
 import com.iemr.consent.service.consent.ConsentValidator;
 import com.iemr.consent.service.consent.ConsentWriter;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
@@ -150,7 +154,7 @@ import com.iemr.consent.utils.idempotency.RequestHasher;
 	ConsentDecisionWriter.class,
 	GuardianRule.class, OtpProofRule.class, SelfReadProofRule.class, RecordingRule.class, SignaturePhotoProofRule.class,
 	WitnessedProofRule.class, ReadAloudProofRule.class, EvidenceProofWriter.class, OtpProofWriter.class,
-	GuardianProofWriter.class, DeclarationRule.class, DeclarationProofWriter.class, ConsentNotifier.class,
+	GuardianProofWriter.class, DeclarationRule.class, DeclarationProofWriter.class, AudioPlaybackRule.class, AudioPlaybackProofWriter.class, ConsentNotifier.class,
 	OtpServiceImpl.class, EvidenceServiceImpl.class, EvidenceAccessServiceImpl.class, AuditLogServiceImpl.class,
 	CaptureFlowTest.SliceConfig.class })
 class CaptureFlowTest {
@@ -196,6 +200,12 @@ class CaptureFlowTest {
 
 	@MockBean
 	private PurposeRepository purposeRepository;
+
+	@MockBean
+	private LanguageRepository languageRepository;
+
+	@MockBean
+	private PurposeTranslationRepository purposeTranslationRepository;
 
 	@MockBean
 	private ConsentRepository consentRepository;

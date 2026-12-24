@@ -116,6 +116,23 @@ public class ConsentEvidence extends AuditColumns {
 	private Boolean declarationAppDefault;
 
 	/** Van only (feature 011): the file has reached central. Not uploaded with the row. */
+	/** AUDIO_PLAYBACK: which recording was played (feature 019). */
+	@Enumerated(EnumType.STRING)
+	@Column(name = "AudioType")
+	private AudioType audioType;
+
+	/** AUDIO_PLAYBACK: device time play started. */
+	@Column(name = "PlaybackStartedAt")
+	private Instant playbackStartedAt;
+
+	/** AUDIO_PLAYBACK: device time play stopped or ended. */
+	@Column(name = "PlaybackEndedAt")
+	private Instant playbackEndedAt;
+
+	/** AUDIO_PLAYBACK: {@code true} when the recording played to its end. */
+	@Column(name = "PlayedToEnd")
+	private Boolean playedToEnd;
+
 	@Column(name = "FilePushed", insertable = false, updatable = false)
 	private Boolean filePushed;
 

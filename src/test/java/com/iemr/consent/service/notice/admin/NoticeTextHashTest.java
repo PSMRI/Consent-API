@@ -28,19 +28,21 @@ import org.junit.jupiter.api.Test;
 import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.utils.crypto.Sha256;
 
-/** Feature 006, research R10: the hash must equal MySQL SHA2(CONCAT_WS('\n', ...), 256), skipping nulls. */
+/**
+ * Feature 018: the version 2 hash equals MySQL SHA2(CONCAT_WS('\n', ...), 256) over the six sections, the patient
+ * declaration and the guardian message, skipping nulls.
+ */
 class NoticeTextHashTest {
 
 	@Test
-	void joinsTheSixSectionsWithNewlinesSkippingEmptyOnes() {
+	void joinsTheSectionsAndDeclarationsWithNewlinesSkippingEmptyOnes() {
 		NoticeTranslation t = new NoticeTranslation();
 		t.setBody("Body");
 		t.setRetention("Kept 5 years");
 		t.setGrievanceInfo("Officer");
-		t.setDeclaration("not part of the hash");
+		t.setDeclaration("I agree");
 
-		// Same value as MySQL: SELECT SHA2(CONCAT_WS('\n', 'Body', NULL, 'Kept 5 years', NULL, NULL, 'Officer'), 256)
-		assertThat(NoticeTextHash.of(t)).isEqualTo("515126bab225d5347d13fb9b70f803af5b8f7fd25684515df34c0a265f0b875e");
+		assertThat(NoticeTextHash.of(t)).isEqualTo(Sha256.hex("Body\nKept 5 years\nOfficer\nI agree"));
 	}
 
 	@Test
@@ -52,6 +54,20 @@ class NoticeTextHashTest {
 		t.setRecipients("d");
 		t.setWithdrawalInfo("e");
 		t.setGrievanceInfo("f");
-		assertThat(NoticeTextHash.of(t)).isEqualTo(Sha256.hex("a\nb\nc\nd\ne\nf"));
+		t.setDeclaration("g");
+		t.setRepresentativeDeclaration("h");
+		assertThat(NoticeTextHash.of(t)).isEqualTo(Sha256.hex("a\nb\nc\nd\ne\nf\ng\nh"));
+	}
+
+	@Test
+	void applySetsTheHashAndVersionTwo() {
+		NoticeTranslation t = new NoticeTranslation();
+		t.setBody("a");
+		assertThat(t.getTextHashVersion()).as("default for rows written before feature 018").isEqualTo(1);
+
+		NoticeTextHash.apply(t);
+
+		assertThat(t.getTextHash()).isEqualTo(Sha256.hex("a"));
+		assertThat(t.getTextHashVersion()).isEqualTo(NoticeTextHash.VERSION).isEqualTo(2);
 	}
 }
