@@ -33,6 +33,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 /**
@@ -137,20 +138,27 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 			@DefaultValue("24") @Min(1) int replayHours) {
 	}
 
-	/** Default consent SMS text (TODO-LEGAL). */
-	public static final String DEFAULT_SMS_TEMPLATE = "Your consent is recorded. Consent ID: {consentId}. "
-			+ "Grievance: {grievance}";
+	/** Default consent SMS text (TODO-LEGAL: replace with the approved / DLT-registered wording). */
+	public static final String DEFAULT_SMS_TEMPLATE = "Dear Beneficiary, your consent is recorded. "
+			+ "View details: {consentUrl} . For complaints/withdrawal, email: {grievanceEmail}. -PSMRI";
 
 	/**
 	 * Consent SMS through Common-API (feature 004).
 	 *
-	 * @param template  SMS text with {@code {consentId}} and {@code {grievance}} (TODO-LEGAL wording; must not
-	 *                  name a programme or health condition)
+	 * <p>Template placeholders: {@code {consentUrl}} the consent portal link for this consent,
+	 * {@code {consentId}} the Consent ID, {@code {grievanceEmail}} the grievance email the project published
+	 * with its notice in Admin, {@code {grievance}} the grievance officer's name and phone.</p>
+	 *
+	 * @param template  SMS text (TODO-LEGAL wording; must not name a programme or health condition)
 	 * @param timeoutMs connect and read timeout of the SMS call; when reached the status is FAILED (TODO-DPO)
+	 * @param portalUrl consent portal (Consent-UI) of this deployment, e.g.
+	 *                  {@code https://uatamrit.piramalswasthya.org/consent/}; the link is
+	 *                  {@code <portalUrl>?<consentId>}. Blank: {@code {consentUrl}} gives the Consent ID alone.
 	 */
 	public record Sms(
 			@DefaultValue(DEFAULT_SMS_TEMPLATE) @NotBlank String template,
-			@DefaultValue("2000") @Positive int timeoutMs) {
+			@DefaultValue("2000") @Positive int timeoutMs,
+			@DefaultValue("") @Pattern(regexp = "^$|^https?://\\S+$") String portalUrl) {
 	}
 
 	/**

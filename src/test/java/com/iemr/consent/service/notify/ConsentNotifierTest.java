@@ -38,6 +38,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.mockito.ArgumentCaptor;
 
+import com.iemr.consent.config.ConsentProperties;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notify.ConsentNotification;
 import com.iemr.consent.data.notify.NotificationStatus;
@@ -183,6 +184,46 @@ class ConsentNotifierTest {
 		assertThat(notifier.stored("c-1")).isEqualTo(new NotificationResult(NotificationStatus.QUEUED, "******3210"));
 		when(repository.findByConsentId("c-3")).thenReturn(Optional.empty());
 		assertThat(notifier.stored("c-3")).isEqualTo(NotificationResult.notRequested());
+	}
+
+	private static ConsentNotifier notifierWith(String template, String portalUrl) {
+		ConsentProperties base = TestFixtures.consentProperties();
+		ConsentProperties properties = new ConsentProperties(base.request(), base.health(), base.redis(),
+				base.rateLimit(), base.evidence(), base.capture(), base.commonApi(), base.notice(), base.otp(),
+				base.encryption(), base.accessGrant(), new ConsentProperties.Sms(template, 2000, portalUrl),
+				base.admin(), base.legacy());
+		return new ConsentNotifier(mock(ConsentNotificationRepository.class), mock(CommonApiSmsClient.class),
+				new FieldEncryptor(properties), TestFixtures.CLOCK, properties);
+	}
+
+	@Test
+	@DisplayName("The default SMS carries this server's portal link and the project's grievance email")
+	void defaultTemplateFillsLinkAndEmail() {
+		Notice notice = notice("Officer", "1800");
+		notice.setGrievanceEmail(" grievance@project.org ");
+		ConsentNotifier uat = notifierWith(ConsentProperties.DEFAULT_SMS_TEMPLATE,
+				"https://uatamrit.piramalswasthya.org/consent/");
+
+		assertThat(uat.text("26122212345", notice)).isEqualTo("Dear Beneficiary, your consent is recorded. "
+				+ "View details: https://uatamrit.piramalswasthya.org/consent/?26122212345 . "
+				+ "For complaints/withdrawal, email: grievance@project.org. -PSMRI");
+	}
+
+	@Test
+	void consentUrlNormalisesThePortalSetting() {
+		String template = "{consentUrl}";
+		assertThat(notifierWith(template, "https://amrit.example.org/consent").text("26122212345", notice(null, null)))
+				.isEqualTo("https://amrit.example.org/consent/?26122212345");
+		assertThat(notifierWith(template, "https://amrit.example.org/consent/?").consentUrl("26122212345"))
+				.isEqualTo("https://amrit.example.org/consent/?26122212345");
+		assertThat(notifier.consentUrl("c-1")).isEqualTo(TestFixtures.PORTAL_URL + "?c-1");
+		// No portal configured: the Consent ID alone, so the SMS still identifies the consent.
+		assertThat(notifierWith(template, "").consentUrl("26122212345")).isEqualTo("26122212345");
+	}
+
+	@Test
+	void missingGrievanceEmailGivesEmptyText() {
+		assertThat(notifierWith("email: {grievanceEmail}.", "").text("c-1", notice(null, null))).isEqualTo("email: .");
 	}
 
 	@Test
