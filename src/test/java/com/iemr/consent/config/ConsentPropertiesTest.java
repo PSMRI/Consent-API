@@ -65,7 +65,8 @@ class ConsentPropertiesTest {
 			assertThat(properties.evidence().selfReadMaxSeconds()).isEqualTo(60);
 			assertThat(properties.evidence().unlinkedRetentionHours()).isEqualTo(24);
 			assertThat(properties.evidence().cleanupCron()).isEqualTo("0 0 * * * ?");
-			assertThat(properties.sms().template()).contains("{consentId}", "{grievance}");
+			assertThat(properties.sms().template()).contains("{consentUrl}", "{grievanceEmail}");
+			assertThat(properties.sms().portalUrl()).isEmpty();
 			assertThat(properties.sms().timeoutMs()).isEqualTo(2000);
 			assertThat(properties.capture().maxSkewMinutes()).isEqualTo(1440L);
 			assertThat(properties.commonApi().timeoutMs()).isEqualTo(3000);
@@ -124,7 +125,7 @@ class ConsentPropertiesTest {
 		"consent.evidence.max-audio-bytes=0", "consent.evidence.max-photo-bytes=0",
 		"consent.evidence.self-read-max-seconds=0", "consent.evidence.unlinked-retention-hours=0",
 		"consent.evidence.cleanup-cron=", "consent.sms.template=", "consent.sms.timeout-ms=0",
-		"consent.legacy.batch-expiry-days=0" })
+		"consent.sms.portal-url=not a url", "consent.legacy.batch-expiry-days=0" })
 	void rejectsOutOfRangeValues(String setting) {
 		runner.withPropertyValues(setting).run(context -> assertThat(context).hasFailed().getFailure()
 				.hasRootCauseInstanceOf(BindValidationException.class));

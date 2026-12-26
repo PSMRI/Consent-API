@@ -22,6 +22,8 @@
 
 package com.iemr.consent.service.notify;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -65,6 +67,8 @@ public class ConsentNotifier {
 
 	private final String template;
 
+	private final String portalUrl;
+
 	public ConsentNotifier(ConsentNotificationRepository repository, CommonApiSmsClient smsClient,
 			FieldEncryptor encryptor, Clock clock, ConsentProperties properties) {
 		this.repository = repository;
@@ -72,6 +76,10 @@ public class ConsentNotifier {
 		this.encryptor = encryptor;
 		this.clock = clock;
 		this.template = properties.sms().template();
+		this.portalUrl = properties.sms().portalUrl();
+		if (portalUrl.isBlank() && template.contains("{consentUrl}")) {
+			LOGGER.warn("consent.sms.portal-url is not set: the consent SMS link will be the Consent ID only");
+		}
 	}
 
 	/** Inside the save transaction: stores the requested SMS as FAILED (nothing handed over yet). */
@@ -129,10 +137,30 @@ public class ConsentNotifier {
 		});
 	}
 
-	/** The template with the Consent ID and the grievance officer's name and phone (or nothing). */
+	/**
+	 * The template filled for this consent: the portal link, the Consent ID, and the grievance contact the project
+	 * published with its notice (email; officer name and phone). A missing value gives an empty text.
+	 */
 	String text(String consentId, Notice notice) {
 		String grievance = Stream.of(notice.getGrievanceOfficerName(), notice.getGrievancePhone())
 				.filter(Objects::nonNull).collect(Collectors.joining(" "));
-		return template.replace("{consentId}", consentId).replace("{grievance}", grievance);
+		String email = notice.getGrievanceEmail() == null ? "" : notice.getGrievanceEmail().trim();
+		return template.replace("{consentUrl}", consentUrl(consentId)).replace("{consentId}", consentId)
+				.replace("{grievanceEmail}", email).replace("{grievance}", grievance);
+	}
+
+	/** {@code <portalUrl>?<consentId>}, as Consent-UI reads it; the Consent ID alone when no portal is set. */
+	String consentUrl(String consentId) {
+		if (portalUrl.isBlank()) {
+			return consentId;
+		}
+		String base = portalUrl.trim();
+		if (base.endsWith("?")) {
+			base = base.substring(0, base.length() - 1);
+		}
+		if (!base.endsWith("/")) {
+			base = base + "/";
+		}
+		return base + "?" + URLEncoder.encode(consentId, StandardCharsets.UTF_8);
 	}
 }
