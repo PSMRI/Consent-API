@@ -43,6 +43,7 @@ import com.iemr.consent.model.audit.AuditIntegrityReport;
 import com.iemr.consent.model.audit.AuditProblem;
 import com.iemr.consent.model.audit.AuditProblemType;
 import com.iemr.consent.model.audit.DpoExport;
+import com.iemr.consent.model.audit.ExportReason;
 import com.iemr.consent.model.principal.PatientConsents;
 import com.iemr.consent.service.audit.DpoAuditService;
 import com.iemr.consent.support.ConsentFixtures;
@@ -91,14 +92,23 @@ class AdminAuditControllerTest {
 
 	@Test
 	void exportIsForOnePatient() throws Exception {
-		when(service.export(eq(1001L), eq(ConsentFixtures.WORKER), any())).thenReturn(new DpoExport(1001L,
-				TestFixtures.NOW, 42L, new PatientConsents(List.of(), List.of()), List.of(), List.of(),
+		when(service.export(eq(1001L), eq(ExportReason.AUDIT), eq(ConsentFixtures.WORKER), any()))
+				.thenReturn(new DpoExport(1001L, TestFixtures.NOW, 42L, new PatientConsents(List.of(), List.of()), List.of(), List.of(),
 				new AuditIntegrityReport(true, 0, 0, TestFixtures.NOW, List.of(), false)));
 
-		mvc.perform(admin(get("/consent/v1/admin/principals/1001/export"))).andExpect(status().isOk())
+		mvc.perform(admin(get("/consent/v1/admin/principals/1001/export").param("reason", "AUDIT")))
+				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.data.beneficiaryRegId").value(1001))
 				.andExpect(jsonPath("$.data.generatedBy").value(42))
 				.andExpect(jsonPath("$.data.integrity.intact").value(true));
+	}
+
+	@Test
+	void exportNeedsAKnownReason() throws Exception {
+		mvc.perform(admin(get("/consent/v1/admin/principals/1001/export"))).andExpect(status().isBadRequest());
+		mvc.perform(admin(get("/consent/v1/admin/principals/1001/export").param("reason", "CURIOUS")))
+				.andExpect(status().isBadRequest());
+		verifyNoInteractions(service);
 	}
 
 	@Test

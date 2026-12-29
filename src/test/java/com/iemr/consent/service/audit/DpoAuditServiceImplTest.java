@@ -44,6 +44,7 @@ import com.iemr.consent.data.evidence.ConsentEvidence;
 import com.iemr.consent.data.evidence.EvidenceType;
 import com.iemr.consent.model.audit.AuditIntegrityReport;
 import com.iemr.consent.model.audit.DpoExport;
+import com.iemr.consent.model.audit.ExportReason;
 import com.iemr.consent.model.principal.ConsentEventView;
 import com.iemr.consent.model.principal.PatientConsents;
 import com.iemr.consent.repository.audit.AuditLogRepository;
@@ -107,7 +108,7 @@ class DpoAuditServiceImplTest {
 		when(auditRepository.findByBeneficiaryRegIdOrderByIdAsc(1001L)).thenReturn(List.of(entry));
 		when(verifier.verifyEntries(List.of(entry))).thenReturn(INTACT);
 
-		DpoExport export = service.export(1001L, ConsentFixtures.WORKER, "10.0.0.1");
+		DpoExport export = service.export(1001L, ExportReason.COMPLAINT, ConsentFixtures.WORKER, "10.0.0.1");
 
 		assertThat(export.beneficiaryRegId()).isEqualTo(1001L);
 		assertThat(export.generatedAt()).isEqualTo(TestFixtures.NOW);
@@ -127,7 +128,7 @@ class DpoAuditServiceImplTest {
 		});
 		assertThat(export.integrity()).isSameAs(INTACT);
 		verify(audit).append(AuditLogService.DPO_EXPORTED, null, 1001L,
-				"consents:1;proofs:1;entries:1;intact:true", DpoAuditServiceImpl.EXPORTED, 42L, "10.0.0.1");
+				"reason:COMPLAINT;consents:1;proofs:1;entries:1;intact:true", DpoAuditServiceImpl.EXPORTED, 42L, "10.0.0.1");
 	}
 
 	@Test
@@ -135,7 +136,7 @@ class DpoAuditServiceImplTest {
 		when(consents.consents(1001L)).thenReturn(new PatientConsents(List.of(), List.of()));
 		when(verifier.verifyEntries(any())).thenReturn(INTACT);
 
-		DpoExport export = service.export(1001L, ConsentFixtures.WORKER, null);
+		DpoExport export = service.export(1001L, ExportReason.AUDIT, ConsentFixtures.WORKER, null);
 
 		assertThat(export.proofs()).isEmpty();
 		assertThat(export.auditEntries()).isEmpty();

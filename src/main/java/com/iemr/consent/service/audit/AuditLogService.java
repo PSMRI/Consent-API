@@ -108,7 +108,7 @@ public interface AuditLogService {
 
 	/**
 	 * Audit action for a DPO export of one patient's records (feature 023). Summary
-	 * {@code consents:<n>;proofs:<n>;entries:<n>;intact:<bool>}, status EXPORTED; no personal data.
+	 * {@code reason:<reason>;consents:<n>;proofs:<n>;entries:<n>;intact:<bool>}, status EXPORTED; no personal data.
 	 */
 	String DPO_EXPORTED = "DPO_EXPORTED";
 

@@ -32,6 +32,7 @@ import com.iemr.consent.data.audit.AuditLogEntry;
 import com.iemr.consent.data.evidence.ConsentEvidence;
 import com.iemr.consent.model.audit.AuditIntegrityReport;
 import com.iemr.consent.model.audit.DpoExport;
+import com.iemr.consent.model.audit.ExportReason;
 import com.iemr.consent.model.principal.ConsentEventView;
 import com.iemr.consent.model.principal.PatientConsents;
 import com.iemr.consent.repository.audit.AuditLogRepository;
@@ -42,7 +43,7 @@ import com.iemr.consent.utils.auth.AuthenticatedUser;
 /**
  * Feature 023. The export reads the patient's consents the same way as API 8, the proof rows of those consent events
  * (no files, no witness names) and every audit entry about the patient, checks those entries and records the export
- * as {@code DPO_EXPORTED}, in one transaction.
+ * and its reason as {@code DPO_EXPORTED}, in one transaction.
  */
 @Service
 public class DpoAuditServiceImpl implements DpoAuditService {
@@ -80,7 +81,7 @@ public class DpoAuditServiceImpl implements DpoAuditService {
 
 	@Override
 	@Transactional
-	public DpoExport export(Long benRegId, AuthenticatedUser user, String sourceIp) {
+	public DpoExport export(Long benRegId, ExportReason reason, AuthenticatedUser user, String sourceIp) {
 		PatientConsents consents = consentService.consents(benRegId);
 		List<String> consentIds = consents.history().stream().map(ConsentEventView::consentId).toList();
 		List<DpoExport.Proof> proofs = consentIds.isEmpty() ? List.of()
@@ -88,8 +89,8 @@ public class DpoAuditServiceImpl implements DpoAuditService {
 						.map(DpoAuditServiceImpl::proof).toList();
 		List<AuditLogEntry> entries = auditRepository.findByBeneficiaryRegIdOrderByIdAsc(benRegId);
 		AuditIntegrityReport integrity = verifier.verifyEntries(entries);
-		audit.append(AuditLogService.DPO_EXPORTED, null, benRegId, "consents:" + consentIds.size() + ";proofs:"
-				+ proofs.size() + ";entries:" + entries.size() + ";intact:" + integrity.intact(), EXPORTED,
+		audit.append(AuditLogService.DPO_EXPORTED, null, benRegId, "reason:" + reason + ";consents:" + consentIds.size()
+				+ ";proofs:" + proofs.size() + ";entries:" + entries.size() + ";intact:" + integrity.intact(), EXPORTED,
 				user.userId(), sourceIp);
 		return new DpoExport(benRegId, clock.instant(), user.userId(), consents, proofs,
 				entries.stream().map(DpoAuditServiceImpl::entry).toList(), integrity);

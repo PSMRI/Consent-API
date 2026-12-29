@@ -24,6 +24,7 @@ package com.iemr.consent.service.audit;
 
 import com.iemr.consent.model.audit.AuditIntegrityReport;
 import com.iemr.consent.model.audit.DpoExport;
+import com.iemr.consent.model.audit.ExportReason;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
 /** The DPO's tools for audits and regulator requests (feature 023). */
@@ -32,6 +33,6 @@ public interface DpoAuditService {
 	/** Checks every audit-log chain on this server. */
 	AuditIntegrityReport verifyAuditLog();
 
-	/** One patient's consent history, proofs, audit entries and their integrity check; the export is audited. */
-	DpoExport export(Long benRegId, AuthenticatedUser user, String sourceIp);
+	/** One patient's consent history, proofs, audit entries and their integrity check; the export is audited with its reason. */
+	DpoExport export(Long benRegId, ExportReason reason, AuthenticatedUser user, String sourceIp);
 }

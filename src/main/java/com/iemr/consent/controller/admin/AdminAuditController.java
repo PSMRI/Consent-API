@@ -29,10 +29,12 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.iemr.consent.model.audit.AuditIntegrityReport;
 import com.iemr.consent.model.audit.DpoExport;
+import com.iemr.consent.model.audit.ExportReason;
 import com.iemr.consent.service.audit.DpoAuditService;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 import com.iemr.consent.utils.auth.CurrentUser;
@@ -69,11 +71,11 @@ public class AdminAuditController {
 		return ApiResponse.ok(service.verifyAuditLog(), TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "A16: one patient's consent history, proofs, audit entries and integrity check; audited")
+	@Operation(summary = "A16: one patient's consent history, proofs, audit entries and integrity check; audited with the reason")
 	@GetMapping("/principals/{benRegId}/export")
-	public ApiResponse<DpoExport> export(@PathVariable @Positive Long benRegId, @CurrentUser AuthenticatedUser user,
-			HttpServletRequest request) {
-		return ApiResponse.ok(service.export(benRegId, user, ClientIp.of(request)),
+	public ApiResponse<DpoExport> export(@PathVariable @Positive Long benRegId, @RequestParam ExportReason reason,
+			@CurrentUser AuthenticatedUser user, HttpServletRequest request) {
+		return ApiResponse.ok(service.export(benRegId, reason, user, ClientIp.of(request)),
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 }
