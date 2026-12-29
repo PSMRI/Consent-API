@@ -160,15 +160,31 @@ class AuditChainVerifierTest {
 		roundedUp.setCreatedAt(Instant.parse("2026-10-29T10:00:00.124Z"));
 		AuditLogEntry exact = entry(4, "p", Instant.parse("2026-10-29T10:00:00.125Z"));
 
-		assertThat(AuditChainVerifier.contentMatches(truncated)).isTrue();
-		assertThat(AuditChainVerifier.contentMatches(roundedUp)).isTrue();
-		assertThat(AuditChainVerifier.contentMatches(exact)).isTrue();
+		assertThat(verifier.contentMatches(truncated)).isTrue();
+		assertThat(verifier.contentMatches(roundedUp)).isTrue();
+		assertThat(verifier.contentMatches(exact)).isTrue();
 
 		exact.setStatus("DENIED");
-		assertThat(AuditChainVerifier.contentMatches(exact)).isFalse();
+		assertThat(verifier.contentMatches(exact)).isFalse();
 		AuditLogEntry precise = entry(5, "p", Instant.parse("2026-10-29T10:00:00.123456Z"));
 		precise.setStatus("DENIED");
-		assertThat(AuditChainVerifier.contentMatches(precise)).isFalse();
+		assertThat(verifier.contentMatches(precise)).isFalse();
+	}
+
+	@Test
+	void olderEntriesHashedWithNanosecondsMatchUnlessEdited() {
+		AuditLogEntry early = entry(2, "p", Instant.parse("2026-10-29T10:00:00.122500001Z"));
+		early.setCreatedAt(Instant.parse("2026-10-29T10:00:00.123Z"));
+		AuditLogEntry late = entry(3, "p", Instant.parse("2026-10-29T10:00:00.123999999Z"));
+		late.setCreatedAt(Instant.parse("2026-10-29T10:00:00.123Z"));
+
+		assertThat(verifier.contentMatches(early)).isTrue();
+		assertThat(verifier.contentMatches(late)).isTrue();
+
+		early.setStatus("DENIED");
+		assertThat(verifier.contentMatches(early)).isFalse();
+		late.setCreatedAt(Instant.parse("2026-10-29T10:00:00.126Z"));
+		assertThat(verifier.contentMatches(late)).isFalse();
 	}
 
 	@Test
@@ -180,7 +196,7 @@ class AuditChainVerifierTest {
 		AuditLogEntry noHash = entry(4, "p");
 		noHash.setEntryHash(null);
 
-		assertThat(List.of(noTime, noPrev, noHash)).noneMatch(AuditChainVerifier::contentMatches);
+		assertThat(List.of(noTime, noPrev, noHash)).noneMatch(verifier::contentMatches);
 		assertThat(verifier.verifyEntries(List.of(noPrev)).problems()).extracting(AuditProblem::problem)
 				.containsExactly(AuditProblemType.CONTENT_CHANGED, AuditProblemType.PREDECESSOR_MISSING);
 	}

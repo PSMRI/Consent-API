@@ -97,11 +97,14 @@ public class AuditLogServiceImpl implements AuditLogService {
 	 * times were cut to milliseconds, whose stored time was rounded by the database.
 	 */
 	static String entryHash(String prevHash, AuditLogEntry entry, Instant createdAt) {
-		String content = String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),
+		return Sha256.hex(prevHash + contentBeforeTime(entry) + createdAt);
+	}
+
+	/** The hashed content up to the time, which comes last. */
+	static String contentBeforeTime(AuditLogEntry entry) {
+		return String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),
 				Objects.toString(entry.getBeneficiaryRegId(), ""),
 				Objects.toString(entry.getPurpose(), ""), Objects.toString(entry.getStatus(), ""),
-				Objects.toString(entry.getInitiator(), ""), Objects.toString(entry.getSourceIp(), ""),
-				createdAt.toString());
-		return Sha256.hex(prevHash + content);
+				Objects.toString(entry.getInitiator(), ""), Objects.toString(entry.getSourceIp(), ""), "");
 	}
 }

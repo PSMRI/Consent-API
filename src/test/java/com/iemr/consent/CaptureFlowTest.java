@@ -497,7 +497,7 @@ class CaptureFlowTest {
 		});
 		when(notificationRepository.findByConsentId(anyString())).thenAnswer(i -> rows.stream()
 				.filter(r -> r.getConsentId().equals(i.getArgument(0))).findFirst());
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
 
 		mvc.perform(save(body("\"SELF_READ\"", "GRANT", "GRANT",
 				",\"notify\":{\"channel\":\"SMS\",\"phone\":\"9876543210\"}")))
@@ -515,7 +515,7 @@ class CaptureFlowTest {
 	@Test
 	@DisplayName("C1 (004): a failing SMS never fails the save")
 	void c1FailedSmsStillSaves() throws Exception {
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any())).thenReturn(false);
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(false);
 
 		mvc.perform(save(body("\"SELF_READ\"", "GRANT", "GRANT",
 				",\"notify\":{\"channel\":\"SMS\",\"phone\":\"9876543210\"}")))

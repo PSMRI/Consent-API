@@ -137,20 +137,12 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 			@DefaultValue("24") @Min(1) int replayHours) {
 	}
 
-	/** Default consent SMS text (TODO-LEGAL). */
-	public static final String DEFAULT_SMS_TEMPLATE = "Your consent is recorded. Consent ID: {consentId}. "
-			+ "Grievance: {grievance}";
-
 	/**
-	 * Consent SMS through Common-API (feature 004).
+	 * Consent SMS through Common-API (feature 004); its text is the project's SMS template in Common-API.
 	 *
-	 * @param template  SMS text with {@code {consentId}} and {@code {grievance}} (TODO-LEGAL wording; must not
-	 *                  name a programme or health condition)
 	 * @param timeoutMs connect and read timeout of the SMS call; when reached the status is FAILED (TODO-DPO)
 	 */
-	public record Sms(
-			@DefaultValue(DEFAULT_SMS_TEMPLATE) @NotBlank String template,
-			@DefaultValue("2000") @Positive int timeoutMs) {
+	public record Sms(@DefaultValue("2000") @Positive int timeoutMs) {
 	}
 
 	/**

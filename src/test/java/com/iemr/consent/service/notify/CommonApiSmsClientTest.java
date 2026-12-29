@@ -52,7 +52,7 @@ class CommonApiSmsClientTest {
 
 	private static final String PHONE = "9876543210";
 
-	private static final String TEXT = "Consent ID: c-1. Grievance: Officer 1800";
+	private static final String EMAIL = "help@example.org";
 
 	private static final ForwardedAuth AUTH = new ForwardedAuth("jwt.value", "session-key", "Mozilla");
 
@@ -75,18 +75,18 @@ class CommonApiSmsClientTest {
 	}
 
 	@Test
-	@DisplayName("C1: one free-text SMS to the given number, with the caller's login forwarded")
-	void sendsOneFreeTextSms() {
+	@DisplayName("C1: one consent SMS to the given number, with the caller's login forwarded")
+	void sendsOneConsentSms() {
 		server.expect(requestTo("http://common/sms/sendSMS")).andExpect(method(HttpMethod.POST))
 				.andExpect(header("JwtToken", "jwt.value")).andExpect(header("Authorization", "session-key"))
-				.andExpect(content().json("[{\"smsText\":\"" + TEXT + "\",\"alternateNo\":\"9876543210\","
+				.andExpect(content().json("[{\"consentID\":\"c-1\",\"grievanceEmail\":\"" + EMAIL + "\",\"alternateNo\":\"9876543210\","
 						+ "\"beneficiaryRegID\":1001,\"providerServiceMapID\":1,\"createdBy\":\"worker42\","
 						+ "\"is1097\":false}]", true))
 				.andRespond(withSuccess(legacy(200), MediaType.APPLICATION_JSON));
 
-		assertThat(client.send(TEXT, PHONE, 1001L, 1, "worker42", AUTH)).isTrue();
+		assertThat(client.send("c-1", EMAIL, PHONE, 1001L, 1, "worker42", AUTH)).isTrue();
 		server.verify();
-		logs.assertNoneContain(PHONE, TEXT, "jwt.value", "session-key");
+		logs.assertNoneContain(PHONE, EMAIL, "jwt.value", "session-key");
 	}
 
 	@Test
@@ -105,9 +105,9 @@ class CommonApiSmsClientTest {
 		});
 
 		for (int i = 0; i < 6; i++) {
-			assertThat(client.send(TEXT, PHONE, null, null, "worker42", AUTH)).isFalse();
+			assertThat(client.send("c-1", EMAIL, PHONE, null, null, "worker42", AUTH)).isFalse();
 		}
-		logs.assertNoneContain(PHONE, TEXT);
+		logs.assertNoneContain(PHONE, EMAIL);
 	}
 
 	@Test

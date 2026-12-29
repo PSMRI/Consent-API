@@ -39,8 +39,8 @@ import com.iemr.consent.utils.http.ForwardedAuth;
 
 /**
  * Hands the consent SMS to Common-API's existing {@code POST /sms/sendSMS} (Principle I; feature 004, R5). Common-API
- * stores it and its scheduler sends it, so success means queued. Free text ({@code smsText}) and the number
- * ({@code alternateNo}) are sent; no template row is needed. The phone and text are never logged.
+ * picks the project's consent SMS template, fills it, stores the SMS and its scheduler sends it, so success means
+ * queued. Only the values of the template are sent from here. The phone and grievance email are never logged.
  */
 @Component
 public class CommonApiSmsClient {
@@ -65,10 +65,11 @@ public class CommonApiSmsClient {
 	/**
 	 * @return {@code true} when Common-API accepted (queued) the SMS; {@code false} on any error or time-out
 	 */
-	public boolean send(String text, String phone, Long beneficiaryRegId, Integer providerServiceMapId,
-			String createdBy, ForwardedAuth auth) {
+	public boolean send(String consentId, String grievanceEmail, String phone, Long beneficiaryRegId,
+			Integer providerServiceMapId, String createdBy, ForwardedAuth auth) {
 		Map<String, Object> sms = new HashMap<>();
-		sms.put("smsText", text);
+		sms.put("consentID", consentId);
+		sms.put("grievanceEmail", grievanceEmail);
 		sms.put("alternateNo", phone);
 		sms.put("beneficiaryRegID", beneficiaryRegId);
 		sms.put("providerServiceMapID", providerServiceMapId);

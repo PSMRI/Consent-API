@@ -76,8 +76,7 @@ class ConsentNotifierTest {
 	void setUp() {
 		repository = mock(ConsentNotificationRepository.class);
 		smsClient = mock(CommonApiSmsClient.class);
-		notifier = new ConsentNotifier(repository, smsClient, encryptor, TestFixtures.CLOCK,
-				TestFixtures.consentProperties());
+		notifier = new ConsentNotifier(repository, smsClient, encryptor, TestFixtures.CLOCK);
 		row = new ConsentNotification();
 		row.setConsentId("c-1");
 		row.setPhoneEncrypted(encryptor.encrypt(PHONE));
@@ -89,10 +88,9 @@ class ConsentNotifierTest {
 		return ConsentFixtures.request().notifyBy(new NotifyInput(NotifyChannel.SMS, PHONE)).build();
 	}
 
-	private static Notice notice(String officer, String phone) {
+	private static Notice notice(String grievanceEmail) {
 		Notice notice = ConsentFixtures.notice(com.iemr.consent.data.notice.NoticeStatus.PUBLISHED);
-		notice.setGrievanceOfficerName(officer);
-		notice.setGrievancePhone(phone);
+		notice.setGrievanceEmail(grievanceEmail);
 		return notice;
 	}
 
@@ -119,26 +117,25 @@ class ConsentNotifierTest {
 	@Test
 	@DisplayName("C1: Common-API accepts → QUEUED, stored with the attempt time, phone masked in the answer")
 	void acceptedIsQueued() {
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
 
-		NotificationResult result = notifier.send("c-1", withNotify(), notice("Officer", "1800"), AUTH,
+		NotificationResult result = notifier.send("c-1", withNotify(), notice("help@example.org"), AUTH,
 				ConsentFixtures.WORKER);
 
 		assertThat(result).isEqualTo(new NotificationResult(NotificationStatus.QUEUED, "******3210"));
 		assertThat(row.getStatus()).isEqualTo(NotificationStatus.QUEUED);
 		assertThat(row.getAttemptedAt()).isEqualTo(TestFixtures.NOW);
 		assertThat(row.getModifiedBy()).isEqualTo("worker42");
-		verify(smsClient).send(TestFixtures.SMS_TEMPLATE.replace("{consentId}", "c-1")
-				.replace("{grievance}", "Officer 1800"), PHONE, 1001L, 1, "worker42", AUTH);
+		verify(smsClient).send("c-1", "help@example.org", PHONE, 1001L, 1, "worker42", AUTH);
 		logs.assertNoneContain(PHONE);
 	}
 
 	@Test
 	@DisplayName("C1: Common-API refuses → FAILED, the save is not affected")
 	void refusedIsFailed() {
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any())).thenReturn(false);
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(false);
 
-		assertThat(notifier.send("c-1", withNotify(), notice(null, null), AUTH, ConsentFixtures.WORKER).status())
+		assertThat(notifier.send("c-1", withNotify(), notice(null), AUTH, ConsentFixtures.WORKER).status())
 				.isEqualTo(NotificationStatus.FAILED);
 		assertThat(row.getStatus()).isEqualTo(NotificationStatus.FAILED);
 		assertThat(row.getAttemptedAt()).isEqualTo(TestFixtures.NOW);
@@ -147,10 +144,10 @@ class ConsentNotifierTest {
 	@Test
 	@DisplayName("C1: any error while sending or storing the outcome never throws")
 	void errorsNeverThrow() {
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any()))
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any()))
 				.thenThrow(new IllegalStateException(PHONE));
 
-		NotificationResult result = notifier.send("c-1", withNotify(), notice(null, "1800"), AUTH,
+		NotificationResult result = notifier.send("c-1", withNotify(), notice(null), AUTH,
 				ConsentFixtures.WORKER);
 
 		assertThat(result.status()).isEqualTo(NotificationStatus.FAILED);
@@ -160,17 +157,17 @@ class ConsentNotifierTest {
 
 	@Test
 	void sendWithoutNotifyIsNotRequested() {
-		assertThat(notifier.send("c-1", ConsentFixtures.request().build(), notice(null, null), AUTH,
+		assertThat(notifier.send("c-1", ConsentFixtures.request().build(), notice(null), AUTH,
 				ConsentFixtures.WORKER)).isEqualTo(NotificationResult.notRequested());
-		verify(smsClient, never()).send(any(), any(), any(), any(), any(), any());
+		verify(smsClient, never()).send(any(), any(), any(), any(), any(), any(), any());
 	}
 
 	@Test
 	void missingRowStillAnswersTheSendOutcome() {
 		when(repository.findByConsentId("c-2")).thenReturn(Optional.empty());
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
 
-		assertThat(notifier.send("c-2", withNotify(), notice(null, null), AUTH, ConsentFixtures.WORKER).status())
+		assertThat(notifier.send("c-2", withNotify(), notice(null), AUTH, ConsentFixtures.WORKER).status())
 				.isEqualTo(NotificationStatus.QUEUED);
 		verify(repository, never()).save(any());
 	}
@@ -183,11 +180,5 @@ class ConsentNotifierTest {
 		assertThat(notifier.stored("c-1")).isEqualTo(new NotificationResult(NotificationStatus.QUEUED, "******3210"));
 		when(repository.findByConsentId("c-3")).thenReturn(Optional.empty());
 		assertThat(notifier.stored("c-3")).isEqualTo(NotificationResult.notRequested());
-	}
-
-	@Test
-	void grievanceTextUsesWhatIsPublished() {
-		assertThat(notifier.text("c-1", notice("Officer", null))).endsWith("Grievance: Officer");
-		assertThat(notifier.text("c-1", notice(null, null))).endsWith("Grievance: ");
 	}
 }
