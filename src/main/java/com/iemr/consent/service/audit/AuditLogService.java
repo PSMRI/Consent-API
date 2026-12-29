@@ -107,6 +107,12 @@ public interface AuditLogService {
 	String RIGHTS_REQUEST_COMPLETED = "RIGHTS_REQUEST_COMPLETED";
 
 	/**
+	 * Audit action for a DPO export of one patient's records (feature 023). Summary
+	 * {@code consents:<n>;proofs:<n>;entries:<n>;intact:<bool>}, status EXPORTED; no personal data.
+	 */
+	String DPO_EXPORTED = "DPO_EXPORTED";
+
+	/**
 	 * @param purposeSummary purpose codes with statuses, e.g. {@code P-REG:GRANTED,P-REM:DENIED}; no
 	 *                       personal values
 	 */

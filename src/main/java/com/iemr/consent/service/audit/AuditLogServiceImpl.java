@@ -24,6 +24,7 @@ package com.iemr.consent.service.audit;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -70,13 +71,12 @@ public class AuditLogServiceImpl implements AuditLogService {
 		entry.setInitiator(initiator);
 		entry.setSourceIp(sourceIp);
 		entry.setCreatedBy(initiator != null ? String.valueOf(initiator) : AuditColumns.SYSTEM_USER);
-		entry.setCreatedAt(clock.instant());
+		entry.setCreatedAt(clock.instant().truncatedTo(ChronoUnit.MILLIS));
 		entry.setPrevHash(prevHash);
 		entry.setEntryHash(entryHash(prevHash, entry));
 		repository.save(entry);
 	}
 
-	/** SHA-256 of {@code prevHash} followed by the canonical content of the entry. */
 	/**
 	 * The entry this server's next entry chains to (feature 011). A van holds only its own entries (and the genesis
 	 * row), so the newest row is its predecessor. Central also holds the entries vans uploaded, each van with its
@@ -87,8 +87,16 @@ public class AuditLogServiceImpl implements AuditLogService {
 				: repository.findTopByVanIdIsNullOrderByIdDesc();
 	}
 
+	/** SHA-256 of {@code prevHash} followed by the canonical content of the entry. */
 	static String entryHash(String prevHash, AuditLogEntry entry) {
-		Instant createdAt = entry.getCreatedAt();
+		return entryHash(prevHash, entry, entry.getCreatedAt());
+	}
+
+	/**
+	 * The same, with {@code createdAt} given: the integrity check (feature 023) recomputes entries written before
+	 * times were cut to milliseconds, whose stored time was rounded by the database.
+	 */
+	static String entryHash(String prevHash, AuditLogEntry entry, Instant createdAt) {
 		String content = String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),
 				Objects.toString(entry.getBeneficiaryRegId(), ""),
 				Objects.toString(entry.getPurpose(), ""), Objects.toString(entry.getStatus(), ""),

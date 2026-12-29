@@ -29,7 +29,9 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -150,5 +152,22 @@ class AuditLogServiceImplTest {
 		} finally {
 			SyncOrigin.use(null);
 		}
+	}
+
+	@Test
+	void timesAreCutToMillisecondsBeforeHashingSoTheStoredRowGivesTheSameHash() {
+		AuditLogEntry last = new AuditLogEntry();
+		last.setEntryHash("a".repeat(64));
+		when(repository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.of(last));
+		AuditLogServiceImpl precise = new AuditLogServiceImpl(repository,
+				Clock.fixed(Instant.parse("2026-10-29T10:00:00.123456789Z"), ZoneOffset.UTC));
+
+		precise.append("X", null, null, null, null, 1L, null);
+
+		ArgumentCaptor<AuditLogEntry> saved = ArgumentCaptor.forClass(AuditLogEntry.class);
+		verify(repository).save(saved.capture());
+		assertThat(saved.getValue().getCreatedAt()).isEqualTo(Instant.parse("2026-10-29T10:00:00.123Z"));
+		assertThat(saved.getValue().getEntryHash()).isEqualTo(AuditLogServiceImpl.entryHash("a".repeat(64),
+				saved.getValue()));
 	}
 }

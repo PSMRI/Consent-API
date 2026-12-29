@@ -192,7 +192,8 @@ class ApiDocsAvailabilityTest {
 					"/consent/v1/admin/rights-requests", "/consent/v1/admin/rights-requests/{referenceNo}",
 					"/consent/v1/admin/rights-requests/{referenceNo}/decision",
 					"/consent/v1/admin/rights-requests/{referenceNo}/completion", "/consent/v1/access-logs",
-					"/consent/v1/sync/mobile/accessLogs");
+					"/consent/v1/sync/mobile/accessLogs", "/consent/v1/admin/audit-log/integrity",
+					"/consent/v1/admin/principals/{benRegId}/export");
 			assertThat(json).doesNotContain("_test").doesNotContain("/error");
 			assertThat(docs.at("/components/schemas/ErrorCode/enum").size()).isEqualTo(26);
 			assertThat(docs.at("/components/securitySchemes").size()).isEqualTo(3);
