@@ -44,6 +44,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.iemr.consent.repository.access.DataAccessLogRepository;
 import com.iemr.consent.repository.rights.RightsRequestRepository;
 import com.iemr.consent.repository.notify.ConsentNotificationRepository;
 import com.iemr.consent.repository.audit.AuditLogRepository;
@@ -147,6 +148,9 @@ class ApiDocsAvailabilityTest {
 	@MockBean
 	RightsRequestRepository rightsRequestRepository;
 
+	@MockBean
+	DataAccessLogRepository dataAccessLogRepository;
+
 	@Nested
 	@TestPropertySource(properties = { "springdoc.api-docs.enabled=true", "springdoc.swagger-ui.enabled=true" })
 	@DisplayName("US4-1: docs enabled")
@@ -187,7 +191,8 @@ class ApiDocsAvailabilityTest {
 					"/consent/v1/principals/{benRegId}/rights-requests", "/consent/v1/check",
 					"/consent/v1/admin/rights-requests", "/consent/v1/admin/rights-requests/{referenceNo}",
 					"/consent/v1/admin/rights-requests/{referenceNo}/decision",
-					"/consent/v1/admin/rights-requests/{referenceNo}/completion");
+					"/consent/v1/admin/rights-requests/{referenceNo}/completion", "/consent/v1/access-logs",
+					"/consent/v1/sync/mobile/accessLogs");
 			assertThat(json).doesNotContain("_test").doesNotContain("/error");
 			assertThat(docs.at("/components/schemas/ErrorCode/enum").size()).isEqualTo(26);
 			assertThat(docs.at("/components/securitySchemes").size()).isEqualTo(3);
