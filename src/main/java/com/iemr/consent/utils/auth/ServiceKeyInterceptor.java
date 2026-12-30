@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,7 +36,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Guards {@code /consent/v1/admin/**} (feature 006, research R3): besides the user's normal login, the call must
+ * Guards {@code /consent/v1/admin/**}: besides the user's normal login, the call must
  * carry {@value #HEADER} equal to {@code consent.admin.service-key}, which only Common-API holds, so its publisher
  * role check cannot be bypassed. The comparison is constant-time and the header is never logged. A blank setting
  * disables the endpoints.

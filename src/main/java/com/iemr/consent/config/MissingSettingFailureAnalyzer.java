@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import org.springframework.validation.ObjectError;
 
 /**
  * Turns a start-up failure caused by a missing or invalid setting into one line naming the
- * setting, never its value (FR-016, research R9). Handles:
+ * setting, never its value. Handles:
  * <ul>
  * <li>{@link BindValidationException}: a {@code consent.*} value failed validation;</li>
  * <li>an unresolvable {@code ${NAME}} placeholder, e.g. an unset Docker variable;</li>

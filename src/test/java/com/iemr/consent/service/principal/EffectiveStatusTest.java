@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -54,7 +54,7 @@ class EffectiveStatusTest {
 	}
 
 	@Test
-	@DisplayName("C16: a granted decision past its end date reads as EXPIRED; at the end instant it is still granted")
+	@DisplayName("A granted decision past its end date reads as EXPIRED; at the end instant it is still granted")
 	void grantedDecisionExpiresAfterItsEndDate() {
 		assertThat(status.of(decision(PurposeStatus.GRANTED, TestFixtures.NOW.minusMillis(1))))
 				.isEqualTo(PurposeStatus.EXPIRED);

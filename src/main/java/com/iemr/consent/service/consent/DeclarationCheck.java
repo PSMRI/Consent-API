@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.service.consent;
 import com.iemr.consent.data.consent.DeclarationWording;
 
 /**
- * A declaration that passed {@link DeclarationRule}: what is stored with the consent (feature 004).
+ * A declaration that passed {@link DeclarationRule}: what is stored with the consent.
  *
  * @param text       the declaration text as agreed to
  * @param wording    PATIENT or REPRESENTATIVE

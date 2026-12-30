@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -37,7 +37,7 @@ import ch.qos.logback.core.read.ListAppender;
 
 /**
  * Captures every log event during a test so it can assert that no token, secret or personal
- * value is ever logged (SC-008). Register with {@code @RegisterExtension}.
+ * value is ever logged. Register with {@code @RegisterExtension}.
  */
 public class LogCapture implements BeforeEachCallback, AfterEachCallback {
 

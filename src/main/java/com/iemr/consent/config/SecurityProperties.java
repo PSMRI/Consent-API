@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,8 +36,7 @@ import lombok.Getter;
  * <p>These are root-level keys inherited from Common-API ({@code jwt.secret},
  * {@code cors.allowed-origins}, {@code iemr.*}, {@code enableIPValidation}), not one prefix, so
  * they are read with {@code @Value} instead of {@code @ConfigurationProperties}. A blank
- * {@code jwt.secret} stops start-up with a message naming the key, never its value
- * (FR-016).</p>
+ * {@code jwt.secret} stops start-up with a message naming the key, never its value.</p>
  */
 @Getter
 @Component

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -68,7 +68,7 @@ import com.iemr.consent.support.TestTokens;
 import jakarta.persistence.EntityManager;
 
 /**
- * User Story 4 on the full application context (database and Redis mocked): docs list exactly
+ * API docs on the full application context (database and Redis mocked): they list exactly
  * the deployed endpoints, and are not served where configuration disables them.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK, properties = {
@@ -153,7 +153,7 @@ class ApiDocsAvailabilityTest {
 
 	@Nested
 	@TestPropertySource(properties = { "springdoc.api-docs.enabled=true", "springdoc.swagger-ui.enabled=true" })
-	@DisplayName("US4-1: docs enabled")
+	@DisplayName("Docs enabled")
 	class Enabled {
 
 		@Autowired
@@ -203,7 +203,7 @@ class ApiDocsAvailabilityTest {
 
 	@Nested
 	@TestPropertySource(properties = { "springdoc.api-docs.enabled=false", "springdoc.swagger-ui.enabled=false" })
-	@DisplayName("US4-2: docs disabled")
+	@DisplayName("Docs disabled")
 	class Disabled {
 
 		@Autowired

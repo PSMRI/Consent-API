@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import org.quartz.Trigger;
 import com.iemr.consent.jobs.EvidenceCleanupJob;
 import com.iemr.consent.support.TestFixtures;
 
-/** Schedule of the evidence clean-up job (feature 004). */
+/** Schedule of the evidence clean-up job. */
 class QuartzConfigTest {
 
 	@Test

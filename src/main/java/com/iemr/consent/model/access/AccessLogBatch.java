@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,10 +35,17 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
+<<<<<<< Updated upstream
  * A batch of data-access log entries (feature 022). Each entry is checked and stored on its own and gets its own
  * result.
  *
  * @param serviceLine where the accesses happened (MMU, TM, HWC, 104 …); required by API 27, ignored by API 28 (FLW)
+=======
+ * A batch of data-access log entries. Each entry is checked and stored on its own and gets its own
+ * result.
+ *
+ * @param serviceLine where the accesses happened (MMU, TM, HWC, 104 …); required online, ignored by the mobile sync (always FLW)
+>>>>>>> Stashed changes
  * @param events      1 to {@value #MAX_EVENTS} entries
  */
 public record AccessLogBatch(@Size(max = 30) @Pattern(regexp = ConsentPatterns.CODE) String serviceLine,

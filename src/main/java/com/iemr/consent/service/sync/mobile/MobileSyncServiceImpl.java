@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -74,7 +74,7 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 
 /**
- * Feature 012. Each upsync row is validated and written on its own (its own transaction, inside the reused
+ * Each upsync row is validated and written on its own (its own transaction, inside the reused
  * services), so one refused row never stops the others. Nothing here writes a table directly: consents go through
  * {@link ConsentService}, preference changes and withdrawals through {@link PrincipalConsentService}. The mobile
  * layer adds only what offline capture needs: the FLW service line, the OTP refusal, the row's {@code localId} as
@@ -83,7 +83,7 @@ import jakarta.validation.Validator;
 @Service
 public class MobileSyncServiceImpl implements MobileSyncService {
 
-	/** The service line every mobile row is saved under (constitution 1.3.0). */
+	/** The service line every mobile row is saved under. */
 	static final String SERVICE_LINE = "FLW";
 
 	static final String OTP_OFFLINE = "OTP is not allowed in mobile sync";

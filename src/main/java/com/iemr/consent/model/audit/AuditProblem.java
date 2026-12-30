@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,7 +27,11 @@
 package com.iemr.consent.model.audit;
 
 /**
+<<<<<<< Updated upstream
  * One audit entry that failed the integrity check (feature 023).
+=======
+ * One audit entry that failed the integrity check.
+>>>>>>> Stashed changes
  *
  * @param entryId the entry's ID in {@code cm_audit_log}
  * @param chain   {@code CENTRAL}, {@code VAN:<vanId>} (entries uploaded by a van) or {@code LOCAL} (on a van)

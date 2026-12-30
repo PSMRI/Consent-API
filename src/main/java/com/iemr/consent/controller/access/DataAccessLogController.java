@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -48,8 +52,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 /**
+<<<<<<< Updated upstream
  * Feature 022: the data-access log. Apps send who viewed, edited or printed which patient record, allowed or denied.
  * API 27 is for online apps (any service line); API 28 is the FLW mobile batch upload of entries kept on the device
+=======
+ * The data-access log. Apps send who viewed, edited or printed which patient record, allowed or denied.
+ * One endpoint is for online apps (any service line); the other is the FLW mobile batch upload of entries kept on the device
+>>>>>>> Stashed changes
  * while offline. Neither needs an {@code Idempotency-Key} header: each entry carries its own {@code clientEventId}.
  * The user is the logged-in user.
  */
@@ -69,7 +78,11 @@ public class DataAccessLogController {
 	}
 
 	@Operation(summary = "Data-access log: 1 to 500 views, edits or prints of patient records, allowed or denied; "
+<<<<<<< Updated upstream
 			+ "one result per entry (front-end API 27)")
+=======
+			+ "one result per entry")
+>>>>>>> Stashed changes
 	@PostMapping(value = "/consent/v1/access-logs", consumes = MediaType.APPLICATION_JSON_VALUE,
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<List<AccessLogResult>> record(@Valid @RequestBody AccessLogBatch body,
@@ -81,7 +94,11 @@ public class DataAccessLogController {
 	}
 
 	@Operation(summary = "FLW mobile upload of the data-access log kept on the device: 1 to 500 entries; one result "
+<<<<<<< Updated upstream
 			+ "per entry (front-end API 28)")
+=======
+			+ "per entry")
+>>>>>>> Stashed changes
 	@PostMapping(value = "/consent/v1/sync/mobile/accessLogs", consumes = MediaType.APPLICATION_JSON_VALUE,
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<List<AccessLogResult>> mobile(@Valid @RequestBody AccessLogBatch body,

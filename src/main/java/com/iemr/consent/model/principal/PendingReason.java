@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.model.principal;
 
-/** Why consent action is still needed for a patient (front-end API 9; research R5). */
+/** Why consent action is still needed for a patient. */
 public enum PendingReason {
 	CONSENT_MISSING, LEGACY, RECONSENT_REQUIRED, GUARDIAN_TO_SELF
 }

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,10 +29,9 @@ import lombok.Getter;
 /**
  * Central list of machine-readable error codes returned in {@code error.code}.
  *
- * <p>Central list, additive only — never rename or reuse a code (FR-008). Clients act on
+ * <p>Central list, additive only — never rename or reuse a code. Clients act on
  * the code, never on the message text. Each code fixes its HTTP status, so the body
- * {@code statusCode} always equals the transport status (constitution API Response
- * Standard).</p>
+ * {@code statusCode} always equals the transport status.</p>
  */
 @Getter
 public enum ErrorCode {

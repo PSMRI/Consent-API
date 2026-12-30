@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.data.notice;
 
-/** What a recorded admin notice request did (feature 006, research R6). */
+/** What a recorded admin notice request did. */
 public enum NoticeRequestAction {
 	DRAFT, PUBLISH
 }

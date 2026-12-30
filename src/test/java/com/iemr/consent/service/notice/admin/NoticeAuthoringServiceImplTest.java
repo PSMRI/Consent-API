@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -77,8 +77,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import jakarta.persistence.EntityManager;
 
 /**
- * Feature 006, US2 (A7): the English draft, its purposes, replay and audit (FR-004, FR-010 to FR-012); feature 013:
- * purposes chosen by the draft.
+ * The English draft, its purposes, replay and audit, and purposes chosen by the draft.
  */
 class NoticeAuthoringServiceImplTest {
 
@@ -208,7 +207,7 @@ class NoticeAuthoringServiceImplTest {
 		assertThat(text.getDeclaration()).isEqualTo("I agree");
 		assertThat(text.getRepresentativeDeclaration()).isEqualTo("On behalf");
 		assertThat(text.getTextHash()).isEqualTo(NoticeTextHash.of(text)).hasSize(64);
-		assertThat(text.getTextHashVersion()).as("feature 018: version 2 hash").isEqualTo(2);
+		assertThat(text.getTextHashVersion()).as("version 2 hash").isEqualTo(2);
 		ArgumentCaptor<NoticeRequest> request = ArgumentCaptor.forClass(NoticeRequest.class);
 		verify(requests).save(request.capture());
 		assertThat(request.getValue().getAction()).isEqualTo(NoticeRequestAction.DRAFT);

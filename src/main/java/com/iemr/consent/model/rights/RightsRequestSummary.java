@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import com.iemr.consent.data.rights.RightsDecision;
 import com.iemr.consent.data.rights.RightsRequestType;
 import com.iemr.consent.data.rights.RightsStatus;
 
-/** One row of the review queue (A11): no names, remarks or notes. {@code overdue} = still open after {@code dueAt}. */
+/** One row of the review queue: no names, remarks or notes. {@code overdue} = still open after {@code dueAt}. */
 public record RightsRequestSummary(String referenceNo, RightsRequestType requestType, RightsChannel channel,
 		Long beneficiaryRegId, String consentId, List<String> purposeCodes, String serviceLine, RightsStatus status,
 		RightsDecision decision, Instant raisedAt, Instant dueAt, boolean overdue) {

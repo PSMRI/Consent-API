@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -26,8 +26,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * A refused login: only {@code UNAUTHENTICATED} or {@code SESSION_EXPIRED} (FR-002,
- * clarification 3).
+ * A refused login: only {@code UNAUTHENTICATED} or {@code SESSION_EXPIRED}.
  */
 public class AuthenticationException extends ConsentApiException {
 

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /**
- * One row of a legacy consent file as Common-API forwards it (A9, feature 008). Values are kept as text so that
+ * One row of a legacy consent file as Common-API forwards it. Values are kept as text so that
  * every problem becomes a row reason rather than a request error; only the sizes that the stored columns can hold
  * are request rules. {@code beneficiaryRegId} is set by Common-API's Identity-API lookup ({@code null} = unknown).
  * {@code toString} hides the Beneficiary ID, the representative's name and the remarks.

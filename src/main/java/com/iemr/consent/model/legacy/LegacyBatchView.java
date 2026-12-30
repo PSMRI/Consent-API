@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,7 +28,7 @@ import java.util.List;
 import com.iemr.consent.data.legacy.LegacyBatchStatus;
 
 /**
- * A legacy batch as returned by A9 and A10 (feature 008, data-model "Response: legacy batch").
+ * A legacy batch as returned by the check and the import.
  *
  * @param failed the number of {@code ERROR} rows
  */

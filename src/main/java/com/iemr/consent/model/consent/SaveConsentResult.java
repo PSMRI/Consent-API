@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,12 +27,12 @@ import java.util.List;
 import com.iemr.consent.data.consent.SyncStatus;
 
 /**
- * Save consent result (front-end API 7).
+ * Save consent result.
  *
  * @param consentId  new consent event id
  * @param syncStatus SYNCED for online capture
  * @param purposes     one per decision, in request order
- * @param notification outcome of the consent SMS (feature 004)
+ * @param notification outcome of the consent SMS
  */
 public record SaveConsentResult(String consentId, SyncStatus syncStatus, List<PurposeResult> purposes,
 		NotificationResult notification) {

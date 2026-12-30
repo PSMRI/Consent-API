@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +33,11 @@ import org.springframework.stereotype.Repository;
 
 import com.iemr.consent.data.access.DataAccessLog;
 
+<<<<<<< Updated upstream
 /** The data-access log (feature 022). Insert and read only: the table refuses updates and deletes. */
+=======
+/** The data-access log. Insert and read only: the table refuses updates and deletes. */
+>>>>>>> Stashed changes
 @Repository
 public interface DataAccessLogRepository extends JpaRepository<DataAccessLog, Long> {
 

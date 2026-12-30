@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -45,7 +45,7 @@ import lombok.Setter;
  * change ever made to a stored row is the supersede step ({@code IsCurrent}, {@code status});
  * {@code CurrentKey} is a database-generated column backing "one current decision per patient
  * and purpose". Carries the standard columns of {@link AuditColumns}: {@code CreatedBy} is the consent's creator,
- * and the supersede step sets {@code ModifiedBy} (feature 009).
+ * and the supersede step sets {@code ModifiedBy}.
  */
 @Getter
 @Setter
@@ -69,7 +69,7 @@ public class ConsentPurpose extends AuditColumns {
 	@Column(name = "PurposeCode")
 	private String purposeCode;
 
-	/** The {@code cm_purpose} version shown when the decision was taken (feature 016); empty on older rows. */
+	/** The {@code cm_purpose} version shown when the decision was taken; empty on older rows. */
 	@Column(name = "PurposeVersion")
 	private Integer purposeVersion;
 

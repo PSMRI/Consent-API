@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,21 +28,21 @@ import com.iemr.consent.model.principal.WithdrawalRequest;
 import com.iemr.consent.model.principal.WithdrawalResult;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** A patient's consents in the preference centre (front-end APIs 8, 10 and 11). */
+/** A patient's consents in the preference centre. */
 public interface PrincipalConsentService {
 
-	/** API 8: current decisions and full history; both empty for a patient with no consent. */
+	/** Current decisions and full history; both empty for a patient with no consent. */
 	PatientConsents consents(Long benRegId);
 
 	/**
-	 * API 10. A repeat with the same request key changes nothing and returns the current consents (FR-018).
+	 * Changes purposes to GRANT or DENY. A repeat with the same request key changes nothing and returns the current consents.
 	 *
 	 * @param requestHash hash of the patient id and the body, so a key cannot replay another patient
 	 */
 	PatientConsents changePreference(Long benRegId, PreferenceRequest request, String requestKey,
 			String requestHash, AuthenticatedUser user, String sourceIp);
 
-	/** API 11; repeats behave as for {@link #changePreference}. */
+	/** Withdraws purposes or {@code ALL}; repeats behave as for {@link #changePreference}. */
 	WithdrawalResult withdraw(Long benRegId, WithdrawalRequest request, String requestKey, String requestHash,
 			AuthenticatedUser user, String sourceIp);
 }

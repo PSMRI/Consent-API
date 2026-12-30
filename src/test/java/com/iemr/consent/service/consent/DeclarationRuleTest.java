@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.iemr.consent.utils.crypto.Sha256;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** Declaration rules of a save (feature 004, FR-011 to FR-013). */
+/** Declaration rules of a save. */
 class DeclarationRuleTest {
 
 	private static final String PATIENT_TEXT = "I agree (published)";
@@ -71,7 +71,7 @@ class DeclarationRuleTest {
 	}
 
 	@Test
-	@DisplayName("C2: an accept without a declaration is refused")
+	@DisplayName("An accept without a declaration is refused")
 	void c2AcceptNeedsADeclaration() {
 		SaveConsentRequest request = ConsentFixtures.request().decisions(Decision.GRANT, Decision.DENY)
 				.declaration(null).build();
@@ -79,7 +79,7 @@ class DeclarationRuleTest {
 	}
 
 	@Test
-	@DisplayName("C3: a decline carries no declaration")
+	@DisplayName("A decline carries no declaration")
 	void c3DeclineHasNoDeclaration() {
 		SaveConsentRequest decline = ConsentFixtures.request().decisions(Decision.DENY, Decision.DENY).build();
 		assertThat(rule.check(decline, published(PATIENT_TEXT, null))).isNull();
@@ -102,7 +102,7 @@ class DeclarationRuleTest {
 	}
 
 	@Test
-	@DisplayName("C6: the wording must match the consenting party")
+	@DisplayName("The wording must match the consenting party")
 	void c6WordingMatchesTheParty() {
 		SaveConsentRequest guardianWithPatientWording = ConsentFixtures.request()
 				.guardian(ConsentFixtures.guardianOtp(null))
@@ -117,7 +117,7 @@ class DeclarationRuleTest {
 	}
 
 	@Test
-	@DisplayName("C2: the patient declaration must equal the published text")
+	@DisplayName("The patient declaration must equal the published text")
 	void patientTextMustEqualThePublishedText() {
 		SaveConsentRequest exact = ConsentFixtures.request()
 				.declaration(input(PATIENT_TEXT, DeclarationWording.PATIENT)).build();
@@ -132,7 +132,7 @@ class DeclarationRuleTest {
 	}
 
 	@Test
-	@DisplayName("C6: representative wording uses its own text, or the patient text when it has none")
+	@DisplayName("Representative wording uses its own text, or the patient text when it has none")
 	void representativeTextFallsBackToThePatientText() {
 		SaveConsentRequest ownText = ConsentFixtures.request().guardian(ConsentFixtures.guardianOtp(null))
 				.declaration(input(REPRESENTATIVE_TEXT, DeclarationWording.REPRESENTATIVE)).build();

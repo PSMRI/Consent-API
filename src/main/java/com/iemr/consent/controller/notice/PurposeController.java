@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,8 +39,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * The purpose master (API 22, feature 013): every active purpose a project may choose, for every service line.
- * Common-API reads it for the consent configuration masters (A1) and checks configurations against it (A4, A5).
+ * The purpose master: every active purpose a project may choose, for every service line.
+ * Common-API reads it for the consent configuration masters and checks configurations against it.
  */
 @RestController
 @RequestMapping(value = "/consent/v1/purposes", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -55,7 +55,7 @@ public class PurposeController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "Every active purpose (latest version of each), mandatory first (front-end API 22)")
+	@Operation(summary = "Every active purpose (latest version of each), mandatory first")
 	@GetMapping
 	public ApiResponse<List<NoticePurposeView>> purposes(HttpServletRequest request) {
 		return ApiResponse.ok(noticeService.purposes(), TraceIdFilter.currentTraceId(request), clock);

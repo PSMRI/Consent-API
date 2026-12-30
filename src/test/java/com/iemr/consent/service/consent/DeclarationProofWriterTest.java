@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -40,7 +40,7 @@ import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.TestFixtures;
 
-/** Storing the declaration as a DECLARATION evidence row (feature 004, FR-014). */
+/** Storing the declaration as a DECLARATION evidence row. */
 class DeclarationProofWriterTest {
 
 	private final ConsentEvidenceRepository repository = mock(ConsentEvidenceRepository.class);
@@ -48,7 +48,7 @@ class DeclarationProofWriterTest {
 	private final DeclarationProofWriter writer = new DeclarationProofWriter(repository, TestFixtures.CLOCK);
 
 	@Test
-	@DisplayName("C2: an accept's declaration is one DECLARATION row of the consent")
+	@DisplayName("An accept's declaration is one DECLARATION row of the consent")
 	void writesOneDeclarationRow() {
 		Consent consent = new Consent();
 		consent.setConsentId("c-1");
@@ -70,7 +70,7 @@ class DeclarationProofWriterTest {
 	}
 
 	@Test
-	@DisplayName("C3: a decline writes no declaration")
+	@DisplayName("A decline writes no declaration")
 	void declineWritesNothing() {
 		writer.write(new Consent(), null, ConsentFixtures.WORKER);
 		verify(repository, never()).save(any());

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 
 /**
- * Keeps the common AMRIT sync columns right on every cm_ row (feature 011), as the other AMRIT services do:
+ * Keeps the common AMRIT sync columns right on every cm_ row, as the other AMRIT services do:
  * <ul>
  * <li>a new row on a van carries the van's {@code VanID}, {@code ParkingPlaceID} and {@code VehicalNo}, so the
  * existing van upload picks it up (it uploads rows with a {@code VanID}); central leaves them empty;</li>

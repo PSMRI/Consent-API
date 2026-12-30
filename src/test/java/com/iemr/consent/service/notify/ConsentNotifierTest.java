@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -52,7 +52,7 @@ import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.crypto.FieldEncryptor;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
-/** The consent SMS: recorded in the save, sent after commit, replayed from the stored row (feature 004, US5). */
+/** The consent SMS: recorded in the save, sent after commit, replayed from the stored row. */
 class ConsentNotifierTest {
 
 	private static final String PHONE = "9876543210";
@@ -95,7 +95,7 @@ class ConsentNotifierTest {
 	}
 
 	@Test
-	@DisplayName("C1: the requested SMS is recorded as FAILED with the phone encrypted, no masked copy")
+	@DisplayName("The requested SMS is recorded as FAILED with the phone encrypted, no masked copy")
 	void recordStoresFailedWithEncryptedPhone() {
 		notifier.record("c-1", new NotifyInput(NotifyChannel.SMS, PHONE), ConsentFixtures.WORKER);
 
@@ -115,7 +115,7 @@ class ConsentNotifierTest {
 	}
 
 	@Test
-	@DisplayName("C1: Common-API accepts → QUEUED, stored with the attempt time, phone masked in the answer")
+	@DisplayName("Common-API accepts → QUEUED, stored with the attempt time, phone masked in the answer")
 	void acceptedIsQueued() {
 		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
 
@@ -131,7 +131,7 @@ class ConsentNotifierTest {
 	}
 
 	@Test
-	@DisplayName("C1: Common-API refuses → FAILED, the save is not affected")
+	@DisplayName("Common-API refuses → FAILED, the save is not affected")
 	void refusedIsFailed() {
 		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(false);
 
@@ -142,7 +142,7 @@ class ConsentNotifierTest {
 	}
 
 	@Test
-	@DisplayName("C1: any error while sending or storing the outcome never throws")
+	@DisplayName("Any error while sending or storing the outcome never throws")
 	void errorsNeverThrow() {
 		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any()))
 				.thenThrow(new IllegalStateException(PHONE));
@@ -173,7 +173,7 @@ class ConsentNotifierTest {
 	}
 
 	@Test
-	@DisplayName("C18: a replay answers the stored outcome with the mask derived from the encrypted phone")
+	@DisplayName("A replay answers the stored outcome with the mask derived from the encrypted phone")
 	void storedOutcome() {
 		row.setStatus(NotificationStatus.QUEUED);
 

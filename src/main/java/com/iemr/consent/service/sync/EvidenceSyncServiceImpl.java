@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -44,7 +44,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Evidence file sync (feature 011). Central stores a pushed file only for a known file evidence row and only when
+ * Evidence file sync. Central stores a pushed file only for a known file evidence row and only when
  * the file matches the row's SHA-256; a repeated push changes nothing. A van pushes one file at a time, each in its
  * own transaction, so one failure never stops the others. Only counts and exception class names are logged.
  */

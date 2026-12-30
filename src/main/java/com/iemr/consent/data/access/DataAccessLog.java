@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,8 +43,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
+<<<<<<< Updated upstream
  * One view, edit or print of a patient record, allowed or denied ({@code cm_data_access_log}, AMRIT-DB V47, feature
  * 022). Append-only: written once, never changed or deleted (database triggers refuse both). Central only.
+=======
+ * One view, edit or print of a patient record, allowed or denied ({@code cm_data_access_log}, AMRIT-DB V47).
+ * Append-only: written once, never changed or deleted (database triggers refuse both). Central only.
+>>>>>>> Stashed changes
  */
 @Getter
 @Setter

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.iemr.consent.config.ConsentProperties;
 
 /**
- * Redis record of approve and revoke request keys (research R2), kept for
+ * Redis record of approve and revoke request keys, kept for
  * {@code consent.access-grant.replay-hours}. Written after commit; if it is lost, a retry meets the grant's
  * new state and gets {@code STATE_CONFLICT}, so the grant still changes only once.
  */

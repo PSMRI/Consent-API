@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,10 +29,10 @@ import org.springframework.stereotype.Repository;
 
 import com.iemr.consent.data.notice.Language;
 
-/** The consent language master ({@code cm_language}, feature 018). */
+/** The consent language master ({@code cm_language}). */
 @Repository
 public interface LanguageRepository extends JpaRepository<Language, Long> {
 
-	/** Every active language, in display order (API 23). */
+	/** Every active language, in display order. */
 	List<Language> findByActiveTrueAndDeletedFalseOrderByDisplayRankAsc();
 }

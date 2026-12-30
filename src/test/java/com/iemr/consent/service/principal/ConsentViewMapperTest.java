@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -145,7 +145,7 @@ class ConsentViewMapperTest {
 	}
 
 	@Test
-	@DisplayName("FR-019 (004): a consent saved with the old VOICE_CLIP mode still shows unchanged in history")
+	@DisplayName("A consent saved with the old VOICE_CLIP mode still shows unchanged in history")
 	void oldVoiceClipConsentStillShows() {
 		Consent old = PrincipalFixtures.event("c-old", TestFixtures.NOW.minusSeconds(600));
 		old.setMode(ConsentMode.VOICE_CLIP);

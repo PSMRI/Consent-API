@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,10 +39,10 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * Change purposes to GRANT or DENY (front-end API 10; contract {@code PreferenceRequest}). A GRANT needs a
- * verified OTP challenge for the patient or guardian (clarification 1).
+ * Change purposes to GRANT or DENY. A GRANT needs a
+ * verified OTP challenge for the patient or guardian.
  *
- * <p>{@code capturedAt} is never read from JSON: only the FLW mobile sync (feature 012) sets it, to the device's
+ * <p>{@code capturedAt} is never read from JSON: only the FLW mobile sync sets it, to the device's
  * capture time. When it is {@code null} the change is recorded at server time, as before.</p>
  */
 public record PreferenceRequest(@NotNull List<String> purposeCodes, @NotNull Decision decision,

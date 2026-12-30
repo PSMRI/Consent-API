@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -44,7 +44,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.iemr.consent.support.TestFixtures;
 
-/** Feature 020: the portal's Redis state. */
+/** The portal's Redis state. */
 class PortalStoreTest {
 
 	private static final PortalChallenge CHALLENGE = new PortalChallenge("c1", "26122212345", "enc", 1);

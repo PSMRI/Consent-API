@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -50,14 +50,13 @@ import com.iemr.consent.service.notify.ConsentNotifier;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
 /**
- * Writes one validated save in a single transaction (FR-011, FR-013, research R6): the consent
+ * Writes one validated save in a single transaction: the consent
  * event, one decision per purpose, the proof rows and the audit entry; if anything fails, nothing
  * is kept.
  *
  * <p>Each decision is written by {@link ConsentDecisionWriter}: an earlier current decision of the patient for
  * the same purpose is marked {@code SUPERSEDED} and the new one gets the next version (plan deviation 6); the
- * current row is locked, so two simultaneous saves cannot both become current. A save always names its patient
- * (feature 009).</p>
+ * current row is locked, so two simultaneous saves cannot both become current. A save always names its patient.</p>
  */
 @Component
 public class ConsentWriter {
@@ -151,7 +150,7 @@ public class ConsentWriter {
 
 	/**
 	 * Purpose statuses, plus {@code ;D=} and the first 16 hex characters of the declaration's SHA-256 so the
-	 * declaration is inside the audit hash chain (FR-014) while the summary stays within 255 characters.
+	 * declaration is inside the audit hash chain while the summary stays within 255 characters.
 	 */
 	static String summary(List<PurposeResult> results, DeclarationCheck declaration) {
 		String statuses = results.stream().map(r -> r.purposeCode() + ":" + r.status())

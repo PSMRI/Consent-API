@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.iemr.consent.utils.crypto.PhoneMasker;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
 /**
- * The SMS sent after a consent save (feature 004, FR-015 to FR-018, research R6). The row is inserted as FAILED inside
+ * The SMS sent after a consent save. The row is inserted as FAILED inside
  * the save transaction ({@link #record}); after commit {@link #send} hands the SMS to Common-API and marks it QUEUED on
  * success. A replay reads the stored row ({@link #stored}) and never sends again. The phone is stored encrypted only;
  * the masked form is derived on read. Nothing here ever fails the save.

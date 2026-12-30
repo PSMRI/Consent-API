@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -49,7 +49,7 @@ import com.iemr.consent.service.notice.NoticeService;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.TestFixtures;
 
-/** Feature 008, research R4: every reason of a legacy row, in the data-model order. */
+/** Every reason of a legacy row, in check order. */
 class LegacyRowCheckerTest {
 
 	private PurposeRepository purposes;

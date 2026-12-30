@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.iemr.consent.config.SyncProperties;
 
 /**
- * Sends one evidence file from a van to central's {@code PUT /consent/v1/sync/evidence/{evidenceId}} (feature 011).
+ * Sends one evidence file from a van to central's {@code PUT /consent/v1/sync/evidence/{evidenceId}}.
  * The van passes on the central session key MMU-API already holds for the data sync ({@code ServerAuthorization});
  * central accepts it as a server-to-server ({@code Java/}) client, as it does for MMU-API. The key and the file are
  * never logged.

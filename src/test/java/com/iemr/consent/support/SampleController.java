@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -61,7 +61,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
- * TEST-ONLY sample endpoint under {@code /consent/v1/_test} (clarification 1). It lives only in
+ * TEST-ONLY sample endpoint under {@code /consent/v1/_test}. It lives only in
  * {@code src/test}, is excluded from component scanning ({@link TestComponent}) and is imported
  * explicitly by the tests that need it, so it is never part of the deployed service.
  */

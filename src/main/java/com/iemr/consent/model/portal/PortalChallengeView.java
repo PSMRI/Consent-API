@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,9 +23,9 @@
 package com.iemr.consent.model.portal;
 
 /**
- * Answer to an OTP request (portal API P1, feature 020). The same whether or not the phone matched.
+ * Answer to an OTP request from the portal. The same whether or not the phone matched.
  *
- * @param challengeId      send it back with the code (API P2)
+ * @param challengeId      send it back with the code
  * @param expiresInSeconds how long the code can be checked
  */
 public record PortalChallengeView(String challengeId, long expiresInSeconds) {

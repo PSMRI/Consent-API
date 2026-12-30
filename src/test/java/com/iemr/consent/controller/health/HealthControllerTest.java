@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -70,7 +70,7 @@ class HealthControllerTest {
 	}
 
 	@Test
-	@DisplayName("US3-2: dependencies up, no login needed: 200 UP")
+	@DisplayName("Dependencies up, no login needed: 200 UP")
 	void up() throws Exception {
 		when(healthService.check()).thenReturn(health("UP", "UP"));
 
@@ -82,7 +82,7 @@ class HealthControllerTest {
 	}
 
 	@Test
-	@DisplayName("US3-3 / edge: cache down, database up: 503 naming the cache, no data")
+	@DisplayName("3 / edge: cache down, database up: 503 naming the cache, no data")
 	void cacheDown() throws Exception {
 		when(healthService.check()).thenReturn(health("UP", "DOWN"));
 

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -68,7 +68,7 @@ import com.iemr.consent.utils.crypto.FieldEncryptor;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** Erasure requests, the patient's list and the review queue (A11–A14). */
+/** Erasure requests, the patient's list and the review queue. */
 class RightsRequestServiceImplTest {
 
 	private static final Instant NOW = Instant.parse("2026-12-23T05:00:00Z");
@@ -133,7 +133,7 @@ class RightsRequestServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("API 24: staff raise once per key; the same key for another patient conflicts")
+	@DisplayName("Staff raise once per key; the same key for another patient conflicts")
 	void staffRaiseOnce() {
 		RightsRequest stored = request(RightsStatus.OPEN, NOW.plusSeconds(60));
 		when(repository.findBySourceKey("E:42:key")).thenReturn(Optional.empty());
@@ -169,7 +169,7 @@ class RightsRequestServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P5: the portal request copies the consent's context and is raised as the beneficiary")
+	@DisplayName("The portal request copies the consent's context and is raised as the beneficiary")
 	void portalRaise() {
 		Consent consent = new Consent();
 		consent.setConsentId("26122212345");
@@ -192,7 +192,7 @@ class RightsRequestServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("API 26 and P3: newest first; the portal sees only erasure requests")
+	@DisplayName("Newest first; the portal sees only erasure requests")
 	void forPatient() {
 		RightsRequest review = request(RightsStatus.OPEN, NOW);
 		review.setRequestType(RightsRequestType.WITHDRAWAL_REVIEW);
@@ -207,7 +207,7 @@ class RightsRequestServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("A11: the queue marks open requests past their due date as overdue")
+	@DisplayName("The queue marks open requests past their due date as overdue")
 	void search() {
 		RightsRequest late = request(RightsStatus.OPEN, NOW.minusSeconds(1));
 		RightsRequest closedLate = request(RightsStatus.CLOSED, NOW.minusSeconds(1));
@@ -221,7 +221,7 @@ class RightsRequestServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("A12: the reviewer sees the name and decrypted remarks; the read is audited")
+	@DisplayName("The reviewer sees the name and decrypted remarks; the read is audited")
 	void detail() {
 		when(repository.findByReferenceNo(REF)).thenReturn(Optional.of(request(RightsStatus.OPEN, NOW)));
 		when(consents.findBeneficiaryName(1001L)).thenReturn(Optional.of(name()));
@@ -237,7 +237,7 @@ class RightsRequestServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("A13: KEEP closes with the legal reason; DELETE waits for completion; a repeat changes nothing")
+	@DisplayName("KEEP closes with the legal reason; DELETE waits for completion; a repeat changes nothing")
 	void decide() {
 		RightsRequest keep = request(RightsStatus.OPEN, NOW);
 		when(repository.findLockedByReferenceNo(REF)).thenReturn(Optional.of(keep));
@@ -270,7 +270,7 @@ class RightsRequestServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("A14: only ACTION_PENDING completes; a repeat changes nothing")
+	@DisplayName("Only ACTION_PENDING completes; a repeat changes nothing")
 	void complete() {
 		RightsRequest pending = request(RightsStatus.ACTION_PENDING, NOW);
 		pending.setDecision(RightsDecision.ANONYMISE);

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -71,7 +71,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
 
 import jakarta.persistence.EntityManager;
 
-/** Feature 006, US3 and US4 (A8): one-step publish that changes nothing on any refusal or failure. */
+/** One-step publish that changes nothing on any refusal or failure. */
 class NoticePublisherTest {
 
 	private NoticeRepository notices;
@@ -163,7 +163,7 @@ class NoticePublisherTest {
 	}
 
 	@Test
-	@DisplayName("018: languages saved from Admin-UI are published as saved")
+	@DisplayName("Languages saved from Admin-UI are published as saved")
 	void savedLanguagesArePublishedAsSaved() {
 		NoticeTranslation assamese = text(50, "as", "মই সন্মত");
 		assamese.setTextHash("stale");
@@ -184,7 +184,7 @@ class NoticePublisherTest {
 	}
 
 	@Test
-	@DisplayName("018: a saved language needs its message and patient declaration")
+	@DisplayName("A saved language needs its message and patient declaration")
 	void aSavedLanguageNeedsMessageAndDeclaration() {
 		NoticeTranslation hindi = text(50, "hi", null);
 		draftRows(english, hindi);

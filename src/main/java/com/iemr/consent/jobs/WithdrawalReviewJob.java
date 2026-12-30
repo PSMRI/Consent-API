@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import org.springframework.scheduling.quartz.QuartzJobBean;
 
 import com.iemr.consent.service.rights.WithdrawalReviewSweep;
 
-/** Quartz job (feature 021): opens the reviews of uploaded van withdrawals ({@code consent.rights.sweep-cron}). */
+/** Quartz job: opens the reviews of uploaded van withdrawals ({@code consent.rights.sweep-cron}). */
 @DisallowConcurrentExecution
 public class WithdrawalReviewJob extends QuartzJobBean {
 

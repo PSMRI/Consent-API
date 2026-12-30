@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -45,7 +45,7 @@ import com.iemr.consent.repository.consent.ConsentPurposeRepository;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.TestFixtures;
 
-/** Feature 008, research R6: the decision writer shared by API 7 and the legacy import. */
+/** The decision writer shared by the consent save and the legacy import. */
 class ConsentDecisionWriterTest {
 
 	private ConsentPurposeRepository repository;

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -62,15 +62,15 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.http.AfterCommit;
 
 /**
- * Writes one preference change (front-end API 10; FR-005 – FR-008) in a single transaction: lock and check
+ * Writes one preference change in a single transaction: lock and check
  * the named decisions, record an UPDATE event with each purpose GRANTED or DENIED at the next version, keep
  * the OTP proof of a GRANT, and audit it.
  *
  * <p>A GRANT needs a verified OTP challenge bound to the patient ({@code refId} = benRegId), from the
- * guardian's phone while a guardian's consent is current (research R6), and is refused when the purpose
+ * guardian's phone while a guardian's consent is current, and is refused when the purpose
  * needs the full consent screen again (re-consent required, expired, or a newer material notice). A DENY of
  * a granted purpose that cannot be withdrawn is refused. The consent-check cache, once it exists, is cleared
- * after commit here (consent-check feature).</p>
+ * after commit here.</p>
  */
 @Component
 public class PreferenceChangeWriter {
@@ -139,7 +139,7 @@ public class PreferenceChangeWriter {
 				status.name(), user.userId(), sourceIp);
 	}
 
-	/** GRANT: not already granted, and not a purpose that needs the full consent screen (C14, C16). */
+	/** GRANT: not already granted, and not a purpose that needs the full consent screen. */
 	private void checkGrantable(Map<String, ConsentPurpose> rows) {
 		Map<String, Consent> sources = consentRepository
 				.findByConsentIdIn(rows.values().stream().map(ConsentPurpose::getConsentId).toList())

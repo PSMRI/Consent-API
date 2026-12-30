@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -26,7 +26,7 @@ import com.iemr.consent.model.sync.EvidencePushResult;
 import com.iemr.consent.model.sync.EvidenceReceiveResult;
 
 /**
- * Moves evidence files between a van and central (feature 011). Evidence rows travel with the existing table sync;
+ * Moves evidence files between a van and central. Evidence rows travel with the existing table sync;
  * the encrypted files are not in the database, so they follow through these two calls.
  */
 public interface EvidenceSyncService {

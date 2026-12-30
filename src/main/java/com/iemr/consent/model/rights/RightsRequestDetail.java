@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,7 +31,7 @@ import com.iemr.consent.data.rights.RightsRequestType;
 import com.iemr.consent.data.rights.RightsStatus;
 
 /**
- * One rights request in full for the reviewer (A12): the beneficiary's name and the decrypted remarks and notes. Every
+ * One rights request in full for the reviewer: the beneficiary's name and the decrypted remarks and notes. Every
  * read is audited.
  *
  * @param requestedBy staff user ID; 0 = the beneficiary on the portal; {@code null} = opened for a withdrawal

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,22 +29,22 @@ import java.util.Map;
 import com.iemr.consent.data.notice.NoticeContext;
 import com.iemr.consent.model.principal.PendingAction;
 
-/** Consent actions still needed for a patient (front-end API 9; research R5). */
+/** Consent actions still needed for a patient. */
 public interface PendingActionService {
 
 	/**
 	 * @param context   which notice context defines the purposes needed
 	 * @param projectId   the project the caller works in, or null to use the project of the notice of the
-	 *                    patient's latest consent (feature 010)
-	 * @param serviceLine the caller's service line, whose mapped purposes are the ones needed (feature 016); null
+	 *                    patient's latest consent
+	 * @param serviceLine the caller's service line, whose mapped purposes are the ones needed; null
 	 *                    uses the notice's own purposes
 	 * @return actions in the order CONSENT_MISSING, LEGACY, RECONSENT_REQUIRED, GUARDIAN_TO_SELF; empty when
-	 *         nothing is needed (H3)
+	 *         nothing is needed
 	 */
 	List<PendingAction> pending(Long benRegId, NoticeContext context, Integer projectId, String serviceLine);
 
 	/**
-	 * API 15 (feature 007): API 9's answer for each patient, computed with the same rules.
+	 * The pending actions of each patient, computed with the single-patient rules.
 	 *
 	 * @param benRegIds distinct patient ids, 1 to 100 (checked by the caller)
 	 * @return one entry per id, in the given order; an empty list when nothing is needed

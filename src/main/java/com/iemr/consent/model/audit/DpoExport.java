@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,14 +35,24 @@ import com.iemr.consent.data.evidence.EvidenceType;
 import com.iemr.consent.model.principal.PatientConsents;
 
 /**
+<<<<<<< Updated upstream
  * One patient's records for an audit or a regulator request (feature 023): the consent history, the proof details,
  * the audit entries and their integrity check. Proof files and witness names are not included; open the consent
  * (API 17) for those.
+=======
+ * One patient's records for an audit or a regulator request: the consent history, the proof details,
+ * the audit entries and their integrity check. Proof files and witness names are not included; open the consent
+ * for those.
+>>>>>>> Stashed changes
  *
  * @param beneficiaryRegId the patient
  * @param generatedAt      when the export was made
  * @param generatedBy      the DPO's user ID
+<<<<<<< Updated upstream
  * @param consents         current decisions and the full history (as API 8)
+=======
+ * @param consents         current decisions and the full history (as in the patient's consents view)
+>>>>>>> Stashed changes
  * @param proofs           every proof row of the patient's consent events, oldest first
  * @param auditEntries     every audit entry about the patient, oldest first
  * @param integrity        the integrity check of those entries

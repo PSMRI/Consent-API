@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -40,8 +40,8 @@ import com.iemr.consent.data.consent.EventType;
 public interface ConsentRepository extends JpaRepository<Consent, String> {
 
 	/**
-	 * The beneficiary's name from identity (same database, {@code db_identity}), for the beneficiary portal (feature
-	 * 020): the newest mapping of the registration ID that is not deleted. Empty when identity has no row yet.
+	 * The beneficiary's name from identity (same database, {@code db_identity}), for the beneficiary portal:
+	 * the newest mapping of the registration ID that is not deleted. Empty when identity has no row yet.
 	 */
 	@Query(value = "SELECT d.FirstName AS firstName, d.MiddleName AS middleName, d.LastName AS lastName"
 			+ " FROM i_beneficiarymapping m JOIN i_beneficiarydetails d ON m.BenDetailsId = d.BeneficiaryDetailsID"
@@ -50,7 +50,7 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 
 	Optional<Consent> findByCapturedByAndRequestKey(Long capturedBy, String requestKey);
 
-	/** A patient's consent events, newest first (API 8 history). */
+	/** A patient's consent events, newest first. */
 	List<Consent> findByBeneficiaryRegIdOrderByServerReceivedAtDesc(Long beneficiaryRegId);
 
 	List<Consent> findByConsentIdIn(Collection<String> consentIds);
@@ -58,13 +58,13 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 	/** Whether the patient has any consent event other than this type: a non-LEGACY one was taken in the app. */
 	boolean existsByBeneficiaryRegIdAndEventTypeNot(Long beneficiaryRegId, EventType eventType);
 
-	/** The patient's newest event of this type by capture time (the newest legacy consent, feature 008). */
+	/** The patient's newest event of this type by capture time (the newest legacy consent). */
 	Optional<Consent> findFirstByBeneficiaryRegIdAndEventTypeOrderByCapturedAtDesc(Long beneficiaryRegId,
 			EventType eventType);
 
 	/**
 	 * Every event the server received in a window, by anyone, for the patients a user has ever recorded a consent
-	 * event for, oldest first (feature 012, API 21): the ASHA's own work plus later changes to her patients elsewhere.
+	 * event for, oldest first: the ASHA's own work plus later changes to her patients elsewhere.
 	 * The window is on {@code ServerReceivedAt}, written by Consent-API from its clock like the window's bounds;
 	 * {@code CreatedDate} is the database's default in the database server's time zone, which may differ (UAT).
 	 */
@@ -75,7 +75,7 @@ public interface ConsentRepository extends JpaRepository<Consent, String> {
 			@Param("to") Instant to);
 
 	/**
-	 * Withdrawals captured since {@code since} that have no review yet (feature 021): van withdrawals uploaded to
+	 * Withdrawals captured since {@code since} that have no review yet: van withdrawals uploaded to
 	 * central, or any missed. At most 500 a run, oldest first.
 	 */
 	@Query(value = "SELECT c.* FROM cm_consent c WHERE c.EventType = 'WITHDRAWAL' AND c.CapturedAt >= :since"

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import com.iemr.consent.data.grant.GrantStatus;
 import com.iemr.consent.data.grant.GrantType;
 import com.iemr.consent.data.grant.RevokeReason;
 
-/** An access grant as APIs 12–14 return it; {@code status} is the effective status. */
+/** An access grant as returned to the app; {@code status} is the effective status. */
 public record AccessGrantView(String grantId, Long beneficiaryRegId, GranteeView grantee, List<String> purposes,
 		GrantType type, GrantStatus status, Integer days, String reason, Instant validUntil, Instant approvedAt,
 		Instant revokedAt, RevokeReason revokeReason) {

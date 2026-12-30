@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** Feature 006, research R3: admin endpoints need Common-API's service key. */
+/** Admin endpoints need Common-API's service key. */
 class ServiceKeyInterceptorTest {
 
 	private static ServiceKeyInterceptor interceptor(String key) {

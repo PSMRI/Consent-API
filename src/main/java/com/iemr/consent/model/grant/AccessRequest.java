@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,7 +36,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 /**
- * A doctor's request for time-limited access to a patient (clarification 2; contract {@code AccessRequest}).
+ * A doctor's request for time-limited access to a patient.
  * The maximum number of days is checked by the service against {@code consent.access-grant.max-days}.
  */
 public record AccessRequest(@NotNull @Positive Long beneficiaryRegId, @NotNull List<String> purposeCodes,

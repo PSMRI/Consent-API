@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.model.notice;
 import com.iemr.consent.data.notice.Notice;
 
 /**
- * The grievance officer's official contact shown with a notice and after consent (feature 004). Published business
+ * The grievance officer's official contact shown with a notice and after consent. Published business
  * contact, not patient data.
  *
  * @param officerName officer's name

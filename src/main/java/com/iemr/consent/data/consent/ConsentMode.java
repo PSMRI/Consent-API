@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,8 +23,8 @@
 package com.iemr.consent.data.consent;
 
 /**
- * How consent was taken (proposal §3.1 rule 6). {@code PAPER} is for legacy records only (feature 008): it has no
- * {@code ModeProofRule}, so a save (API 7) refuses it, as it does {@code VOICE_CLIP}.
+ * How consent was taken. {@code PAPER} is for legacy records only: it has no
+ * {@code ModeProofRule}, so a save refuses it, as it does {@code VOICE_CLIP}.
  */
 public enum ConsentMode {
 	SELF_READ, READ_ALOUD, VOICE_CLIP, WITNESSED, SIGNATURE_PHOTO, OTP, PAPER

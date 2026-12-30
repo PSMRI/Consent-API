@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ import com.iemr.consent.service.notice.NoticeService;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.http.TraceIdFilter;
 
-/** API 22 (feature 013): the purpose master in the standard response. */
+/** The purpose master in the standard response. */
 class PurposeControllerTest {
 
 	@Test

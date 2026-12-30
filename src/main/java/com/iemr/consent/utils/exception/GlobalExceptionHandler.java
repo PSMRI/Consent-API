@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -56,10 +56,10 @@ import jakarta.validation.ConstraintViolationException;
 
 /**
  * Turns every exception from a controller into the standard error body with the right HTTP
- * status and {@link ErrorCode} (FR-006 – FR-011, research R4).
+ * status and {@link ErrorCode}.
  *
  * <p>Mirrors Common-API's {@code utils/exception/GlobalExceptionHandler}, extended to the full
- * status table of the constitution's API Response Standard. Rejected values, exception messages
+ * status table of the API response standard. Rejected values, exception messages
  * and stack traces are never returned; unexpected errors are logged with the exception class and
  * trace id only (the message may hold personal data).</p>
  */

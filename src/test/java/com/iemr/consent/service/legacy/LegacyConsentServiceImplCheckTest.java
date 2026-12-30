@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -64,7 +64,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
-/** Feature 008, US1 (A9): a check stores the batch and its rows, audits it, and writes no consent. */
+/** A check stores the batch and its rows, audits it, and writes no consent. */
 class LegacyConsentServiceImplCheckTest {
 
 	private LegacyBatchRepository batches;

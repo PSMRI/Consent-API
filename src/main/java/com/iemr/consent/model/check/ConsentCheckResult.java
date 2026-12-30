@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,7 +28,7 @@ import java.util.List;
 import com.iemr.consent.data.consent.PurposeStatus;
 
 /**
- * API 25 answer: one entry per purpose asked, in the order asked. A service refuses with HTTP 403 and
+ * Consent check answer: one entry per purpose asked, in the order asked. A service refuses with HTTP 403 and
  * {@code error.code} = {@code reason} when {@code allowed} is false.
  */
 public record ConsentCheckResult(Long beneficiaryRegId, List<PurposeCheck> results) {

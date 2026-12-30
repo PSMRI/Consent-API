@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.utils.auth;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * The AMRIT user making the current request (FR-005). Built by {@link AuthenticationFilter},
+ * The AMRIT user making the current request. Built by {@link AuthenticationFilter},
  * kept as a request attribute and resolved into controllers with {@link CurrentUser}.
  *
  * @param userId     AMRIT user id; always positive

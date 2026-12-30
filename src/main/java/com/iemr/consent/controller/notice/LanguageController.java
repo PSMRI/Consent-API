@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,9 +39,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * The consent language master (API 23, feature 018): English and the 22 scheduled languages a project may choose,
+ * The consent language master: English and the 22 scheduled languages a project may choose,
  * with their native name, script and text direction; {@code en} and {@code hi} are mandatory. Common-API reads it for
- * the consent configuration masters (A1) and checks configurations against it (A2, A3).
+ * the consent configuration masters and checks configurations against it.
  */
 @RestController
 @RequestMapping(value = "/consent/v1/languages", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -56,7 +56,7 @@ public class LanguageController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "Every active consent language, in display order (front-end API 23)")
+	@Operation(summary = "Every active consent language, in display order")
 	@GetMapping
 	public ApiResponse<List<LanguageView>> languages(HttpServletRequest request) {
 		return ApiResponse.ok(noticeService.languageMaster(), TraceIdFilter.currentTraceId(request), clock);

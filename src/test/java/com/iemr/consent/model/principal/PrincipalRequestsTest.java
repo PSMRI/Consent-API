@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.iemr.consent.support.TestFixtures;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 
-/** Request rules of feature 003 that Bean Validation and the JSON reader enforce. */
+/** Preference centre request rules that Bean Validation and the JSON reader enforce. */
 class PrincipalRequestsTest {
 
 	private final ObjectMapper mapper = TestFixtures.objectMapper();

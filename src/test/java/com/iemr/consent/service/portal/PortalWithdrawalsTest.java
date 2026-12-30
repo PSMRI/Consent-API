@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -59,7 +59,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.idempotency.RequestHasher;
 
-/** P4 withdrawal and today's purpose states for the beneficiary portal. */
+/** Portal withdrawal and today's purpose states for the beneficiary portal. */
 class PortalWithdrawalsTest {
 
 	private static final String ID = "26122212345";
@@ -213,7 +213,7 @@ class PortalWithdrawalsTest {
 	}
 
 	@Test
-	@DisplayName("P5 and P3: erasure requests go to the review queue; only erasure requests are listed")
+	@DisplayName("Erasure requests go to the review queue; only erasure requests are listed")
 	void erasureRequests() {
 		withdrawals.requestErasure(ID, "please delete", "key", "ip");
 		verify(rights).raiseFromPortal(ID, "please delete", "key", "ip");

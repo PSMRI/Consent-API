@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,11 +38,11 @@ public interface PurposeRepository extends JpaRepository<Purpose, Long> {
 
 	List<Purpose> findByPurposeCodeInAndActiveTrueAndDeletedFalse(Collection<String> purposeCodes);
 
-	/** Every active purpose, all versions (feature 013, API 22). */
+	/** Every active purpose, all versions. */
 	List<Purpose> findByActiveTrueAndDeletedFalse();
 
 	/**
-	 * Codes mapped to a service line in Admin-UI (feature 016), matched on the service line name, case ignored.
+	 * Codes mapped to a service line in Admin-UI, matched on the service line name, case ignored.
 	 * Removed mappings are left out; whether the purpose is active is checked by the caller.
 	 */
 	@Query(value = "SELECT DISTINCT PurposeCode FROM cm_purpose_serviceline "

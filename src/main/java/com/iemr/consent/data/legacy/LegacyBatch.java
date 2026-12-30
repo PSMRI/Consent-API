@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -37,8 +37,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * One uploaded legacy consent file ({@code cm_legacy_batch}, feature 008, AMRIT-DB V37). Created by a check (A9)
- * and imported at most once (A10); the import claim is a conditional update, so two imports cannot both run.
+ * One uploaded legacy consent file ({@code cm_legacy_batch}, AMRIT-DB V37). Created by a check
+ * and imported at most once; the import claim is a conditional update, so two imports cannot both run.
  */
 @Getter
 @Setter

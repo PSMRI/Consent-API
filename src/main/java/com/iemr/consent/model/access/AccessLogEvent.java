@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,7 +40,11 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /**
+<<<<<<< Updated upstream
  * One access to a patient record, as the app sends it (feature 022, APIs 27 and 28). The user is the logged-in user,
+=======
+ * One access to a patient record, as the app sends it. The user is the logged-in user,
+>>>>>>> Stashed changes
  * never a field.
  *
  * @param clientEventId    made by the app (a UUID is best); a resend with the same ID is stored once

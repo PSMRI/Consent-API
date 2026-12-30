@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -59,17 +59,17 @@ import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.service.notice.NoticeService;
 
 /**
- * Derives a patient's pending consent actions on each call (research R5); nothing is stored, so the answer
+ * Derives a patient's pending consent actions on each call; nothing is stored, so the answer
  * is right before the expiry, guardian and notice jobs exist.
  * <ul>
- * <li>CONSENT_MISSING: purposes the consent screen shows with no current decision (C4): those mapped to the caller's
- * service line (feature 016), else those of the notice that applies to the patient. That notice is the caller's
+ * <li>CONSENT_MISSING: purposes the consent screen shows with no current decision: those mapped to the caller's
+ * service line, else those of the notice that applies to the patient. That notice is the caller's
  * project's, else that of the project of the notice of the patient's latest consent, else the central notice; a
- * project without a published notice falls back to the central one (feature 010).</li>
- * <li>LEGACY: decisions from a pre-DPDP (legacy) event (C5).</li>
- * <li>RECONSENT_REQUIRED: decisions marked so, past their end date (C16), or taken on a notice that has a
- * newer published material version (C14).</li>
- * <li>GUARDIAN_TO_SELF: decisions a guardian gave whose guardian link has ended (C9).</li>
+ * project without a published notice falls back to the central one.</li>
+ * <li>LEGACY: decisions from a pre-DPDP (legacy) event.</li>
+ * <li>RECONSENT_REQUIRED: decisions marked so, past their end date, or taken on a notice that has a
+ * newer published material version.</li>
+ * <li>GUARDIAN_TO_SELF: decisions a guardian gave whose guardian link has ended.</li>
  * </ul>
  * WITHDRAWN and DENIED are valid decisions and need nothing. {@code dueSince} is the earliest date among an
  * action's purposes.
@@ -113,8 +113,8 @@ public class PendingActionServiceImpl implements PendingActionService {
 	}
 
 	/**
-	 * API 15: every patient's current decisions and their source events are read in two queries, and the notice
-	 * and guardian look-ups are shared across the page; each patient is then evaluated exactly as by API 9.
+	 * Every patient's current decisions and their source events are read in two queries, and the notice
+	 * and guardian look-ups are shared across the page; each patient is then evaluated by the single-patient rules.
 	 */
 	@Override
 	@Transactional(readOnly = true)
@@ -163,7 +163,7 @@ public class PendingActionServiceImpl implements PendingActionService {
 				.collect(Collectors.toMap(Consent::getConsentId, Function.identity()));
 	}
 
-	/** One patient's pending actions (API 9 rules). */
+	/** One patient's pending actions. */
 	private List<PendingAction> evaluate(List<ConsentPurpose> current, Map<String, Consent> sources,
 			NoticeContext context, Integer projectId, Lookups lookups) {
 		List<PendingAction> actions = new ArrayList<>();
@@ -249,7 +249,7 @@ public class PendingActionServiceImpl implements PendingActionService {
 				.map(Notice::getPublishedAt);
 	}
 
-	/** The end of a guardian's link, when the decision is a guardian's and the link has ended (C9). */
+	/** The end of a guardian's link, when the decision is a guardian's and the link has ended. */
 	private Optional<Instant> guardianEnd(Consent source) {
 		if (source.getConsentingParty() != ConsentingParty.GUARDIAN) {
 			return Optional.empty();

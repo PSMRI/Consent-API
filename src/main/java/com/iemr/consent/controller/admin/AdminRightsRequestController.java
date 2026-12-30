@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -56,7 +56,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * The review queue of the admin / grievance officer (feature 021, A11–A14): withdrawal reviews and erasure requests.
+ * The review queue of the admin / grievance officer: withdrawal reviews and erasure requests.
  * Called only by Common-API: besides the user's login, every call needs {@code X-Consent-Service-Key}. A decision is
  * recorded; anonymising or deleting is done by the data owners, then marked complete.
  */
@@ -76,7 +76,7 @@ public class AdminRightsRequestController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "A11: the review queue, oldest due first")
+	@Operation(summary = "The review queue, oldest due first")
 	@GetMapping
 	public ApiResponse<RightsRequestPage> search(@RequestParam(required = false) RightsStatus status,
 			@RequestParam(required = false) RightsRequestType type,
@@ -85,7 +85,7 @@ public class AdminRightsRequestController {
 		return ApiResponse.ok(service.search(status, type, page, size), TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "A12: one request in full (name, remarks, notes); audited")
+	@Operation(summary = "One request in full (name, remarks, notes); audited")
 	@GetMapping("/{referenceNo}")
 	public ApiResponse<RightsRequestDetail> detail(@PathVariable @Pattern(regexp = REFERENCE) String referenceNo,
 			@CurrentUser AuthenticatedUser user, HttpServletRequest request) {
@@ -93,7 +93,7 @@ public class AdminRightsRequestController {
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "A13: decide KEEP (legal reason), ANONYMISE or DELETE (needs Idempotency-Key)")
+	@Operation(summary = "Decide KEEP (legal reason), ANONYMISE or DELETE (needs Idempotency-Key)")
 	@PostMapping(value = "/{referenceNo}/decision", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<RightsRequestDetail> decide(@PathVariable @Pattern(regexp = REFERENCE) String referenceNo,
 			@Valid @RequestBody RightsDecisionRequest body, @CurrentUser AuthenticatedUser user,
@@ -103,7 +103,7 @@ public class AdminRightsRequestController {
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "A14: the anonymisation or deletion was done (needs Idempotency-Key)")
+	@Operation(summary = "The anonymisation or deletion was done (needs Idempotency-Key)")
 	@PostMapping(value = "/{referenceNo}/completion", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<RightsRequestDetail> complete(@PathVariable @Pattern(regexp = REFERENCE) String referenceNo,
 			@Valid @RequestBody RightsCompletionRequest body, @CurrentUser AuthenticatedUser user,

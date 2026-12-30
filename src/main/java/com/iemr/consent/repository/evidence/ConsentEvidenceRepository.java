@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -46,9 +46,18 @@ public interface ConsentEvidenceRepository extends JpaRepository<ConsentEvidence
 	/** Evidence linked to a consent and not purged, oldest first (evidence retrieval). */
 	List<ConsentEvidence> findByConsentIdAndDeletedFalseOrderByCreatedAtAsc(String consentId);
 
+<<<<<<< Updated upstream
 	/** DPO export (feature 023): the proof rows of several consent events, oldest first. */
 	List<ConsentEvidence> findByConsentIdInAndDeletedFalseOrderByCreatedAtAsc(Collection<String> consentIds);
 
+=======
+<<<<<<< Updated upstream
+=======
+	/** DPO export: the proof rows of several consent events, oldest first. */
+	List<ConsentEvidence> findByConsentIdInAndDeletedFalseOrderByCreatedAtAsc(Collection<String> consentIds);
+
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 	/**
 	 * Links evidence to a consent only if it is still unlinked and not removed by the clean-up job.
 	 *
@@ -60,7 +69,7 @@ public interface ConsentEvidenceRepository extends JpaRepository<ConsentEvidence
 			+ " and e.consentId is null and e.deleted = false")
 	int linkToConsent(@Param("evidenceId") String evidenceId, @Param("consentId") String consentId);
 
-	/** Uploaded files no consent has linked, older than {@code cutoff}, oldest first (feature 004, R8). */
+	/** Uploaded files no consent has linked, older than {@code cutoff}, oldest first. */
 	@Query("select e from ConsentEvidence e where e.consentId is null and e.deleted = false"
 			+ " and e.createdAt < :cutoff and e.type in :types order by e.createdAt")
 	List<ConsentEvidence> findPurgeCandidates(@Param("cutoff") Instant cutoff,
@@ -78,7 +87,7 @@ public interface ConsentEvidenceRepository extends JpaRepository<ConsentEvidence
 	int markPurged(@Param("evidenceId") String evidenceId, @Param("by") String modifiedBy);
 
 	/**
-	 * Van (feature 011): linked files whose row has reached central ({@code Processed='P'}) and whose file has not,
+	 * Van: linked files whose row has reached central ({@code Processed='P'}) and whose file has not,
 	 * oldest first.
 	 */
 	@Query("select e.evidenceId from ConsentEvidence e where e.consentId is not null and e.deleted = false"

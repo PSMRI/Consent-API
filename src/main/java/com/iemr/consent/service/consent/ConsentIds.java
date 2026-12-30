@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.iemr.consent.service.sync.SyncOrigin;
  * example {@code 26112448271} (24 Nov 2026). Only the 5 random digits need remembering. A new id is checked
  * against the stored ones and drawn again if taken; the {@code cm_consent} primary key is the final guard.
  * Consents saved before this format keep their 36-character UUID ids, so {@link #normalise} accepts both forms.
- * A van (feature 011) draws UUIDs instead: vans work offline and upload to central, so their ids must never clash.
+ * A van draws UUIDs instead: vans work offline and upload to central, so their ids must never clash.
  */
 public final class ConsentIds {
 

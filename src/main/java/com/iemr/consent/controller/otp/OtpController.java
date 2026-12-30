@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -51,7 +51,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 
-/** OTP proof for the consent dialog (front-end APIs 4 and 5; FR-004 – FR-006). */
+/** OTP proof for the consent dialog. */
 @RestController
 @RequestMapping(value = "/consent/v1/otp/challenges", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OtpController {

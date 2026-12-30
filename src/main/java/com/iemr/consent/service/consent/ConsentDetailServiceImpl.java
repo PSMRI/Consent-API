@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -62,7 +62,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Builds API 17 from the stored rows: the event, its purpose rows (named from the purpose master), the notice
+ * Builds the consent detail from the stored rows: the event, its purpose rows (named from the purpose master), the notice
  * and its translation in the language shown, the guardian link, the proof rows and the SMS outcome. Each view is
  * written to the audit log in the same transaction ({@code CONSENT_VIEWED}, summary {@code P-REG:GRANTED,…}).
  */

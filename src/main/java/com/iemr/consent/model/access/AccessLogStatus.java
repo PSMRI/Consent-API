@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +26,11 @@
 
 package com.iemr.consent.model.access;
 
+<<<<<<< Updated upstream
 /** The outcome of one data-access log entry (feature 022). */
+=======
+/** The outcome of one data-access log entry. */
+>>>>>>> Stashed changes
 public enum AccessLogStatus {
 	/** Stored now. */
 	ACCEPTED,

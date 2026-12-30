@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ import com.iemr.consent.service.sync.SyncOrigin;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
- * Hash-chained audit log (research R7). The last entry is read with a row lock, so concurrent
+ * Hash-chained audit log. The last entry is read with a row lock, so concurrent
  * appends are serialised; the new {@code EntryHash} = SHA-256 of the previous hash and the
  * entry's content. It must run inside the transaction of the action it records
  * ({@code MANDATORY}), so either both are kept or neither.
@@ -78,7 +78,7 @@ public class AuditLogServiceImpl implements AuditLogService {
 	}
 
 	/**
-	 * The entry this server's next entry chains to (feature 011). A van holds only its own entries (and the genesis
+	 * The entry this server's next entry chains to. A van holds only its own entries (and the genesis
 	 * row), so the newest row is its predecessor. Central also holds the entries vans uploaded, each van with its
 	 * own chain, so central chains only to its own entries (no {@code VanID}).
 	 */
@@ -89,11 +89,22 @@ public class AuditLogServiceImpl implements AuditLogService {
 
 	/** SHA-256 of {@code prevHash} followed by the canonical content of the entry. */
 	static String entryHash(String prevHash, AuditLogEntry entry) {
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+		Instant createdAt = entry.getCreatedAt();
+		String content = String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),
+=======
+>>>>>>> Stashed changes
 		return entryHash(prevHash, entry, entry.getCreatedAt());
 	}
 
 	/**
+<<<<<<< Updated upstream
 	 * The same, with {@code createdAt} given: the integrity check (feature 023) recomputes entries written before
+=======
+	 * The same, with {@code createdAt} given: the integrity check recomputes entries written before
+>>>>>>> Stashed changes
 	 * times were cut to milliseconds, whose stored time was rounded by the database.
 	 */
 	static String entryHash(String prevHash, AuditLogEntry entry, Instant createdAt) {
@@ -103,6 +114,10 @@ public class AuditLogServiceImpl implements AuditLogService {
 	/** The hashed content up to the time, which comes last. */
 	static String contentBeforeTime(AuditLogEntry entry) {
 		return String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 				Objects.toString(entry.getBeneficiaryRegId(), ""),
 				Objects.toString(entry.getPurpose(), ""), Objects.toString(entry.getStatus(), ""),
 				Objects.toString(entry.getInitiator(), ""), Objects.toString(entry.getSourceIp(), ""), "");

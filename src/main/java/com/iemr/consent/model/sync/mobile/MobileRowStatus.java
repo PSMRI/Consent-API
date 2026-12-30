@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.model.sync.mobile;
 
-/** The outcome of one FLW mobile sync row (feature 012, API 20). */
+/** The outcome of one FLW mobile sync row. */
 public enum MobileRowStatus {
 	/** Saved now. */
 	SAVED,

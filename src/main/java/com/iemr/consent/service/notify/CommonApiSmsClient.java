@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,9 +38,20 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
 /**
+<<<<<<< Updated upstream
  * Hands the consent SMS to Common-API's existing {@code POST /sms/sendSMS} (Principle I; feature 004, R5). Common-API
+<<<<<<< Updated upstream
  * picks the project's consent SMS template, fills it, stores the SMS and its scheduler sends it, so success means
  * queued. Only the values of the template are sent from here. The phone and grievance email are never logged.
+=======
+ * stores it and its scheduler sends it, so success means queued. Free text ({@code smsText}) and the number
+ * ({@code alternateNo}) are sent; no template row is needed. The phone and text are never logged.
+=======
+ * Hands the consent SMS to Common-API's existing {@code POST /sms/sendSMS}. Common-API
+ * picks the project's consent SMS template, fills it, stores the SMS and its scheduler sends it, so success means
+ * queued. Only the values of the template are sent from here. The phone and grievance email are never logged.
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
  */
 @Component
 public class CommonApiSmsClient {

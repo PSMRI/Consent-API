@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import com.iemr.consent.utils.crypto.Sha256;
 
 /**
  * SHA-256 of a request's canonical JSON (sorted properties and map keys), stored with the
- * request key so a repeat with a different body is detected (research R4).
+ * request key so a repeat with a different body is detected.
  */
 @Component
 public class RequestHasher {

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -37,9 +37,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * One consent event ({@code cm_consent}). Append-only: the service only ever inserts rows
- * (constitution IX, proposal §5). Carries the standard columns of {@link AuditColumns}; {@code CreatedBy} is the
- * user who saved it and {@code Deleted} stays false (feature 009).
+ * One consent event ({@code cm_consent}). Append-only: the service only ever inserts rows.
+ * Carries the standard columns of {@link AuditColumns}; {@code CreatedBy} is the
+ * user who saved it and {@code Deleted} stays false.
  */
 @Getter
 @Setter

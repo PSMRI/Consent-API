@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -123,8 +123,8 @@ import com.iemr.consent.utils.exception.ErrorResponseWriter;
 import com.iemr.consent.utils.idempotency.RequestHasher;
 
 /**
- * Preference centre end to end (quickstart scenarios 1 – 15): the real filter chain, controllers and services
- * of feature 003 over in-memory repositories, Redis and OTP store. Scenario ids are in the display names.
+ * Preference centre end to end: the real filter chain, controllers and services
+ * over in-memory repositories, Redis and OTP store.
  */
 @WebMvcTest(controllers = { PrincipalConsentController.class, AccessGrantController.class },
 		properties = { "jwt.secret=" + TestTokens.SECRET, "cors.allowed-origins=" + TestFixtures.ALLOWED_ORIGINS,
@@ -346,7 +346,7 @@ class PreferenceCentreFlowTest {
 	}
 
 	@Test
-	@DisplayName("H3 / C4 / C14: pending actions for a consented patient, a new patient and a material change")
+	@DisplayName("Pending actions for a consented patient, a new patient and a material change")
 	void pendingActions() throws Exception {
 		mvc.perform(get(BASE + "pending-actions").header("JwtToken", WORKER)).andExpect(status().isOk())
 				.andExpect(jsonPath("$.data").isEmpty());
@@ -367,7 +367,7 @@ class PreferenceCentreFlowTest {
 	}
 
 	@Test
-	@DisplayName("H6 / T3 / C11 / T5 / C18 / C20 / C12: approve access, withdraw, repeat, stale and refused")
+	@DisplayName("Approve access, withdraw, repeat, stale and refused")
 	void accessApprovalThenWithdrawalEndsIt() throws Exception {
 		mvc.perform(get(BASE + "consents").header("JwtToken", WORKER)).andExpect(status().isOk())
 				.andExpect(jsonPath("$.data.current.length()").value(3))
@@ -415,7 +415,7 @@ class PreferenceCentreFlowTest {
 	}
 
 	@Test
-	@DisplayName("C10 / C11: grant a purpose with an OTP, then ALL withdraws every granted purpose")
+	@DisplayName("Grant a purpose with an OTP, then ALL withdraws every granted purpose")
 	void grantWithOtpThenWithdrawAll() throws Exception {
 		String otp = verifiedOtp(OtpReason.CONSENT, "1001");
 		JsonNode granted = data(write(WORKER, BASE + "preferences", UUID.randomUUID().toString(),
@@ -435,7 +435,7 @@ class PreferenceCentreFlowTest {
 	}
 
 	@Test
-	@DisplayName("T3: the patient cancels a pending request; a second cancel is a conflict")
+	@DisplayName("The patient cancels a pending request; a second cancel is a conflict")
 	void cancelAPendingRequest() throws Exception {
 		String grantId = requestAccess(UUID.randomUUID().toString());
 		JsonNode revoked = data(write(WORKER, "/consent/v1/access-grants/" + grantId + "/revoke",

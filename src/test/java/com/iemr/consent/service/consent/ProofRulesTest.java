@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -108,7 +108,7 @@ class ProofRulesTest {
 	}
 
 	@Test
-	@DisplayName("M3 (004): patient-read-it needs no proof; an optional recording is at most 60 s")
+	@DisplayName("Patient-read-it needs no proof; an optional recording is at most 60 s")
 	void selfRead() {
 		SelfReadProofRule rule = new SelfReadProofRule(RECORDINGS);
 		SaveConsentRequest request = ConsentFixtures.request().build();
@@ -120,7 +120,7 @@ class ProofRulesTest {
 	}
 
 	@Test
-	@DisplayName("M3 (004): signed-form mode needs exactly one signed-form photo, never a patient photo")
+	@DisplayName("Signed-form mode needs exactly one signed-form photo, never a patient photo")
 	void signaturePhoto() {
 		SignaturePhotoProofRule rule = new SignaturePhotoProofRule();
 		SaveConsentRequest request = ConsentFixtures.request().build();
@@ -135,7 +135,7 @@ class ProofRulesTest {
 	}
 
 	@Test
-	@DisplayName("M3: witnessed mode needs witness name and relationship")
+	@DisplayName("Witnessed mode needs witness name and relationship")
 	void witnessed() {
 		WitnessedProofRule rule = new WitnessedProofRule();
 
@@ -161,7 +161,7 @@ class ProofRulesTest {
 	}
 
 	@Test
-	@DisplayName("H2 / M3: read-aloud needs the worker's confirmation; an optional recording is at most 120 s")
+	@DisplayName("Read-aloud needs the worker's confirmation; an optional recording is at most 120 s")
 	void readAloud() {
 		ReadAloudProofRule rule = new ReadAloudProofRule(RECORDINGS);
 		SaveConsentRequest confirmed = ConsentFixtures.request().proof(new Proof(true, null, null, null)).build();
@@ -178,7 +178,7 @@ class ProofRulesTest {
 	}
 
 	@Test
-	@DisplayName("C6/C8: guardian OTP needs a usable GUARDIAN challenge for the same phone")
+	@DisplayName("Guardian OTP needs a usable GUARDIAN challenge for the same phone")
 	void guardianOtp() {
 		OtpService otp = mock(OtpService.class);
 		GuardianRule rule = new GuardianRule(otp);
@@ -201,7 +201,7 @@ class ProofRulesTest {
 	}
 
 	@Test
-	@DisplayName("C7: guardian without OTP is accepted with or without a confirming witness")
+	@DisplayName("Guardian without OTP is accepted with or without a confirming witness")
 	void guardianFallback() {
 		GuardianRule rule = new GuardianRule(mock(OtpService.class));
 

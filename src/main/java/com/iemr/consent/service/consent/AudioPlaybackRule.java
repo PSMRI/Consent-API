@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 /**
- * Checks the audio playbacks sent with a consent (feature 019, FR-003): each was played no earlier than 24 hours
+ * Checks the audio playbacks sent with a consent: each was played no earlier than 24 hours
  * before {@code capturedAt} and ended no later than 5 minutes after it (both are device time), and the notice
  * translation shown has a recording of that type. Every problem is reported together. Each playback that passes
  * carries the SHA-256 of the recording, taken from the notice translation, never from the app.

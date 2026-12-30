@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -45,7 +45,7 @@ import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
 import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.TestFixtures;
 
-/** Feature 019, FR-004: each playback is an AUDIO_PLAYBACK proof row of the consent. */
+/** Each playback is an AUDIO_PLAYBACK proof row of the consent. */
 class AudioPlaybackProofWriterTest {
 
 	private final ConsentEvidenceRepository repository = mock(ConsentEvidenceRepository.class);

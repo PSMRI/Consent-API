@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,8 +35,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 
 /**
- * The purposes a withdrawal names: either the JSON string {@code "ALL"} or a list of purpose codes
- * (front-end API 11).
+ * The purposes a withdrawal names: either the JSON string {@code "ALL"} or a list of purpose codes.
  *
  * @param all   true for {@code "ALL"}
  * @param codes the named codes; empty when {@code all}

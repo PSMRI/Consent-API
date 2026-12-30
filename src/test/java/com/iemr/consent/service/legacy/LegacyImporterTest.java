@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -74,7 +74,7 @@ import com.iemr.consent.support.ConsentFixtures;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.crypto.FieldEncryptor;
 
-/** Feature 008, research R5: valid legacy rows become LEGACY consent events; newer consents win. */
+/** Valid legacy rows become LEGACY consent events; newer consents win. */
 class LegacyImporterTest {
 
 	private static final LocalDate DAY = LocalDate.of(2025, 6, 12);

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.iemr.consent.utils.auth.AuthenticatedUser;
 
 /**
  * SELF_READ mode ("Patient read it"): no proof beyond the notice; an optional recording of the patient's agreement
- * is at most 60 s (feature 004).
+ * is at most 60 s.
  */
 @Component
 public class SelfReadProofRule implements ModeProofRule {

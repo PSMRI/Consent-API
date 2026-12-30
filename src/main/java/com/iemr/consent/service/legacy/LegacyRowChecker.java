@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -51,7 +51,7 @@ import com.iemr.consent.repository.notice.PurposeRepository;
 import com.iemr.consent.service.notice.NoticeService;
 
 /**
- * Checks the rows of a legacy consent file (A9, feature 008, research R4) and collects <b>every</b> reason a row
+ * Checks the rows of a legacy consent file and collects <b>every</b> reason a row
  * cannot be imported, in this order: {@code MISSING:<column>}, {@code UNKNOWN_BENEFICIARY}, {@code BAD_DATE},
  * {@code FUTURE_DATE}, {@code UNKNOWN_PURPOSE}, {@code UNKNOWN_LANGUAGE}, {@code UNKNOWN_MODE},
  * {@code REPRESENTATIVE_REQUIRED}, {@code DUPLICATE_ROW}, {@code ALREADY_IMPORTED}. The masters (active purposes,

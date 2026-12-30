@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -37,7 +37,7 @@ import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** Optional recording length per mode (feature 004, clarification Q1). */
+/** Optional recording length per mode. */
 class RecordingRuleTest {
 
 	private final RecordingRule rule = new RecordingRule(TestFixtures.consentProperties());
@@ -55,7 +55,7 @@ class RecordingRuleTest {
 	}
 
 	@Test
-	@DisplayName("M3: no recording is fine in both modes")
+	@DisplayName("No recording is fine in both modes")
 	void noRecordingIsFine() {
 		assertThatNoException().isThrownBy(() -> rule.checkSelfRead(List.of()));
 		assertThatNoException().isThrownBy(() -> rule.checkReadAloud(
@@ -63,14 +63,14 @@ class RecordingRuleTest {
 	}
 
 	@Test
-	@DisplayName("M3: SELF_READ allows up to 60 s")
+	@DisplayName("SELF_READ allows up to 60 s")
 	void selfReadBoundary() {
 		assertThatNoException().isThrownBy(() -> rule.checkSelfRead(List.of(evidence(EvidenceType.VOICE_CLIP, "60"))));
 		assertTooLong(() -> rule.checkSelfRead(List.of(evidence(EvidenceType.VOICE_CLIP, "60.1"))));
 	}
 
 	@Test
-	@DisplayName("M3: READ_ALOUD allows up to 120 s")
+	@DisplayName("READ_ALOUD allows up to 120 s")
 	void readAloudBoundary() {
 		assertThatNoException()
 				.isThrownBy(() -> rule.checkReadAloud(List.of(evidence(EvidenceType.VOICE_CLIP, "120"))));

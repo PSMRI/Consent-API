@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -93,7 +93,7 @@ class ProofWritersTest {
 	}
 
 	@Test
-	@DisplayName("M3: files are linked once; witness name is stored encrypted")
+	@DisplayName("Files are linked once; witness name is stored encrypted")
 	void evidenceWriterLinksFilesAndWritesWitness() {
 		EvidenceProofWriter writer = new EvidenceProofWriter(evidence, encryptor, TestFixtures.CLOCK);
 		UUID clip = UUID.randomUUID();
@@ -130,7 +130,7 @@ class ProofWritersTest {
 	}
 
 	@Test
-	@DisplayName("US4 (004): evidence linked by another save, or purged by the clean-up, is a conflict")
+	@DisplayName("Evidence linked by another save, or purged by the clean-up, is a conflict")
 	void evidenceAlreadyLinkedByAnotherSaveIsAConflict() {
 		when(evidence.linkToConsent(anyString(), anyString())).thenReturn(0);
 
@@ -171,7 +171,7 @@ class ProofWritersTest {
 	}
 
 	@Test
-	@DisplayName("C6: guardian OTP link with encrypted name and phone")
+	@DisplayName("Guardian OTP link with encrypted name and phone")
 	void guardianOtpLink() {
 		GuardianLinkRepository links = mock(GuardianLinkRepository.class);
 		GuardianProofWriter writer = new GuardianProofWriter(links, evidence, otp, encryptor, TestFixtures.CLOCK);
@@ -196,7 +196,7 @@ class ProofWritersTest {
 	}
 
 	@Test
-	@DisplayName("C7 / C8: fallback verification is flagged for follow-up, with an encrypted witness")
+	@DisplayName("Fallback verification is flagged for follow-up, with an encrypted witness")
 	void guardianFallbackLink() {
 		GuardianLinkRepository links = mock(GuardianLinkRepository.class);
 		GuardianProofWriter writer = new GuardianProofWriter(links, evidence, otp, encryptor, TestFixtures.CLOCK);

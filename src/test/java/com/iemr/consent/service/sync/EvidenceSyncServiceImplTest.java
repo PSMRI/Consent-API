@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -52,7 +52,7 @@ import com.iemr.consent.utils.crypto.Sha256;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** Evidence file sync: central receive and van push (feature 011). */
+/** Evidence file sync: central receive and van push. */
 class EvidenceSyncServiceImplTest {
 
 	private static final String ID = "0f8fad5b-d9cb-469f-a165-70867728950e";

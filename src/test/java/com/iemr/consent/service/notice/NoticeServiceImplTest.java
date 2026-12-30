@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -218,7 +218,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("018: declaration recordings, text direction and purpose names in the notice language")
+	@DisplayName("Declaration recordings, text direction and purpose names in the notice language")
 	void languageDetailsOfTheNotice() {
 		NoticeTranslation urdu = ConsentFixtures.translation("ur", "ur/msg.mp3");
 		urdu.setDeclarationAudioRef("ur/decl.mp3");
@@ -252,7 +252,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("018: a language missing from cm_language is LTR; a notice without purposes reads no names")
+	@DisplayName("A language missing from cm_language is LTR; a notice without purposes reads no names")
 	void languageNotInTheMasterAndNoPurposes() {
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "kn"))
 				.thenReturn(Optional.of(ConsentFixtures.translation("kn", null)));
@@ -267,7 +267,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("018, API 23: the active languages in display order")
+	@DisplayName("The active languages in display order")
 	void languageMasterListsTheActiveLanguages() {
 		assertThat(service.languageMaster()).containsExactly(
 				new LanguageView("en", "English", "English", "script-en", "LTR", true, 1),
@@ -338,7 +338,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("US1: the project's notice in that language, with its declarations and grievance contact")
+	@DisplayName("The project's notice in that language, with its declarations and grievance contact")
 	void projectNoticeWhenPublishedInTheLanguage() {
 		Notice project = projectNotice();
 		project.setGrievancePhone("1800");
@@ -359,7 +359,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 006, FR-005: a project draft is never served; only published notices are read")
+	@DisplayName("A project draft is never served; only published notices are read")
 	void projectDraftIsNeverServed() {
 		Notice draft = ConsentFixtures.notice(NoticeStatus.DRAFT);
 		draft.setNoticeVersionId(PROJECT_NOTICE_ID);
@@ -377,7 +377,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("018: the central notice only for a project without its own; never central text for a project that has one")
+	@DisplayName("The central notice only for a project without its own; never central text for a project that has one")
 	void centralOnlyWithoutAProjectNotice() {
 		projectNotice();
 		when(translations.findByNoticeVersionIdAndLanguageCodeAndDeletedFalse(ID, "kn"))
@@ -393,7 +393,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010: the applicable notice is the project's published notice, else the central one")
+	@DisplayName("The applicable notice is the project's published notice, else the central one")
 	void applicableNoticePrefersThePublishedProjectNotice() {
 		projectNotice();
 
@@ -409,7 +409,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("US1: grievance contact is present when any one of its fields is set")
+	@DisplayName("Grievance contact is present when any one of its fields is set")
 	void grievanceWithOnlySomeFields() {
 		Notice notice = ConsentFixtures.notice(NoticeStatus.PUBLISHED);
 		notice.setGrievanceEmail("g@example.org");
@@ -423,7 +423,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("018: a project with its own notice lists only its languages; others list the central ones")
+	@DisplayName("A project with its own notice lists only its languages; others list the central ones")
 	void languagesOfTheApplicableNoticeOnly() {
 		projectNotice();
 		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(ID)).thenReturn(
@@ -439,7 +439,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("018: only the project's configured languages are listed; none given = every published language")
+	@DisplayName("Only the project's configured languages are listed; none given = every published language")
 	void languagesFilteredByTheConfiguredOnes() {
 		projectNotice();
 		when(translations.findByNoticeVersionIdAndDeletedFalseOrderByLanguageCodeAsc(PROJECT_NOTICE_ID)).thenReturn(
@@ -454,7 +454,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("US1: a project with a notice but no central notice still lists its languages")
+	@DisplayName("A project with a notice but no central notice still lists its languages")
 	void projectLanguagesWithoutCentralNotice() {
 		Notice project = projectNotice();
 		project.setContext(NoticeContext.REVISIT);
@@ -467,7 +467,7 @@ class NoticeServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("013, API 22: every active purpose once (latest version), mandatory first, then in the order added")
+	@DisplayName("Every active purpose once (latest version), mandatory first, then in the order added")
 	void purposeMasterListsEveryActivePurpose() {
 		Purpose tele = ConsentFixtures.purpose("P-TELE", false, 365, 1);
 		tele.setPurposeId(7L);

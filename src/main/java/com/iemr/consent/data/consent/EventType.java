@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,7 +23,7 @@
 package com.iemr.consent.data.consent;
 
 /**
- * Kind of consent event (data-model {@code cm_consent.EventType}). {@code WITHDRAWAL} is written by the
+ * Kind of consent event ({@code cm_consent.EventType}). {@code WITHDRAWAL} is written by the
  * withdrawal API; {@code LEGACY} is only read here and is written by the legacy-load migration.
  */
 public enum EventType {

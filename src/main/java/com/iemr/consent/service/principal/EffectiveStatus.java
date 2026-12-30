@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.iemr.consent.data.grant.AccessGrant;
 import com.iemr.consent.data.grant.GrantStatus;
 
 /**
- * Status as of now (research R4): a GRANTED decision or an ACTIVE grant whose end date has passed is
+ * Status as of now: a GRANTED decision or an ACTIVE grant whose end date has passed is
  * EXPIRED, even before a scheduled job records it. Used by reads and writes alike; nothing is written.
  */
 @Component

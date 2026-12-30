@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -53,14 +53,14 @@ import com.iemr.consent.utils.idempotency.RequestHasher;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 /**
- * The beneficiary's own withdrawal from the portal (P4, feature 020) and the state of each purpose today (P3).
+ * The beneficiary's own withdrawal from the portal and the state of each purpose today.
  *
- * <p>A withdrawal is recorded exactly as API 11 records one, through {@link PrincipalConsentService#withdraw}: a
+ * <p>A withdrawal is recorded exactly as a staff withdrawal, through {@link PrincipalConsentService#withdraw}: a
  * WITHDRAWAL event, each purpose WITHDRAWN at once, access grants for it revoked, audited. Nothing is deleted: the
- * consent and its history stay as proof (proposal: rows are never deleted; erasure is a separate rights request).
+ * consent and its history stay as proof (rows are never deleted; erasure is a separate rights request).
  * Only the purposes of the consent in the SMS can be withdrawn here; {@code ALL} means those still granted.</p>
  *
- * <p>P5 passes the beneficiary's erasure request to the review queue (feature 021).</p>
+ * <p>The beneficiary's erasure request is passed to the review queue.</p>
  *
  * <p>The beneficiary has no AMRIT user, so the event is captured by {@link #BENEFICIARY} (user ID 0, device
  * {@code beneficiary-portal}); the {@code Idempotency-Key} is unique for that user.</p>
@@ -110,17 +110,17 @@ public class PortalWithdrawals {
 		return now;
 	}
 
-	/** P5: the beneficiary asks for erasure of their data; reviewed by the admin / grievance officer. */
+	/** The beneficiary asks for erasure of their data; reviewed by the admin / grievance officer. */
 	public RightsRequestView requestErasure(String consentId, String remarks, String requestKey, String sourceIp) {
 		return rights.raiseFromPortal(consentId, remarks, requestKey, sourceIp);
 	}
 
-	/** The patient's erasure requests (withdrawal reviews are internal), for P3. */
+	/** The patient's erasure requests (withdrawal reviews are internal), for the consent view. */
 	public List<RightsRequestView> erasureRequests(Long benRegId) {
 		return rights.forPatient(benRegId, true);
 	}
 
-	/** P4: withdraws the purposes asked for; a replay of the same key and body changes nothing. */
+	/** Withdraws the purposes asked for; a replay of the same key and body changes nothing. */
 	public void withdraw(String consentId, PortalWithdrawalRequest body, String requestKey, String sourceIp) {
 		String requestHash = hasher.hash(Map.of("target", consentId, "body", body));
 		Consent replay = consents.findByCapturedByAndRequestKey(BENEFICIARY.userId(), requestKey).orElse(null);

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * A withdrawal review or an erasure request ({@code cm_rights_request}, AMRIT-DB V46 section 6, feature 021). Central
+ * A withdrawal review or an erasure request ({@code cm_rights_request}, AMRIT-DB V46 section 6). Central
  * only. Remarks and notes are stored encrypted; the decision is recorded here, the deletion itself is done by the team
  * that owns the data and then marked complete.
  */

@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -52,7 +56,11 @@ import com.iemr.consent.service.sync.SyncOrigin;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
+<<<<<<< Updated upstream
  * The audit-log integrity check (feature 023). Each entry's hash is recomputed from its content and its
+=======
+ * The audit-log integrity check. Each entry's hash is recomputed from its content and its
+>>>>>>> Stashed changes
  * {@code PrevHash} (CONTENT_CHANGED when it differs), and each entry must point back to an entry of its own chain
  * (PREDECESSOR_MISSING when none has that hash, so an earlier entry was removed or rewritten).
  *

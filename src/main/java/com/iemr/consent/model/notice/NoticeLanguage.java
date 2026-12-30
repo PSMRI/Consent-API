@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,12 +23,12 @@
 package com.iemr.consent.model.notice;
 
 /**
- * A language the active notice is published in (front-end API 2).
+ * A language the active notice is published in.
  *
  * @param languageCode e.g. {@code hi}
  * @param languageName e.g. {@code हिन्दी}
  * @param hasAudio      the notice has a recorded audio version
- * @param nativeName    name in its own script ({@code cm_language}, feature 018); the {@code languageName} when the
+ * @param nativeName    name in its own script ({@code cm_language}); the {@code languageName} when the
  *                      code is not in the language master
  * @param textDirection {@code LTR} or {@code RTL} ({@code cm_language}); {@code LTR} when not in the master
  */

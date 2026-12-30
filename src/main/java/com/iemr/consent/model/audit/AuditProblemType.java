@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +26,11 @@
 
 package com.iemr.consent.model.audit;
 
+<<<<<<< Updated upstream
 /** What the integrity check found wrong with one audit entry (feature 023). */
+=======
+/** What the integrity check found wrong with one audit entry. */
+>>>>>>> Stashed changes
 public enum AuditProblemType {
 	/** The entry's content no longer gives its stored hash: something in it was changed. */
 	CONTENT_CHANGED,

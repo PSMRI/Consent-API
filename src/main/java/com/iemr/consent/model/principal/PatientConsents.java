@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -24,6 +24,6 @@ package com.iemr.consent.model.principal;
 
 import java.util.List;
 
-/** A patient's current decisions and full history, newest first (front-end API 8). */
+/** A patient's current decisions and full history, newest first. */
 public record PatientConsents(List<CurrentDecisionView> current, List<ConsentEventView> history) {
 }

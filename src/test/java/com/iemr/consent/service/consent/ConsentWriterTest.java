@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -110,7 +110,7 @@ class ConsentWriterTest {
 	}
 
 	@Test
-	@DisplayName("C1 / H1: everything granted, worker from the login, audit written")
+	@DisplayName("Everything granted, worker from the login, audit written")
 	void allGranted() {
 		SaveConsentResult result = write(ConsentFixtures.request().build());
 
@@ -136,7 +136,7 @@ class ConsentWriterTest {
 	}
 
 	@Test
-	@DisplayName("C2 (004): the declaration is stored and its hash prefix is in the audit summary")
+	@DisplayName("The declaration is stored and its hash prefix is in the audit summary")
 	void declarationIsStoredAndInTheAuditChain() {
 		DeclarationCheck declaration = new DeclarationCheck("I agree", DeclarationWording.PATIENT, true,
 				"0123456789abcdef" + "f".repeat(48));
@@ -164,7 +164,7 @@ class ConsentWriterTest {
 	}
 
 	@Test
-	@DisplayName("C1 (004): a requested SMS is recorded inside the save transaction")
+	@DisplayName("A requested SMS is recorded inside the save transaction")
 	void notifyIsRecordedInTheSave() {
 		NotifyInput notify = new NotifyInput(NotifyChannel.SMS, "9876543210");
 		write(ConsentFixtures.request().notifyBy(notify).build());
@@ -174,7 +174,7 @@ class ConsentWriterTest {
 	}
 
 	@Test
-	@DisplayName("C2: partial consent")
+	@DisplayName("Partial consent")
 	void partial() {
 		SaveConsentResult result = write(ConsentFixtures.request().decisions(Decision.GRANT, Decision.DENY).build());
 
@@ -186,7 +186,7 @@ class ConsentWriterTest {
 	}
 
 	@Test
-	@DisplayName("C3: decline")
+	@DisplayName("Decline")
 	void decline() {
 		write(ConsentFixtures.request().mode(null).decisions(Decision.DENY, Decision.DENY).build());
 

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
 /**
- * Stores the declaration agreed to as one {@code DECLARATION} evidence row of the consent (feature 004, FR-014). Called
+ * Stores the declaration agreed to as one {@code DECLARATION} evidence row of the consent. Called
  * by {@link ConsentWriter} inside the save transaction with the result of {@link DeclarationRule}.
  */
 @Component

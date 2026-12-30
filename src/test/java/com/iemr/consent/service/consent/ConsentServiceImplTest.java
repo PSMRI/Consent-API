@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -123,7 +123,7 @@ class ConsentServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C1 (004): with notify the SMS is sent only after the write returns, and its outcome is answered")
+	@DisplayName("With notify the SMS is sent only after the write returns, and its outcome is answered")
 	void notifyIsSentAfterTheWrite() {
 		SaveConsentRequest withNotify = ConsentFixtures.request()
 				.notifyBy(new NotifyInput(NotifyChannel.SMS, "9876543210")).build();
@@ -145,7 +145,7 @@ class ConsentServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C18: same key and request replays the original answer from the stored decision")
+	@DisplayName("Same key and request replays the original answer from the stored decision")
 	void replayUsesTheStoredDecisionNotTheCurrentStatus() {
 		when(consents.findByCapturedByAndRequestKey(42L, "k")).thenReturn(Optional.of(stored("h")));
 		when(purposes.findByConsentIdOrderByConsentPurposeIdAsc("c-1")).thenReturn(List.of(

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -53,14 +53,14 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 /**
- * Beneficiary portal (feature 020).
+ * Beneficiary portal.
  * <ul>
- * <li>P1: the phone entered must be the one the consent SMS went to ({@code cm_consent_notification}). Only then is
+ * <li>OTP request: the phone entered must be the one the consent SMS went to ({@code cm_consent_notification}). Only then is
  * an OTP sent, through Common-API with the shared service key. The answer is the same either way, so the page never
  * learns whether a phone matched. Limited per consent ID and per client IP.</li>
- * <li>P2: wrong codes count against the challenge; after {@code max-attempts} it is locked. A right code ends the
+ * <li>OTP verification: wrong codes count against the challenge; after {@code max-attempts} it is locked. A right code ends the
  * challenge and returns a random view token; only its SHA-256 is kept, in Redis, for {@code view-token-minutes}.</li>
- * <li>P3: the token opens only its own consent, shown with the beneficiary's full name from identity (the reader
+ * <li>Consent view: the token opens only its own consent, shown with the beneficiary's full name from identity (the reader
  * proved the phone the consent SMS went to). Every read is audited as {@code BENEFICIARY_VIEWED}.</li>
  * </ul>
  * Phones, codes and tokens are never logged.

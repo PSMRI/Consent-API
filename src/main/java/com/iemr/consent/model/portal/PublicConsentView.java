@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,7 +35,7 @@ import com.iemr.consent.model.consent.ConsentDetail;
 import com.iemr.consent.model.rights.RightsRequestView;
 
 /**
- * One consent as the beneficiary sees it (portal API P3, feature 020): what was agreed, when, in which language, the
+ * One consent as the beneficiary sees it in the portal: what was agreed, when, in which language, the
  * notice shown and each purpose with its state today. No staff, guardian, witness, device or evidence details; the
  * phone is masked.
  *
@@ -66,7 +66,7 @@ public record PublicConsentView(String consentId, String beneficiaryName, EventT
 	/**
 	 * One purpose: the decision given in this consent ({@code status}, {@code current} false once replaced) and
 	 * the patient's decision today ({@code statusNow}, e.g. WITHDRAWN, since {@code statusNowSince});
-	 * {@code canWithdraw} when it is granted today (P4).
+	 * {@code canWithdraw} when it is granted today.
 	 */
 	public record Purpose(String purposeCode, String name, String description, boolean isMandatory,
 			Decision decision, PurposeStatus status, boolean current, Instant validUntil, PurposeStatus statusNow,

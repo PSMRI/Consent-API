@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -49,8 +49,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 
 /**
- * Erasure requests raised by staff for a beneficiary at the desk or on a call (API 24), and a patient's requests with
- * their status (API 26), feature 021. The admin / grievance officer reviews them in Admin-UI (A11–A14).
+ * Erasure requests raised by staff for a beneficiary at the desk or on a call, and a patient's requests with
+ * their status. The admin / grievance officer reviews them in Admin-UI.
  */
 @Validated
 @RestController
@@ -65,7 +65,7 @@ public class RightsRequestController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "API 24: raise an erasure request for a beneficiary (needs Idempotency-Key)")
+	@Operation(summary = "Raise an erasure request for a beneficiary (needs Idempotency-Key)")
 	@PostMapping(value = "/consent/v1/rights-requests", consumes = MediaType.APPLICATION_JSON_VALUE,
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<RightsRequestView> raise(@Valid @RequestBody ErasureRequest body,
@@ -75,7 +75,7 @@ public class RightsRequestController {
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "API 26: a patient's rights requests (erasure requests and withdrawal reviews), newest first")
+	@Operation(summary = "A patient's rights requests (erasure requests and withdrawal reviews), newest first")
 	@GetMapping(value = "/consent/v1/principals/{benRegId}/rights-requests", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<List<RightsRequestView>> forPatient(@PathVariable @Positive Long benRegId,
 			HttpServletRequest request) {

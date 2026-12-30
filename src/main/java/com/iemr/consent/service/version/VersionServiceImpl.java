@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * Reads {@code git.properties}, written at build time by {@code git-commit-id-maven-plugin}, as
- * Common-API's {@code controller/version/VersionController} does (research R8). A missing file,
+ * Common-API's {@code controller/version/VersionController} does. A missing file,
  * key or read error gives {@code "unknown"}.
  */
 @Service

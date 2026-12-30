@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -44,8 +44,8 @@ import com.iemr.consent.utils.crypto.FieldEncryptor;
 import com.iemr.consent.utils.http.AfterCommit;
 
 /**
- * Records the guardian who consented (C6, C7, C8): name and phone encrypted; verification other
- * than OTP is flagged for follow-up (D-03); an OTP verification records the masked phone and marks
+ * Records the guardian who consented: name and phone encrypted; verification other
+ * than OTP is flagged for follow-up; an OTP verification records the masked phone and marks
  * the challenge used after commit; a witness is recorded with an encrypted name.
  */
 @Component

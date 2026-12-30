@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -63,13 +63,13 @@ import com.iemr.consent.utils.response.FieldErrorDetail;
 import jakarta.persistence.EntityManager;
 
 /**
- * Lists a project's consent messages and saves its English draft (feature 006, US1 and US2, research R5 to R7,
- * R13); publishing is {@link NoticePublisher}. A draft is a {@code cm_notice} row in {@code DRAFT} with its English
+ * Lists a project's consent messages and saves its English draft;
+ * publishing is {@link NoticePublisher}. A draft is a {@code cm_notice} row in {@code DRAFT} with its English
  * translation, never served to patients. Each save is recorded for idempotent replay and audited in the same
- * transaction, without any notice text. A draft may set its own purposes (feature 013), for example the TM
+ * transaction, without any notice text. A draft may set its own purposes, for example the TM
  * teleconsultation purpose; otherwise it covers the previous version's purposes, or the central notice's.
  * A new version also starts with the previous version's other languages and their recordings, and keeps each English
- * recording whose text did not change (feature 018), so Admin does not enter every language again.
+ * recording whose text did not change, so Admin does not enter every language again.
  */
 @Service
 public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
@@ -184,7 +184,7 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 		return publisher.publish(projectId, context, request, requestKey, requestHash, user, sourceIp);
 	}
 
-	/** First draft of a project: the project's code and next version, or a new code at version 1 (research R5). */
+	/** First draft of a project: the project's code and next version, or a new code at version 1. */
 	private static Notice newDraft(Integer projectId, NoticeContext context, Notice latest,
 			AuthenticatedUser user) {
 		Notice draft = new Notice();
@@ -204,7 +204,7 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 						"No central notice to take purposes from"));
 	}
 
-	/** The new version covers the same purposes, in the same order, as its source (research R7). */
+	/** The new version covers the same purposes, in the same order, as its source. */
 	private void copyPurposes(Long fromId, Long toId, AuthenticatedUser user) {
 		List<NoticePurpose> copies = purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(fromId)
 				.stream().map(p -> {
@@ -218,7 +218,7 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 		purposes.saveAll(copies);
 	}
 
-	/** Feature 013: each chosen purpose once, and each an active purpose ({@code cm_purpose}). */
+	/** Each chosen purpose once, and each an active purpose ({@code cm_purpose}). */
 	private void checkPurposes(List<String> codes) {
 		Set<String> unique = new LinkedHashSet<>(codes);
 		if (unique.size() != codes.size()) {
@@ -237,7 +237,7 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 	}
 
 	/**
-	 * Feature 013: the draft covers exactly {@code codes}, ranked in that order. Kept purposes are re-ranked, new ones
+	 * The draft covers exactly {@code codes}, ranked in that order. Kept purposes are re-ranked, new ones
 	 * added and the others removed (a draft is never shown to patients, so its rows may change).
 	 */
 	private void setPurposes(Long draftId, List<String> codes, AuthenticatedUser user) {
@@ -264,7 +264,7 @@ public class NoticeAuthoringServiceImpl implements NoticeAuthoringService {
 	}
 
 	/**
-	 * Feature 018: the new version starts with every other language of {@code fromId} as it was (text and
+	 * The new version starts with every other language of {@code fromId} as it was (text and
 	 * recordings), and with each English recording whose text is unchanged. Recording files are shared, not copied:
 	 * Admin-API only ever deletes files in the draft's own directory.
 	 */

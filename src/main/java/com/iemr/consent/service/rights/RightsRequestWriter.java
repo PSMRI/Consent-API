@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -45,8 +45,8 @@ import com.iemr.consent.service.sync.SyncOrigin;
 import com.iemr.consent.utils.crypto.FieldEncryptor;
 
 /**
- * Opens rights requests (feature 021): the review of every withdrawal (C13), whatever the channel, and erasure requests
- * (C21). Each is audited as {@code RIGHTS_REQUEST_RAISED} with only the reference, type and channel.
+ * Opens rights requests: the review of every withdrawal, whatever the channel, and erasure requests.
+ * Each is audited as {@code RIGHTS_REQUEST_RAISED} with only the reference, type and channel.
  */
 @Component
 public class RightsRequestWriter {

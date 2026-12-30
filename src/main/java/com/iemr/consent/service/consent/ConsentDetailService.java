@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.service.consent;
 import com.iemr.consent.model.consent.ConsentDetail;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** Reads one consent event in full (front-end API 17). */
+/** Reads one consent event in full. */
 public interface ConsentDetailService {
 
 	/**
@@ -37,7 +37,7 @@ public interface ConsentDetailService {
 	ConsentDetail detail(String consentId, AuthenticatedUser user, String sourceIp);
 
 	/**
-	 * The same consent, read by the beneficiary on the portal after an OTP (feature 020). Appends
+	 * The same consent, read by the beneficiary on the portal after an OTP. Appends
 	 * {@code BENEFICIARY_VIEWED} with no staff initiator.
 	 *
 	 * @param consentId the id as stored

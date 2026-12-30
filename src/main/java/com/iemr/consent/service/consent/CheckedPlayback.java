@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -26,7 +26,7 @@ import com.iemr.consent.model.consent.AudioPlayback;
 
 /**
  * A playback that passed {@link AudioPlaybackRule}, with the SHA-256 of the recording played, taken from the notice
- * translation shown (feature 019).
+ * translation shown.
  *
  * @param playback        as the app sent it
  * @param recordingSha256 SHA-256 of that recording; {@code null} when the recording was stored without one

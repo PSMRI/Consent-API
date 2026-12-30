@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,7 +23,7 @@
 package com.iemr.consent.model.evidence;
 
 /**
- * Upload evidence result (front-end API 6).
+ * Upload evidence result.
  *
  * @param evidenceId id to send with the save
  * @param sha256     the confirmed fingerprint

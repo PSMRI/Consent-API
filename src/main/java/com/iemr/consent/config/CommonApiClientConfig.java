@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
-/** HTTP client for Common-API (research R11): base URL and timeouts from {@code consent.common-api.*}. */
+/** HTTP client for Common-API: base URL and timeouts from {@code consent.common-api.*}. */
 @Configuration
 public class CommonApiClientConfig {
 
@@ -39,7 +39,7 @@ public class CommonApiClientConfig {
 		return RestClient.builder().baseUrl(properties.commonApi().baseUrl()).requestFactory(factory).build();
 	}
 
-	/** Common-API client for the consent SMS, with its own shorter timeout (feature 004, FR-016). */
+	/** Common-API client for the consent SMS, with its own shorter timeout. */
 	@Bean
 	public RestClient commonApiSmsRestClient(ConsentProperties properties) {
 		SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();

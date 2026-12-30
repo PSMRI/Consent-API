@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -24,8 +24,8 @@ package com.iemr.consent.data.evidence;
 
 /**
  * Kind of evidence row: uploaded files, and proof details written at save. {@code PATIENT_PHOTO} is kept only so
- * rows saved before feature 004 still load; new uploads are VOICE_CLIP or SIGNED_FORM_PHOTO. {@code AUDIO_PLAYBACK} is
- * one playback of a notice recording (feature 019).
+ * rows saved before it was withdrawn still load; new uploads are VOICE_CLIP or SIGNED_FORM_PHOTO. {@code AUDIO_PLAYBACK} is
+ * one playback of a notice recording.
  */
 public enum EvidenceType {
 	VOICE_CLIP(true), PATIENT_PHOTO(true), SIGNED_FORM_PHOTO(true), WITNESS(false), WORKER_CONFIRMATION(false),
@@ -42,7 +42,7 @@ public enum EvidenceType {
 		return file;
 	}
 
-	/** {@code true} for the file types the evidence endpoint accepts now (reviewed list, feature 004). */
+	/** {@code true} for the file types the evidence endpoint accepts now (reviewed list). */
 	public boolean isUploadable() {
 		return this == VOICE_CLIP || this == SIGNED_FORM_PHOTO;
 	}

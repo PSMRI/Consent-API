@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.model.principal;
 import java.util.List;
 
 /**
- * API 11 response: the patient's consents (as API 8). {@code notWithdrawn} is kept for the response shape and is
+ * Withdrawal result: the patient's consents after it. {@code notWithdrawn} is kept for the response shape and is
  * always empty: every granted purpose can be withdrawn.
  */
 public record WithdrawalResult(List<CurrentDecisionView> current, List<ConsentEventView> history,

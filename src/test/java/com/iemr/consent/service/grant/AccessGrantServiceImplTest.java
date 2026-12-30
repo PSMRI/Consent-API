@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -174,7 +174,7 @@ class AccessGrantServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C18: a repeated request returns the original grant; another request with the key is a conflict")
+	@DisplayName("A repeated request returns the original grant; another request with the key is a conflict")
 	void repeatedRequestReplays() {
 		AccessGrant existing = PrincipalFixtures.grant("g-1", GrantStatus.PENDING, "P-REM");
 		existing.setRequestHash("hash-1");
@@ -222,7 +222,7 @@ class AccessGrantServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("H6 / T3: an approved grant is active for the requested days from approval")
+	@DisplayName("An approved grant is active for the requested days from approval")
 	void approvalActivatesForTheRequestedDays() {
 		AccessGrant grant = stored(PrincipalFixtures.grant("g-1", GrantStatus.PENDING, "P-REM"));
 
@@ -243,7 +243,7 @@ class AccessGrantServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("T9: when a guardian's consent is current, the OTP must come from the guardian's phone")
+	@DisplayName("When a guardian's consent is current, the OTP must come from the guardian's phone")
 	void approvalNeedsTheGuardiansPhoneWhileAGuardiansConsentIsCurrent() {
 		stored(PrincipalFixtures.grant("g-1", GrantStatus.PENDING, "P-REM"));
 		Consent source = PrincipalFixtures.event("c-1", TestFixtures.NOW);
@@ -283,7 +283,7 @@ class AccessGrantServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C18 / I1: a repeated approve returns the grant as it is; the key for another grant is a conflict")
+	@DisplayName("A repeated approve returns the grant as it is; the key for another grant is a conflict")
 	void repeatedApproveReplays() {
 		AccessGrant grant = stored(PrincipalFixtures.grant("g-1", GrantStatus.ACTIVE, "P-REM"));
 		when(replays.find(42L, KEY)).thenReturn(Optional.of(new Replay("hash-1", "g-1")));
@@ -298,7 +298,7 @@ class AccessGrantServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("T3: the patient can cancel a pending or active grant at any time")
+	@DisplayName("The patient can cancel a pending or active grant at any time")
 	void revokeEndsAPendingOrActiveGrant() {
 		AccessGrant active = stored(PrincipalFixtures.grant("g-1", GrantStatus.ACTIVE, "P-REM"));
 		active.setValidUntil(TestFixtures.NOW.plusSeconds(60));
@@ -328,7 +328,7 @@ class AccessGrantServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("T5 / C11: withdrawal ends the grants covering a withdrawn purpose, not others or expired ones")
+	@DisplayName("Withdrawal ends the grants covering a withdrawn purpose, not others or expired ones")
 	void withdrawalRevokesCoveringGrants() {
 		AccessGrant covering = PrincipalFixtures.grant("g-1", GrantStatus.ACTIVE, "P-REM", "P-TRT");
 		AccessGrant other = PrincipalFixtures.grant("g-2", GrantStatus.PENDING, "P-TRT");

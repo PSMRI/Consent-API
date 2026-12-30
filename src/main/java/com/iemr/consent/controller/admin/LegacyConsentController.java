@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -56,7 +56,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 /**
- * Admin legacy consent upload (A9–A10, feature 008). Called only by Common-API, which looks up the Beneficiary IDs:
+ * Admin legacy consent upload. Called only by Common-API, which looks up the Beneficiary IDs:
  * besides the user's login, every call needs {@code X-Consent-Service-Key} ({@code ServiceKeyInterceptor}). Both
  * writes need an {@code Idempotency-Key}; the uploader and importer are always the logged-in user. Problems with a
  * row are reported inside the batch, not as request errors.
@@ -80,7 +80,7 @@ public class LegacyConsentController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "A9: check the rows of a legacy consent file and store the batch (needs Idempotency-Key)")
+	@Operation(summary = "Check the rows of a legacy consent file and store the batch (needs Idempotency-Key)")
 	@PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<ApiResponse<LegacyBatchView>> check(@Valid @RequestBody LegacyCheckRequest body,
 			@CurrentUser AuthenticatedUser user, HttpServletRequest request) {
@@ -92,7 +92,7 @@ public class LegacyConsentController {
 				.body(ApiResponse.created(batch, TraceIdFilter.currentTraceId(request), clock));
 	}
 
-	@Operation(summary = "A10: import the valid rows of a checked batch, once (needs Idempotency-Key)")
+	@Operation(summary = "Import the valid rows of a checked batch, once (needs Idempotency-Key)")
 	@PostMapping("/{batchId}/import")
 	public ApiResponse<LegacyBatchView> importBatch(@PathVariable String batchId,
 			@CurrentUser AuthenticatedUser user, HttpServletRequest request) {

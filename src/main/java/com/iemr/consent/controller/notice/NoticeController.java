@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -46,7 +46,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-/** The consent dialog's notice step (front-end APIs 2 and 3; FR-001, FR-002). */
+/** The consent dialog's notice step. */
 @RestController
 @RequestMapping(value = "/consent/v1/notices", produces = MediaType.APPLICATION_JSON_VALUE)
 public class NoticeController {

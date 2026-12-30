@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 /**
- * The active notice for a context and language (front-end API 3). {@code noticeVersionId} and
+ * The active notice for a context and language. {@code noticeVersionId} and
  * {@code textHash} are sent back when saving, to prove which text was shown. Never logged.
  *
  * @param noticeVersionId notice version
@@ -42,12 +42,12 @@ import com.fasterxml.jackson.annotation.JsonInclude;
  * @param withdrawalInfo  how to withdraw
  * @param grievanceInfo   how to complain
  * @param purposes        mandatory first, then by display order; name and description in the notice language
- *                        when translated ({@code cm_purpose_translation}, feature 018), else English
- * @param declaration     patient declaration; omitted when not published (app default wording, feature 004)
+ *                        when translated ({@code cm_purpose_translation}), else English
+ * @param declaration     patient declaration; omitted when not published (app default wording)
  * @param representativeDeclaration guardian / representative wording; omitted when not published
  * @param grievance       grievance officer's contact, or {@code null}
- * @param declarationAudioUrl recorded patient declaration, or {@code null} (feature 018)
- * @param representativeDeclarationAudioUrl recorded guardian message, or {@code null} (feature 018)
+ * @param declarationAudioUrl recorded patient declaration, or {@code null}
+ * @param representativeDeclarationAudioUrl recorded guardian message, or {@code null}
  * @param textDirection   {@code LTR} or {@code RTL}, from {@code cm_language} ({@code LTR} when not in it)
  */
 public record ActiveNotice(Long noticeVersionId, String languageCode, String context, String body,

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -40,7 +40,7 @@ import com.iemr.consent.repository.consent.ConsentRepository;
 import com.iemr.consent.service.sync.SyncOrigin;
 
 /**
- * Opens the review of withdrawals that have none (feature 021): van withdrawals uploaded to central by the MMU-API
+ * Opens the review of withdrawals that have none: van withdrawals uploaded to central by the MMU-API
  * sync, which never pass through central's {@code WithdrawalWriter}. Central only; each review in its own transaction,
  * so one failure does not stop the rest.
  */

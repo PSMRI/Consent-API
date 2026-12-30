@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -44,11 +44,10 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
 /**
- * OTP challenges wrapping Common-API's consent OTP (research R1).
+ * OTP challenges wrapping Common-API's consent OTP.
  *
  * <ul>
- * <li>Send: a repeat with the same request key replays the first answer and sends no second SMS
- * (C18).</li>
+ * <li>Send: a repeat with the same request key replays the first answer and sends no second SMS.</li>
  * <li>Verify: the code expires after {@code consent.otp.ttl-seconds} ({@code OTP_EXPIRED}); after
  * {@code consent.otp.max-attempts} wrong codes the challenge is locked ({@code RATE_LIMITED})
  * without calling Common-API; a challenge is verified at most once.</li>

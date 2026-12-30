@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -45,13 +45,20 @@ public interface AuditLogRepository extends JpaRepository<AuditLogEntry, Long> {
 	Optional<AuditLogEntry> findTopByOrderByIdDesc();
 
 	/**
-	 * Central (feature 011): the last entry of central's own chain, locked. Entries uploaded by vans keep their
+	 * Central: the last entry of central's own chain, locked. Entries uploaded by vans keep their
 	 * {@code VanID} and their own chain, so they are never the predecessor of a central entry.
 	 */
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	Optional<AuditLogEntry> findTopByVanIdIsNullOrderByIdDesc();
+<<<<<<< Updated upstream
 
 	/** Integrity check (feature 023): the next page of central's own chain, oldest first. */
+=======
+<<<<<<< Updated upstream
+=======
+
+	/** Integrity check: the next page of central's own chain, oldest first. */
+>>>>>>> Stashed changes
 	List<AuditLogEntry> findByVanIdIsNullAndIdGreaterThanOrderByIdAsc(Long afterId, Pageable page);
 
 	/** Integrity check on a van: the next page of its one chain, oldest first. */
@@ -77,4 +84,8 @@ public interface AuditLogRepository extends JpaRepository<AuditLogEntry, Long> {
 
 	/** DPO export: one patient's entries, oldest first. */
 	List<AuditLogEntry> findByBeneficiaryRegIdOrderByIdAsc(Long beneficiaryRegId);
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 }

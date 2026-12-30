@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -53,7 +53,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Beneficiary portal APIs P1–P5 (feature 020), opened from the consent SMS link. No login: the beneficiary proves the
+ * Beneficiary portal, opened from the consent SMS link. No login: the beneficiary proves the
  * phone the SMS went to with an OTP, then, with the view token, reads that one consent, may withdraw its purposes and
  * may ask for erasure of their data.
  */
@@ -61,7 +61,7 @@ import jakarta.validation.constraints.Pattern;
 @RequestMapping(value = "/consent/v1/public/consents", produces = MediaType.APPLICATION_JSON_VALUE)
 public class PortalController {
 
-	/** Header carrying the token from P2. */
+	/** Header carrying the view token returned by OTP verification. */
 	public static final String VIEW_TOKEN_HEADER = "X-Consent-View-Token";
 
 	private static final String CONSENT_ID = "^[0-9A-Za-z-]{11,36}$";
@@ -86,7 +86,7 @@ public class PortalController {
 		return real != null && !real.isBlank() ? real.trim() : ClientIp.of(request);
 	}
 
-	@Operation(summary = "P1: send an OTP to the phone the consent SMS went to (same answer if it does not match)")
+	@Operation(summary = "Send an OTP to the phone the consent SMS went to (same answer if it does not match)")
 	@PostMapping(value = "/{consentId}/otp", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<PortalChallengeView> requestOtp(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@Valid @RequestBody PortalOtpRequest body, HttpServletRequest request) {
@@ -94,7 +94,7 @@ public class PortalController {
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "P2: check the OTP; returns the view token for this consent")
+	@Operation(summary = "Check the OTP; returns the view token for this consent")
 	@PostMapping(value = "/{consentId}/otp/{challengeId}/verify", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<PortalTokenView> verify(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@PathVariable @Pattern(regexp = UUID) String challengeId,
@@ -103,7 +103,7 @@ public class PortalController {
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "P3: the consent, with the view token in X-Consent-View-Token")
+	@Operation(summary = "The consent, with the view token in X-Consent-View-Token")
 	@GetMapping("/{consentId}")
 	public ApiResponse<PublicConsentView> view(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@RequestHeader(name = VIEW_TOKEN_HEADER, required = false) String viewToken,
@@ -112,7 +112,7 @@ public class PortalController {
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "P4: the beneficiary withdraws purposes of this consent (X-Consent-View-Token, Idempotency-Key)")
+	@Operation(summary = "The beneficiary withdraws purposes of this consent (X-Consent-View-Token, Idempotency-Key)")
 	@PostMapping(value = "/{consentId}/withdrawal", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<PublicConsentView> withdraw(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@RequestHeader(name = VIEW_TOKEN_HEADER, required = false) String viewToken,
@@ -122,7 +122,7 @@ public class PortalController {
 				TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "P5: the beneficiary asks for their data to be erased (X-Consent-View-Token, Idempotency-Key)")
+	@Operation(summary = "The beneficiary asks for their data to be erased (X-Consent-View-Token, Idempotency-Key)")
 	@PostMapping(value = "/{consentId}/erasure-request", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<RightsRequestView> requestErasure(@PathVariable @Pattern(regexp = CONSENT_ID) String consentId,
 			@RequestHeader(name = VIEW_TOKEN_HEADER, required = false) String viewToken,

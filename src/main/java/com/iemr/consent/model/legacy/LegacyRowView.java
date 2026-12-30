@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import java.util.List;
 import com.iemr.consent.data.legacy.LegacyRowStatus;
 
 /**
- * One row of a legacy batch as returned by A9 and A10 (feature 008): no names, remarks or internal IDs.
+ * One row of a legacy batch as returned by the check and the import: no names, remarks or internal IDs.
  *
  * @param beneficiaryId the 12-digit Beneficiary ID as it was in the file
  * @param reasons       why the row is {@code ERROR} or {@code SKIPPED}; empty otherwise

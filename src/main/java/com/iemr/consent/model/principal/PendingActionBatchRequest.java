@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 /**
- * The patients of one MMU search page (API 15, feature 007). At most 100 different ids; duplicates are answered
+ * The patients of one MMU search page. At most 100 different ids; duplicates are answered
  * once. The limit is checked by the controller after removing duplicates.
  */
 public record PendingActionBatchRequest(@NotEmpty List<@NotNull @Positive Long> beneficiaryRegIds) {

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.iemr.consent.model.consent.PurposeResult;
 import com.iemr.consent.model.consent.SaveConsentResult;
 
 /**
- * Rebuilds a save's original answer from its stored rows, for a replay (C18, research R4): the
+ * Rebuilds a save's original answer from its stored rows, for a replay: the
  * status comes from the stored {@code decision}, never from the row's current status, so a later
  * change cannot alter the replayed answer.
  */

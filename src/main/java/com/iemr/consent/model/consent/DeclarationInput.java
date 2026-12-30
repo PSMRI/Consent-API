@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * The declaration exactly as shown when the patient (or a guardian / representative) accepted (feature 004).
+ * The declaration exactly as shown when the patient (or a guardian / representative) accepted.
  *
  * @param text            declaration text
  * @param languageCode    language it was shown in; must be the consent's

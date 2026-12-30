@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import com.iemr.consent.service.notice.PublishedNotice;
  *
  * @param notice      the published notice and language shown
  * @param evidence    all evidence files the save links (request and guardian)
- * @param declaration the declaration to store, or {@code null} for a decline (feature 004)
+ * @param declaration the declaration to store, or {@code null} for a decline
  */
 public record ValidatedConsent(PublishedNotice notice, List<ConsentEvidence> evidence,
 		DeclarationCheck declaration, List<CheckedPlayback> playbacks) {

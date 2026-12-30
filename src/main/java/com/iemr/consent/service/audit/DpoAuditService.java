@@ -1,5 +1,9 @@
 /*
+<<<<<<< Updated upstream
  * AMRIT – Accessible Medical Records via Integrated Technology
+=======
+ * AMRIT – Accessible Medical Records via Integrated Technologies
+>>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +31,11 @@ import com.iemr.consent.model.audit.DpoExport;
 import com.iemr.consent.model.audit.ExportReason;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
+<<<<<<< Updated upstream
 /** The DPO's tools for audits and regulator requests (feature 023). */
+=======
+/** The DPO's tools for audits and regulator requests. */
+>>>>>>> Stashed changes
 public interface DpoAuditService {
 
 	/** Checks every audit-log chain on this server. */

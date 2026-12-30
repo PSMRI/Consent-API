@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ public interface PrincipalChange {
 
 	String serviceLine();
 
-	/** @return the device capture time (FLW mobile sync, feature 012); {@code null} means now */
+	/** @return the device capture time (FLW mobile sync); {@code null} means now */
 	Instant capturedAt();
 
 	/** @return the withdrawal reason code; only a withdrawal has one */

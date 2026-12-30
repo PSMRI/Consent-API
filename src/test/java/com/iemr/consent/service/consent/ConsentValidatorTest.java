@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -133,7 +133,7 @@ class ConsentValidatorTest {
 	}
 
 	@Test
-	@DisplayName("FR-012a: a project notice is only valid for its own project; a central notice for any")
+	@DisplayName("A project notice is only valid for its own project; a central notice for any")
 	void projectNoticeOnlyForItsProject() {
 		PublishedNotice central = ConsentFixtures.publishedNotice();
 		PublishedNotice project = ConsentFixtures.publishedNotice();
@@ -220,7 +220,7 @@ class ConsentValidatorTest {
 	}
 
 	@Test
-	@DisplayName("US3 (004): mode VOICE_CLIP is no longer supported")
+	@DisplayName("Mode VOICE_CLIP is no longer supported")
 	void voiceClipModeIsRefused() {
 		assertThatThrownBy(() -> validator.validate(ConsentFixtures.request().mode(ConsentMode.VOICE_CLIP).build(),
 				ConsentFixtures.WORKER)).isInstanceOf(ConsentApiException.class).extracting("details")
@@ -228,7 +228,7 @@ class ConsentValidatorTest {
 	}
 
 	@Test
-	@DisplayName("Feature 008: mode PAPER is for legacy records only; a save refuses it like VOICE_CLIP")
+	@DisplayName("Mode PAPER is for legacy records only; a save refuses it like VOICE_CLIP")
 	void paperModeIsRefused() {
 		assertThatThrownBy(() -> validator.validate(ConsentFixtures.request().mode(ConsentMode.PAPER).build(),
 				ConsentFixtures.WORKER)).isInstanceOf(ConsentApiException.class).extracting("details")
@@ -237,7 +237,7 @@ class ConsentValidatorTest {
 
 	@ParameterizedTest
 	@EnumSource(value = ConsentMode.class, names = { "SELF_READ", "WITNESSED" })
-	@DisplayName("US3 (004): more than one recording is refused in every mode, even on a decline")
+	@DisplayName("More than one recording is refused in every mode, even on a decline")
 	void atMostOneRecordingInAnyMode(ConsentMode mode) {
 		ConsentEvidence clip = new ConsentEvidence();
 		clip.setType(EvidenceType.VOICE_CLIP);
@@ -253,7 +253,7 @@ class ConsentValidatorTest {
 	}
 
 	@Test
-	@DisplayName("C6 / M3: WITNESSED by the patient is a witness to the patient's own consent")
+	@DisplayName("WITNESSED by the patient is a witness to the patient's own consent")
 	void witnessedBySelf() {
 		SaveConsentRequest request = ConsentFixtures.request().mode(ConsentMode.WITNESSED)
 				.proof(new Proof(null, "Gita Bai", "Neighbour", null)).build();
@@ -265,7 +265,7 @@ class ConsentValidatorTest {
 	}
 
 	@Test
-	@DisplayName("C6: WITNESSED by a guardian runs every guardian rule and needs the REPRESENTATIVE wording")
+	@DisplayName("WITNESSED by a guardian runs every guardian rule and needs the REPRESENTATIVE wording")
 	void witnessedByGuardian() {
 		SaveConsentRequest request = ConsentFixtures.request().mode(ConsentMode.WITNESSED)
 				.proof(new Proof(null, "Gita Bai", "Neighbour", null))
@@ -282,7 +282,7 @@ class ConsentValidatorTest {
 	}
 
 	@Test
-	@DisplayName("C6: WITNESSED by a guardian without guardian details is refused by the guardian rule")
+	@DisplayName("WITNESSED by a guardian without guardian details is refused by the guardian rule")
 	void witnessedByGuardianWithoutDetails() {
 		SaveConsentRequest request = ConsentFixtures.request().mode(ConsentMode.WITNESSED)
 				.guardian(ConsentFixtures.guardianOtp(null)).build();

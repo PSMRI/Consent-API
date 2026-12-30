@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,7 +36,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * First filter: gives every request a new trace id (FR-012, research R5).
+ * First filter: gives every request a new trace id.
  *
  * <p>The id is a random 16-hex-character value, set as the {@code X-Trace-Id} response header
  * <em>before</em> the chain runs (so refusals carry it too), as a request attribute and as

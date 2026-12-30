@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import jakarta.servlet.http.HttpServletRequest;
 /**
  * Replaces Spring Boot's {@code BasicErrorController} so that container-level errors, including
  * exceptions that escape a filter (which {@link GlobalExceptionHandler} never sees), still return
- * the standard body (FR-006).
+ * the standard body.
  *
  * <p>It needs no login check: the filters are registered for {@code REQUEST} dispatch only, so
  * the container's forward to {@code /error} is not filtered, and {@code /error} is not a public

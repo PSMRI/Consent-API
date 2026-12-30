@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -47,7 +47,7 @@ import com.iemr.consent.support.LogCapture;
 import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
-/** Handing the consent SMS to Common-API's /sms/sendSMS (feature 004, R5). */
+/** Handing the consent SMS to Common-API's /sms/sendSMS. */
 class CommonApiSmsClientTest {
 
 	private static final String PHONE = "9876543210";
@@ -75,8 +75,18 @@ class CommonApiSmsClientTest {
 	}
 
 	@Test
+<<<<<<< Updated upstream
 	@DisplayName("C1: one consent SMS to the given number, with the caller's login forwarded")
 	void sendsOneConsentSms() {
+=======
+<<<<<<< Updated upstream
+	@DisplayName("C1: one free-text SMS to the given number, with the caller's login forwarded")
+	void sendsOneFreeTextSms() {
+=======
+	@DisplayName("One consent SMS to the given number, with the caller's login forwarded")
+	void sendsOneConsentSms() {
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 		server.expect(requestTo("http://common/sms/sendSMS")).andExpect(method(HttpMethod.POST))
 				.andExpect(header("JwtToken", "jwt.value")).andExpect(header("Authorization", "session-key"))
 				.andExpect(content().json("[{\"consentID\":\"c-1\",\"grievanceEmail\":\"" + EMAIL + "\",\"alternateNo\":\"9876543210\","
@@ -90,7 +100,7 @@ class CommonApiSmsClientTest {
 	}
 
 	@Test
-	@DisplayName("C1: refusal, server error, empty answer or time-out all mean not queued")
+	@DisplayName("Refusal, server error, empty answer or time-out all mean not queued")
 	void failuresMeanNotQueued() {
 		server.expect(requestTo("http://common/sms/sendSMS"))
 				.andRespond(withSuccess(legacy(5000), MediaType.APPLICATION_JSON));

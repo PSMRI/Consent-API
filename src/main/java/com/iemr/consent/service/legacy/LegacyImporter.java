@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -66,7 +66,7 @@ import com.iemr.consent.utils.crypto.FieldEncryptor;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
- * Turns the valid rows of a claimed legacy batch into LEGACY consent events (A10, feature 008, research R5 step 3),
+ * Turns the valid rows of a claimed legacy batch into LEGACY consent events,
  * inside the caller's transaction. Rows are taken by consent date, so a patient's newest legacy consent ends up
  * current. A row is skipped when the patient already has a consent taken in the app or a newer legacy one
  * ({@code NEWER_CONSENT_EXISTS}), when the same patient and date were imported meanwhile ({@code ALREADY_IMPORTED}),

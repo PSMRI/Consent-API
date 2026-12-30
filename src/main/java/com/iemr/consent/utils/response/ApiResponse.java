@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -34,7 +34,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import lombok.Getter;
 
 /**
- * The single body shape of every Consent-API response (constitution API Response Standard).
+ * The single body shape of every Consent-API response.
  *
  * <p>Extends Common-API's {@code utils/response/ApiResponse} ({@code success},
  * {@code statusCode}, {@code message}, {@code data}) with {@code error}, {@code timestamp} and

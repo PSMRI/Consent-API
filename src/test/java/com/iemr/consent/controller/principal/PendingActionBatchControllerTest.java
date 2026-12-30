@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -56,7 +56,7 @@ import com.iemr.consent.utils.exception.ErrorResponseWriter;
 import com.iemr.consent.utils.exception.GlobalExceptionHandler;
 import com.iemr.consent.utils.http.TraceIdFilter;
 
-/** API 15 (feature 007): contract pending-actions-batch.openapi.yaml. */
+/** The pending-actions batch endpoint. */
 class PendingActionBatchControllerTest {
 
 	private static final String PATH = "/consent/v1/principals/pending-actions/batch";

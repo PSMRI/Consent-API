@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -46,7 +46,7 @@ import com.iemr.consent.repository.notice.NoticeRepository;
 import com.iemr.consent.repository.notice.NoticeTranslationRepository;
 
 /**
- * Builds the Admin "Consent message" entries of a project (A6, feature 006, data-model "Message entry"): per context,
+ * Builds the Admin "Consent message" entries of a project: per context,
  * one entry per language of the published version plus English when there is a draft, or one empty English entry.
  * Only the project's own notices are used, never the central notice; retired versions are not listed.
  */
@@ -111,7 +111,7 @@ public class NoticeEntryMapper {
 		return new ArrayList<>(byLanguage.values());
 	}
 
-	/** The purposes a version covers, in display order (feature 013). */
+	/** The purposes a version covers, in display order. */
 	private List<String> purposeCodes(Notice n) {
 		return purposes.findByNoticeVersionIdAndDeletedFalseOrderByDisplayRankAsc(n.getNoticeVersionId()).stream()
 				.map(NoticePurpose::getPurposeCode).toList();

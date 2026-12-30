@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -74,7 +74,7 @@ public class Notice extends AuditColumns {
 	@Column(name = "PublishedAt")
 	private Instant publishedAt;
 
-	/** {@code null} = central notice; otherwise the project that published it (feature 004). */
+	/** {@code null} = central notice; otherwise the project that published it. */
 	@Column(name = "ProjectID")
 	private Integer projectId;
 

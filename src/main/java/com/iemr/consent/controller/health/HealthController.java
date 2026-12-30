@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -40,7 +40,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * Public health check (FR-017), as Common-API's {@code controller/health/HealthController}:
+ * Public health check, as Common-API's {@code controller/health/HealthController}:
  * 200 when the database and cache are up, 503 {@code DEPENDENCY_UNAVAILABLE} naming the failed
  * component(s) otherwise. No connection details are returned.
  */

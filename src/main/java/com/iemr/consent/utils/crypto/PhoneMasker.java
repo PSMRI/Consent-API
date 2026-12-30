@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.utils.crypto;
 
-/** Masks a phone number for display: {@code 9876543210} → {@code ******3210} (constitution IX). */
+/** Masks a phone number for display: {@code 9876543210} → {@code ******3210}. */
 public final class PhoneMasker {
 
 	private static final int VISIBLE = 4;

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -61,9 +61,9 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /**
- * A patient's consents in the preference centre (front-end APIs 8 – 11). Writes need an
+ * A patient's consents in the preference centre. Writes need an
  * {@code Idempotency-Key}; the request hash covers the patient id as well as the body, so a key cannot
- * replay another patient's result (research R2).
+ * replay another patient's result.
  */
 @RestController
 @RequestMapping(value = "/consent/v1/principals/{benRegId}", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -85,14 +85,14 @@ public class PrincipalConsentController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "Patient's current consents and history (front-end API 8)")
+	@Operation(summary = "Patient's current consents and history")
 	@GetMapping("/consents")
 	public ApiResponse<PatientConsents> consents(@PathVariable @Positive Long benRegId,
 			HttpServletRequest request) {
 		return ApiResponse.ok(consentService.consents(benRegId), TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "Consent actions still needed for a patient (front-end API 9)")
+	@Operation(summary = "Consent actions still needed for a patient")
 	@GetMapping("/pending-actions")
 	public ApiResponse<List<PendingAction>> pendingActions(@PathVariable @Positive Long benRegId,
 			@RequestParam(defaultValue = "REGISTRATION") NoticeContext context,
@@ -105,7 +105,7 @@ public class PrincipalConsentController {
 		return ApiResponse.ok(actions, TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "Change purposes to GRANT (with OTP) or DENY (front-end API 10; needs Idempotency-Key)")
+	@Operation(summary = "Change purposes to GRANT (with OTP) or DENY (needs Idempotency-Key)")
 	@PostMapping(value = "/preferences", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<PatientConsents> changePreference(@PathVariable @Positive Long benRegId,
 			@Valid @RequestBody PreferenceRequest body, @CurrentUser AuthenticatedUser user,
@@ -117,7 +117,7 @@ public class PrincipalConsentController {
 		return ApiResponse.ok(result, TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "Withdraw purposes or ALL (front-end API 11; needs Idempotency-Key)")
+	@Operation(summary = "Withdraw purposes or ALL (needs Idempotency-Key)")
 	@PostMapping(value = "/withdrawals", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<WithdrawalResult> withdraw(@PathVariable @Positive Long benRegId,
 			@Valid @RequestBody WithdrawalRequest body, @CurrentUser AuthenticatedUser user,

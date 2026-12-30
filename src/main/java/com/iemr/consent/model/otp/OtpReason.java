@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.model.otp;
 
-/** Why an OTP is sent (front-end API 4). */
+/** Why an OTP is sent. */
 public enum OtpReason {
 	CONSENT, GUARDIAN, ACCESS_GRANT
 }

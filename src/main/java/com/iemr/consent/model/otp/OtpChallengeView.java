@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.model.otp;
 import java.time.Instant;
 
 /**
- * A sent OTP challenge (front-end API 4).
+ * A sent OTP challenge.
  *
  * @param challengeId used to verify
  * @param maskedPhone e.g. {@code ******3210}

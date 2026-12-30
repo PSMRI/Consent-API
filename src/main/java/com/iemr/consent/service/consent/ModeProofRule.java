@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import com.iemr.consent.data.evidence.ConsentEvidence;
 import com.iemr.consent.model.consent.SaveConsentRequest;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** Checks the proof a consent mode requires before a GRANT is saved (FR-010). One bean per mode. */
+/** Checks the proof a consent mode requires before a GRANT is saved. One bean per mode. */
 public interface ModeProofRule {
 
 	ConsentMode mode();

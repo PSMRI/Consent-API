@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.iemr.consent.utils.http.TraceIdFilter;
 class VersionControllerTest {
 
 	@Test
-	@DisplayName("US3-4: version without login returns build information")
+	@DisplayName("Version without login returns build information")
 	void returnsBuildInfo() throws Exception {
 		VersionService service = mock(VersionService.class);
 		when(service.getBuildInfo()).thenReturn(new BuildInfo("0.1.0", "t", "main", "abc1234"));

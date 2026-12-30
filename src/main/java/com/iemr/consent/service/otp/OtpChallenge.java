@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import java.time.Instant;
 import com.iemr.consent.model.otp.OtpReason;
 
 /**
- * An OTP challenge held in Redis (data-model.md). The phone is kept only encrypted, as a SHA-256
+ * An OTP challenge held in Redis. The phone is kept only encrypted, as a SHA-256
  * hash and masked; the OTP itself is never stored.
  *
  * @param challengeId id

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -93,7 +93,7 @@ class AuditLogServiceImplTest {
 		entry.setModifiedBy("ignored");
 
 		assertThat(AuditLogServiceImpl.entryHash("0".repeat(64), entry))
-				.as("golden value from before feature 009; the standard columns are not hashed")
+				.as("golden value from before the standard columns were added; they are not hashed")
 				.isEqualTo("bd84464a852bac9cb6e4f6bd239e125d4799337206246b83c384340c23d53081");
 	}
 

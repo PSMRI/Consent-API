@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,9 +36,9 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Positive;
 
 /**
- * Consent-API's own settings, prefix {@code consent} (research R2–R11 of features 001 and 002).
+ * Consent-API's own settings, prefix {@code consent}.
  *
- * <p>Values marked TODO-DPO are placeholders until the DPO signs them off (constitution X):
+ * <p>Values marked TODO-DPO are placeholders until the DPO signs them off:
  * evidence size and voice-clip length, capture-time skew, OTP retention and wrong-code limit.
  * {@code evidence.storageDir}, {@code commonApi.baseUrl} and {@code encryption.key} have no
  * default; start-up fails, naming the key, when they are missing.</p>
@@ -70,7 +70,7 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 	}
 
 	/**
-	 * Proof files (TODO-DPO limits; reviewed list of 3 Nov 2026, feature 004).
+	 * Proof files (TODO-DPO limits).
 	 *
 	 * @param storageDir             directory of the encrypted evidence store
 	 * @param maxBytes               largest accepted upload request (size filter and multipart ceiling)
@@ -128,7 +128,7 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 	}
 
 	/**
-	 * Doctor access grants (feature 003).
+	 * Doctor access grants.
 	 *
 	 * @param maxDays     longest access a doctor may request, in days (TODO-LEGAL)
 	 * @param replayHours how long an approve or revoke request key is remembered for replay
@@ -138,7 +138,15 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 	}
 
 	/**
+<<<<<<< Updated upstream
 	 * Consent SMS through Common-API (feature 004); its text is the project's SMS template in Common-API.
+=======
+<<<<<<< Updated upstream
+	 * Consent SMS through Common-API (feature 004).
+=======
+	 * Consent SMS through Common-API; its text is the project's SMS template in Common-API.
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 	 *
 	 * @param timeoutMs connect and read timeout of the SMS call; when reached the status is FAILED (TODO-DPO)
 	 */
@@ -146,7 +154,7 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 	}
 
 	/**
-	 * Admin notice endpoints (feature 006, research R3).
+	 * Admin notice endpoints.
 	 *
 	 * @param serviceKey shared secret Common-API sends as {@code X-Consent-Service-Key}; blank disables
 	 *                   {@code /consent/v1/admin/**}. Set from the environment only; never logged.
@@ -161,7 +169,7 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 	}
 
 	/**
-	 * Legacy consent upload (feature 008, research R9).
+	 * Legacy consent upload.
 	 *
 	 * @param batchExpiryDays a checked file can be imported for this many days
 	 */
