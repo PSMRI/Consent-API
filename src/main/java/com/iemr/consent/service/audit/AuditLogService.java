@@ -107,22 +107,12 @@ public interface AuditLogService {
 	String RIGHTS_REQUEST_COMPLETED = "RIGHTS_REQUEST_COMPLETED";
 
 	/**
-<<<<<<< Updated upstream
-	 * Audit action for a DPO export of one patient's records (feature 023). Summary
-=======
-<<<<<<< Updated upstream
-=======
 	 * Audit action for a DPO export of one patient's records. Summary
->>>>>>> Stashed changes
 	 * {@code reason:<reason>;consents:<n>;proofs:<n>;entries:<n>;intact:<bool>}, status EXPORTED; no personal data.
 	 */
 	String DPO_EXPORTED = "DPO_EXPORTED";
 
 	/**
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 	 * @param purposeSummary purpose codes with statuses, e.g. {@code P-REG:GRANTED,P-REM:DENIED}; no
 	 *                       personal values
 	 */

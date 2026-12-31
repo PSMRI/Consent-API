@@ -75,18 +75,8 @@ class CommonApiSmsClientTest {
 	}
 
 	@Test
-<<<<<<< Updated upstream
-	@DisplayName("C1: one consent SMS to the given number, with the caller's login forwarded")
-	void sendsOneConsentSms() {
-=======
-<<<<<<< Updated upstream
-	@DisplayName("C1: one free-text SMS to the given number, with the caller's login forwarded")
-	void sendsOneFreeTextSms() {
-=======
 	@DisplayName("One consent SMS to the given number, with the caller's login forwarded")
 	void sendsOneConsentSms() {
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 		server.expect(requestTo("http://common/sms/sendSMS")).andExpect(method(HttpMethod.POST))
 				.andExpect(header("JwtToken", "jwt.value")).andExpect(header("Authorization", "session-key"))
 				.andExpect(content().json("[{\"consentID\":\"c-1\",\"grievanceEmail\":\"" + EMAIL + "\",\"alternateNo\":\"9876543210\","

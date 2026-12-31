@@ -1,9 +1,5 @@
 /*
-<<<<<<< Updated upstream
- * AMRIT – Accessible Medical Records via Integrated Technology
-=======
  * AMRIT – Accessible Medical Records via Integrated Technologies
->>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -45,11 +41,7 @@ import com.iemr.consent.service.principal.PrincipalConsentService;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
 /**
-<<<<<<< Updated upstream
- * Feature 023. The export reads the patient's consents the same way as API 8, the proof rows of those consent events
-=======
  * The export reads the patient's consents the same way as the consents view, the proof rows of those consent events
->>>>>>> Stashed changes
  * (no files, no witness names) and every audit entry about the patient, checks those entries and records the export
  * and its reason as {@code DPO_EXPORTED}, in one transaction.
  */

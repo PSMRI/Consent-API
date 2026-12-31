@@ -1,9 +1,5 @@
 /*
-<<<<<<< Updated upstream
- * AMRIT – Accessible Medical Records via Integrated Technology
-=======
  * AMRIT – Accessible Medical Records via Integrated Technologies
->>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -34,11 +30,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 /**
-<<<<<<< Updated upstream
- * The answer for one data-access log entry (feature 022). The app may delete the entry from the device when the status
-=======
  * The answer for one data-access log entry. The app may delete the entry from the device when the status
->>>>>>> Stashed changes
  * is ACCEPTED or DUPLICATE.
  *
  * @param clientEventId    as sent

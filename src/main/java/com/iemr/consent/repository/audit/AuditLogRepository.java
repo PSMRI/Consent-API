@@ -50,15 +50,8 @@ public interface AuditLogRepository extends JpaRepository<AuditLogEntry, Long> {
 	 */
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	Optional<AuditLogEntry> findTopByVanIdIsNullOrderByIdDesc();
-<<<<<<< Updated upstream
-
-	/** Integrity check (feature 023): the next page of central's own chain, oldest first. */
-=======
-<<<<<<< Updated upstream
-=======
 
 	/** Integrity check: the next page of central's own chain, oldest first. */
->>>>>>> Stashed changes
 	List<AuditLogEntry> findByVanIdIsNullAndIdGreaterThanOrderByIdAsc(Long afterId, Pageable page);
 
 	/** Integrity check on a van: the next page of its one chain, oldest first. */
@@ -84,8 +77,4 @@ public interface AuditLogRepository extends JpaRepository<AuditLogEntry, Long> {
 
 	/** DPO export: one patient's entries, oldest first. */
 	List<AuditLogEntry> findByBeneficiaryRegIdOrderByIdAsc(Long beneficiaryRegId);
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 }
