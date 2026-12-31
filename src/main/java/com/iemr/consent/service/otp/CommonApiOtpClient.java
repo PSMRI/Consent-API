@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.iemr.consent.utils.http.ForwardedAuth;
 
 /**
  * Common-API's consent OTP ({@code /beneficiaryConsent/sendConsent}, {@code /validateConsent}),
- * which has the consent SMS template and the per-number rate limit (research R1, constitution IX).
+ * which has the consent SMS template and the per-number rate limit.
  *
  * <p>Common-API answers with its legacy body ({@code statusCode} inside HTTP 200). A wrong code
  * is HTTP 200 with a non-200 {@code statusCode}; an HTTP or network error is
@@ -83,7 +83,7 @@ public class CommonApiOtpClient {
 	}
 
 	/**
-	 * Sends the OTP SMS for the beneficiary portal (feature 020): no staff login to forward, so Consent-API
+	 * Sends the OTP SMS for the beneficiary portal: no staff login to forward, so Consent-API
 	 * identifies itself with the shared service key instead.
 	 */
 	public void sendAsService(String phone) {
@@ -106,7 +106,7 @@ public class CommonApiOtpClient {
 		return call(VALIDATE_PATH, Map.of("mobNo", phone, "otp", Integer.parseInt(otp)), auth::applyTo) == OK;
 	}
 
-	/** Checks a portal OTP with the shared service key (feature 020). */
+	/** Checks a portal OTP with the shared service key. */
 	public boolean validateAsService(String phone, String otp) {
 		return call(VALIDATE_PATH, Map.of("mobNo", phone, "otp", Integer.parseInt(otp)),
 				this::applyServiceKey) == OK;

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,14 +28,14 @@ import org.springframework.stereotype.Component;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * The single list of paths reachable without login (FR-003): {@code /health},
+ * The single list of paths reachable without login: {@code /health},
  * {@code /version}, and the API docs only when {@code springdoc.api-docs.enabled=true}.
- * Everything else, including unknown paths and {@code /error}, needs a login (research R12).
+ * Everything else, including unknown paths and {@code /error}, needs a login.
  */
 @Component
 public class PublicPaths {
 
-	/** The beneficiary portal (feature 020): checked by phone OTP and a view token instead of a login. */
+	/** The beneficiary portal: checked by phone OTP and a view token instead of a login. */
 	public static final String PORTAL_PREFIX = "/consent/v1/public/";
 
 	private final boolean docsEnabled;

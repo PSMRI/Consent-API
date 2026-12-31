@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.model.notice.admin;
 import jakarta.validation.constraints.Size;
 
 /**
- * The grievance officer's official contact as Admin enters it (feature 006). Sizes follow the V35 columns.
+ * The grievance officer's official contact as Admin enters it. Sizes follow the V35 columns.
  *
  * @param officerName officer's name
  * @param phone       office phone

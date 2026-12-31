@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,8 +23,8 @@
 package com.iemr.consent.model.portal;
 
 /**
- * A verified beneficiary's view token (portal API P2, feature 020): send it as {@code X-Consent-View-Token} to read
- * the consent (API P3). Opens only that consent. Never logged.
+ * A verified beneficiary's view token: send it as {@code X-Consent-View-Token} to read
+ * the consent. Opens only that consent. Never logged.
  *
  * @param viewToken        random, URL-safe
  * @param expiresInSeconds how long it is valid

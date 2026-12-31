@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.iemr.consent.config.RightsProperties;
 
 /**
- * Redis cache of a patient's current decisions for the consent check (API 25), key
+ * Redis cache of a patient's current decisions for the consent check, key
  * {@code consent:check:<benRegId>}. Any change to a patient's decisions clears it after the commit
  * ({@link ConsentCheckEviction}), so the next check is current; expiry is worked out at check time. Redis failures
  * never fail a check: the decisions are read from the database.

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,11 +23,11 @@
 package com.iemr.consent.model.notice.admin;
 
 /**
- * Publishing options (A8, feature 006).
+ * Publishing options.
  *
- * @param requireReconsent {@code true} publishes a material version, so earlier consents need re-consent (C14);
- *                         {@code null} = {@code false}. Every language saved for the draft is published as saved
- *                         (feature 018); there is no machine translation, and an old client's {@code translateTo}
+ * @param requireReconsent {@code true} publishes a material version, so earlier consents need re-consent;
+ *                         {@code null} = {@code false}. Every language saved for the draft is published as saved;
+ * there is no machine translation, and an old client's {@code translateTo}
  *                         is ignored.
  */
 public record PublishRequest(Boolean requireReconsent) {

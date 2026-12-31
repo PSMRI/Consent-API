@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import com.iemr.consent.data.evidence.ConsentEvidence;
 import com.iemr.consent.data.evidence.EvidenceType;
 
 /**
- * Length of the optional recording of the patient's agreement (feature 004, clarification Q1): no recording is
+ * Length of the optional recording of the patient's agreement: no recording is
  * fine; when one is linked it must be at most 60 s for SELF_READ and 120 s for READ_ALOUD (TODO-DPO settings). The
  * "at most one recording" check is in {@link ConsentValidator} for every mode.
  */

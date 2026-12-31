@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,7 +23,7 @@
 package com.iemr.consent.model.notice;
 
 /**
- * A purpose as shown in the notice (front-end API 3).
+ * A purpose as shown in the notice.
  *
  * @param purposeCode    e.g. {@code P-REM}
  * @param name           display name

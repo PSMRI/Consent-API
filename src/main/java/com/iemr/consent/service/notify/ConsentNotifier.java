@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,15 +23,11 @@
 package com.iemr.consent.service.notify;
 
 import java.time.Clock;
-import java.util.Objects;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import com.iemr.consent.config.ConsentProperties;
 import com.iemr.consent.data.notice.Notice;
 import com.iemr.consent.data.notify.ConsentNotification;
 import com.iemr.consent.data.notify.NotificationStatus;
@@ -45,7 +41,7 @@ import com.iemr.consent.utils.crypto.PhoneMasker;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
 /**
- * The SMS sent after a consent save (feature 004, FR-015 to FR-018, research R6). The row is inserted as FAILED inside
+ * The SMS sent after a consent save. The row is inserted as FAILED inside
  * the save transaction ({@link #record}); after commit {@link #send} hands the SMS to Common-API and marks it QUEUED on
  * success. A replay reads the stored row ({@link #stored}) and never sends again. The phone is stored encrypted only;
  * the masked form is derived on read. Nothing here ever fails the save.
@@ -63,15 +59,12 @@ public class ConsentNotifier {
 
 	private final Clock clock;
 
-	private final String template;
-
 	public ConsentNotifier(ConsentNotificationRepository repository, CommonApiSmsClient smsClient,
-			FieldEncryptor encryptor, Clock clock, ConsentProperties properties) {
+			FieldEncryptor encryptor, Clock clock) {
 		this.repository = repository;
 		this.smsClient = smsClient;
 		this.encryptor = encryptor;
 		this.clock = clock;
-		this.template = properties.sms().template();
 	}
 
 	/** Inside the save transaction: stores the requested SMS as FAILED (nothing handed over yet). */
@@ -97,9 +90,8 @@ public class ConsentNotifier {
 		}
 		NotificationStatus status = NotificationStatus.FAILED;
 		try {
-			String text = text(consentId, notice);
-			boolean queued = smsClient.send(text, notify.phone(), request.beneficiaryRegId(),
-					request.providerServiceMapId(), user.auditName(), auth);
+			boolean queued = smsClient.send(consentId, notice.getGrievanceEmail(), notify.phone(),
+					request.beneficiaryRegId(), request.providerServiceMapId(), user.auditName(), auth);
 			status = queued ? NotificationStatus.QUEUED : NotificationStatus.FAILED;
 			update(consentId, status, user);
 		} catch (RuntimeException e) {
@@ -127,12 +119,5 @@ public class ConsentNotifier {
 			row.setModifiedBy(user.auditName());
 			repository.save(row);
 		});
-	}
-
-	/** The template with the Consent ID and the grievance officer's name and phone (or nothing). */
-	String text(String consentId, Notice notice) {
-		String grievance = Stream.of(notice.getGrievanceOfficerName(), notice.getGrievancePhone())
-				.filter(Objects::nonNull).collect(Collectors.joining(" "));
-		return template.replace("{consentId}", consentId).replace("{grievance}", grievance);
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -24,7 +24,7 @@ package com.iemr.consent.model.portal;
 
 import jakarta.validation.constraints.Size;
 
-/** P5 body: the beneficiary asks for their data to be erased; {@code remarks} optional, stored encrypted. */
+/** Portal erasure request: the beneficiary asks for their data to be erased; {@code remarks} optional, stored encrypted. */
 public record PortalErasureRequest(@Size(max = 500) String remarks) {
 
 	@Override

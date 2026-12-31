@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -42,7 +42,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Builds every error response, so filters, {@link GlobalExceptionHandler} and
- * {@link ConsentErrorController} all produce the same standard body (FR-006).
+ * {@link ConsentErrorController} all produce the same standard body.
  *
  * <p>Filters run before Spring MVC and cannot reach {@code @RestControllerAdvice}; they call
  * {@link #write}. It serialises with the application's {@link ObjectMapper} and never uses

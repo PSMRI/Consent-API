@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,7 +35,7 @@ import com.iemr.consent.repository.evidence.ConsentEvidenceRepository;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
 /**
- * Writes one {@code AUDIO_PLAYBACK} proof row per checked playback (feature 019, FR-004), in the consent's
+ * Writes one {@code AUDIO_PLAYBACK} proof row per checked playback, in the consent's
  * transaction: which recording, when it started and ended, the seconds played ({@code DurationSec}), whether it
  * played to the end, and the recording's SHA-256.
  */

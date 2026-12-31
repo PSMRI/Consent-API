@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,10 +30,10 @@ import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
- * The {@code TextHash} of a notice translation. Version 2 (feature 018, the one every new row gets): SHA-256 of the
+ * The {@code TextHash} of a notice translation. Version 2 (the one every new row gets): SHA-256 of the
  * six text sections, the patient declaration and the guardian message, joined with a newline, skipping empty (null)
- * sections, like MySQL {@code SHA2(CONCAT_WS('\n', ...), 256)}. Version 1 (feature 006, research R10) covered only
- * the six sections; rows hashed that way keep their stored hash, since consents point at it. API 7 compares the
+ * sections, like MySQL {@code SHA2(CONCAT_WS('\n', ...), 256)}. Version 1 covered only
+ * the six sections; rows hashed that way keep their stored hash, since consents point at it. A consent save compares the
  * client's hash with the stored one.
  */
 public final class NoticeTextHash {

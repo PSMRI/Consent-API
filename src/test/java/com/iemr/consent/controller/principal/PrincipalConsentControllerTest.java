@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -108,7 +108,7 @@ class PrincipalConsentControllerTest {
 	}
 
 	@Test
-	@DisplayName("API 8: the consents view in the contract shape")
+	@DisplayName("The consents view in its response shape")
 	void consentsAre200() throws Exception {
 		when(consents.consents(1001L)).thenReturn(result);
 		mvc.perform(get(BASE + "1001/consents")).andExpect(status().isOk()).andExpect(jsonPath("$.statusCode").value(200))
@@ -129,7 +129,7 @@ class PrincipalConsentControllerTest {
 	}
 
 	@Test
-	@DisplayName("H4: pending actions default to the registration notice; REVISIT is passed through")
+	@DisplayName("Pending actions default to the registration notice; REVISIT is passed through")
 	void pendingActions() throws Exception {
 		when(pending.pending(1001L, NoticeContext.REGISTRATION, null, null))
 				.thenReturn(List.of(new PendingAction(PendingReason.CONSENT_MISSING, List.of("P-REG"), null)));
@@ -142,7 +142,7 @@ class PrincipalConsentControllerTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010: the caller's project is passed through")
+	@DisplayName("The caller's project is passed through")
 	void pendingActionsPassTheProject() throws Exception {
 		mvc.perform(get(BASE + "1001/pending-actions").param("projectId", "3").param("serviceLine", "TM"))
 				.andExpect(status().isOk());
@@ -150,7 +150,7 @@ class PrincipalConsentControllerTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010, FR-008: a project ID that is not positive is refused")
+	@DisplayName("A project ID that is not positive is refused")
 	void pendingActionsRefuseANonPositiveProject() throws Exception {
 		mvc.perform(get(BASE + "1001/pending-actions").param("projectId", "0")).andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.error.code").value("VALIDATION_FAILED"))
@@ -159,7 +159,7 @@ class PrincipalConsentControllerTest {
 	}
 
 	@Test
-	@DisplayName("C10: a preference change returns the consents; the hash covers the patient id")
+	@DisplayName("A preference change returns the consents; the hash covers the patient id")
 	void preferenceChangeIs200() throws Exception {
 		when(consents.changePreference(eq(1001L), any(), eq(KEY), anyString(), eq(ConsentFixtures.WORKER), anyString()))
 				.thenReturn(result);
@@ -201,7 +201,7 @@ class PrincipalConsentControllerTest {
 	}
 
 	@Test
-	@DisplayName("C11: ALL or a list of purposes; notWithdrawn is in the response")
+	@DisplayName("ALL or a list of purposes; notWithdrawn is in the response")
 	void withdrawalIs200() throws Exception {
 		when(consents.withdraw(eq(1001L), any(), eq(KEY), anyString(), any(), anyString()))
 				.thenReturn(new WithdrawalResult(result.current(), List.of(), List.of("P-REG")));
@@ -233,7 +233,7 @@ class PrincipalConsentControllerTest {
 	}
 
 	@Test
-	@DisplayName("C12 / C20: business-rule and stale errors keep their status and code")
+	@DisplayName("Business-rule and stale errors keep their status and code")
 	void errorsMapToTheirStatus() throws Exception {
 		when(consents.withdraw(any(), any(), anyString(), anyString(), any(), anyString()))
 				.thenThrow(new ConsentApiException(ErrorCode.PURPOSE_NOT_WITHDRAWABLE, null, "P-REG", null));

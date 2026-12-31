@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import java.time.Instant;
 import com.iemr.consent.data.consent.PurposeStatus;
 
 /**
- * A patient's current decision for one purpose (API 8 {@code current[]}); {@code status} is the
+ * A patient's current decision for one purpose ({@code current[]}); {@code status} is the
  * effective status (an expired grant shows EXPIRED).
  */
 public record CurrentDecisionView(String purposeCode, String name, boolean isMandatory, boolean isWithdrawable,

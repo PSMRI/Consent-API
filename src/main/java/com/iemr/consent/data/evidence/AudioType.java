@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,10 +23,10 @@
 package com.iemr.consent.data.evidence;
 
 /**
- * Which recording of a notice translation was played (feature 019): the consent message ({@code AudioRef}), the
+ * Which recording of a notice translation was played: the consent message ({@code AudioRef}), the
  * patient declaration ({@code DeclarationAudioRef}) or the guardian message
  * ({@code RepresentativeDeclarationAudioRef}).
- * The same names as Admin-API's recording types (feature 018).
+ * The same names as Admin-API's recording types.
  */
 public enum AudioType {
 	MESSAGE, DECLARATION, GUARDIAN

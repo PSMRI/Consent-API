@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
  * Evidence files encrypted with AES-256-GCM ({@link FieldEncryptor}) in
- * {@code consent.evidence.storage-dir}, one file per evidence id (research R2). Common-API's KM
+ * {@code consent.evidence.storage-dir}, one file per evidence id. Common-API's KM
  * file manager is not used: it logs the file body, uses {@code db_iemr} and does not encrypt.
  */
 @Component

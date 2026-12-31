@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -65,10 +65,10 @@ import com.iemr.consent.utils.http.AfterCommit;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 /**
- * Doctor access grants (FR-013 – FR-017; research R2, R6, R7, R8). A request is idempotent through the
+ * Doctor access grants. A request is idempotent through the
  * table's request-key unique index; approve and revoke through {@link GrantReplayStore}. Approval needs a
  * verified ACCESS_GRANT OTP challenge whose {@code refId} is the grant, from the guardian's phone while a
- * guardian's consent is current (T9). Every change is audited in the same transaction.
+ * guardian's consent is current. Every change is audited in the same transaction.
  */
 @Service
 public class AccessGrantServiceImpl implements AccessGrantService {
@@ -230,7 +230,7 @@ public class AccessGrantServiceImpl implements AccessGrantService {
 				grant.getStatus().name(), user.userId(), sourceIp);
 	}
 
-	/** The guardian's phone hash while the patient's current consent is a guardian's (T9); else null. */
+	/** The guardian's phone hash while the patient's current consent is a guardian's; else null. */
 	private String guardianPhoneHash(Long benRegId) {
 		List<ConsentPurpose> current = decisions.findByBeneficiaryRegIdAndCurrentTrue(benRegId);
 		if (current.isEmpty()) {

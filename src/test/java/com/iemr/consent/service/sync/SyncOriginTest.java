@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Test;
 
 import com.iemr.consent.config.SyncProperties;
 
-/** Central versus van origin (feature 011). */
+/** Central versus van origin. */
 class SyncOriginTest {
 
 	@AfterEach

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,7 +31,7 @@ import lombok.Getter;
 /**
  * Typed base exception: every expected failure is thrown as this (or a subclass) and turned
  * into the standard error body by {@link GlobalExceptionHandler}. Controllers never build error
- * responses themselves (FR-010).
+ * responses themselves.
  */
 @Getter
 public class ConsentApiException extends RuntimeException {

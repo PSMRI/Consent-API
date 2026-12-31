@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -50,20 +50,20 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Checks a save before anything is written (FR-010, FR-012, research R6).
+ * Checks a save before anything is written.
  *
  * <ul>
  * <li>The notice version is still published and the fingerprint matches the language shown;
  * otherwise {@code STALE_VERSION}.</li>
  * <li>Decisions cover exactly the notice's purposes, once each.</li>
- * <li>A project's own notice is used only for that project (FR-012a).</li>
- * <li>The declaration passes {@link DeclarationRule} (feature 004).</li>
- * <li>At most one recording in any mode (feature 004).</li>
+ * <li>A project's own notice is used only for that project.</li>
+ * <li>The declaration passes {@link DeclarationRule}.</li>
+ * <li>At most one recording in any mode.</li>
  * <li>A GRANT needs a mode and that mode's proof ({@link ModeProofRule}): SELF_READ, READ_ALOUD, WITNESSED,
- * SIGNATURE_PHOTO or OTP. VOICE_CLIP has no rule any more, so it is refused as "not supported" (feature 004).
+ * SIGNATURE_PHOTO or OTP. VOICE_CLIP has no rule any more, so it is refused as "not supported".
  * A decline with no mode is allowed only when every decision is DENY.</li>
  * <li>Every evidence id can be linked; a guardian's details pass {@link GuardianRule}.</li>
- * <li>Audio playbacks pass {@link AudioPlaybackRule} (feature 019).</li>
+ * <li>Audio playbacks pass {@link AudioPlaybackRule}.</li>
  * </ul>
  */
 @Component
@@ -130,7 +130,7 @@ public class ConsentValidator {
 		return new ValidatedConsent(notice, all, declaration, playbacks);
 	}
 
-	/** FR-012a: a project's own notice may only be used for that project; a central notice for any. */
+	/** A project's own notice may only be used for that project; a central notice for any. */
 	private static void checkProject(SaveConsentRequest request, PublishedNotice notice) {
 		Integer owner = notice.notice().getProjectId();
 		if (owner != null && !owner.equals(request.projectId())) {

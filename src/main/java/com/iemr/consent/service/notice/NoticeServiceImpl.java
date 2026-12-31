@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -60,8 +60,8 @@ import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
  * Serves the active (highest PUBLISHED) notice of a context, in the language the patient chose,
- * with the purposes it covers: mandatory first, then display order (proposal §3.1 rule 4,
- * research R5). Draft and retired versions are never served (FR-003). Feature 018: languages carry their native
+ * with the purposes it covers: mandatory first, then display order. Draft and
+ * retired versions are never served. Languages carry their native
  * name and text direction from {@code cm_language}, the notice its declaration recordings, and purposes their name
  * and description in the notice language ({@code cm_purpose_translation}) when translated.
  */
@@ -142,7 +142,7 @@ public class NoticeServiceImpl implements NoticeService {
 				audioUrl(t.getRepresentativeDeclarationAudioRef()), direction(language));
 	}
 
-	/** Purpose names in the notice language for the purpose versions shown; none for English (feature 018). */
+	/** Purpose names in the notice language for the purpose versions shown; none for English. */
 	private Map<Long, PurposeTranslation> purposeTranslations(List<Purpose> shown, String languageCode) {
 		if (ENGLISH.equals(languageCode) || shown.isEmpty()) {
 			return Collections.emptyMap();
@@ -159,7 +159,7 @@ public class NoticeServiceImpl implements NoticeService {
 				.forEach(t -> byCode.put(t.getLanguageCode(), t));
 	}
 
-	/** Active languages of the master by code (feature 018). */
+	/** Active languages of the master by code. */
 	private Map<String, Language> activeLanguages() {
 		return languageRepository.findByActiveTrueAndDeletedFalseOrderByDisplayRankAsc().stream()
 				.collect(Collectors.toMap(Language::getLanguageCode, Function.identity(), (a, b) -> a));

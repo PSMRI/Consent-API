@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -54,14 +54,14 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /**
- * API 15 (feature 007): the pending actions of every patient on an MMU search page, so the "Consent pending" chip
- * needs one request instead of one per patient. Each list is exactly API 9's answer. A read: nothing is written, no
+ * The pending actions of every patient on an MMU search page, so the "Consent pending" chip
+ * needs one request instead of one per patient. Each list is exactly the single-patient answer. A read: nothing is written, no
  * {@code Idempotency-Key} is needed, and patient ids are never logged.
  */
 @RestController
 public class PendingActionBatchController {
 
-	/** The app's search page size (front-end list, 3 Nov 2026). */
+	/** The app's search page size. */
 	static final int MAX_IDS = 100;
 
 	private final PendingActionService pendingActionService;
@@ -73,7 +73,7 @@ public class PendingActionBatchController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "Pending actions of up to 100 patients (front-end API 15); optional projectId")
+	@Operation(summary = "Pending actions of up to 100 patients; optional projectId")
 	@PostMapping(value = "/consent/v1/principals/pending-actions/batch",
 			consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<Map<Long, List<PendingAction>>> batch(@Valid @RequestBody PendingActionBatchRequest body,

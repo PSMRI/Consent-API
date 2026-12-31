@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,7 +35,7 @@ import com.iemr.consent.config.ConsentProperties;
 import com.iemr.consent.model.otp.OtpChallengeView;
 
 /**
- * Redis storage of OTP challenges and of OTP-send replays (research R1, R4). Records live for
+ * Redis storage of OTP challenges and of OTP-send replays. Records live for
  * {@code consent.otp.retention-minutes}, longer than the code's expiry, so a save shortly after a
  * late verify still finds its challenge.
  */

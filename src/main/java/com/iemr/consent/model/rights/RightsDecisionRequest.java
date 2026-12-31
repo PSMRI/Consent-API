@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
- * A13 body: the reviewer's decision. KEEP needs the legal reason the data must be kept (e.g. clinical record
+ * The reviewer's decision. KEEP needs the legal reason the data must be kept (e.g. clinical record
  * retention).
  *
  * @param note optional, stored encrypted

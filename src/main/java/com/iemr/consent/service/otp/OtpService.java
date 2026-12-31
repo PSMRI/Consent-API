@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,7 +31,7 @@ import com.iemr.consent.model.otp.OtpVerifyResult;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
-/** OTP challenges for consent and guardian proof (FR-004 – FR-006). */
+/** OTP challenges for consent and guardian proof. */
 public interface OtpService {
 
 	OtpChallengeView send(OtpSendRequest request, String requestKey, String requestHash, AuthenticatedUser user,

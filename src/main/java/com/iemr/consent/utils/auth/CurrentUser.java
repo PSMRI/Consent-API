@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import java.lang.annotation.Target;
 
 /**
  * Marks a controller parameter of type {@link AuthenticatedUser} that receives the logged-in
- * user (FR-005), resolved by {@link CurrentUserArgumentResolver}.
+ * user, resolved by {@link CurrentUserArgumentResolver}.
  */
 @Documented
 @Target(ElementType.PARAMETER)

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.iemr.consent.service.principal.EffectiveStatus;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * The consent check (API 25, proposal section 4): whether a patient's data may be used for each purpose now, from the
+ * The consent check: whether a patient's data may be used for each purpose now, from the
  * patient's current decision (cached in Redis, expiry worked out now). Service lines call it before SMS reminders,
  * sharing and teleconsultation, and refuse with 403 and the reason when it is not allowed.
  */

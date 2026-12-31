@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,8 +29,7 @@ import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 /**
- * Makes start-up fail, naming the setting, when a database or consent-capture setting is missing
- * (FR-016).
+ * Makes start-up fail, naming the setting, when a database or consent-capture setting is missing.
  *
  * <p>Spring Boot binds {@code spring.datasource.*} leniently: an unset Docker variable such as
  * {@code ${DATABASE_URL}} is kept as literal text and the service fails later with an unclear
@@ -42,7 +41,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class RequiredSettings implements BeanFactoryPostProcessor, EnvironmentAware {
 
-	/** Feature 002 settings with no default; Docker supplies them as environment variables. */
+	/** Consent capture settings with no default; Docker supplies them as environment variables. */
 	static final String[] CONSENT_KEYS = {"consent.encryption.key", "consent.evidence.storage-dir",
 		"consent.common-api.base-url"};
 

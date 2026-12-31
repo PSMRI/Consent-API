@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,7 +31,7 @@ import com.iemr.consent.config.SyncProperties;
 import com.iemr.consent.data.consent.ConsentPurpose;
 import com.iemr.consent.service.sync.SyncOrigin;
 
-/** Van stamping and upload re-queueing of the common columns (feature 011). */
+/** Van stamping and upload re-queueing of the common columns. */
 class AuditColumnsListenerTest {
 
 	private final AuditColumnsListener listener = new AuditColumnsListener();

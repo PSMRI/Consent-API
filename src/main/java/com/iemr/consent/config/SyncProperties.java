@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import org.springframework.validation.annotation.Validated;
 import jakarta.validation.constraints.Positive;
 
 /**
- * Offline sync settings (feature 011). Set only on a van (or another offline server): the existing AMRIT data sync
+ * Offline sync settings. Set only on a van (or another offline server): the existing AMRIT data sync
  * uploads rows that carry a {@code VanID}, so every cm_ row this server writes is stamped with these values. Central
  * leaves {@code vanId} unset.
  *

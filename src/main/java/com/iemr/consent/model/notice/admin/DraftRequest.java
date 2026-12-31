@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,10 +33,10 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * The English draft of a project's consent message (A7, feature 006). Only English is edited; other languages come
+ * The English draft of a project's consent message. Only English is edited; other languages come
  * from translation on publish. The text is never printed by {@link #toString()}.
  *
- * <p>{@code purposeCodes} (feature 013) sets the purposes the version covers, in display order, for example to add
+ * <p>{@code purposeCodes} sets the purposes the version covers, in display order, for example to add
  * the TM teleconsultation purpose {@code P-TELE}. {@code null} keeps them: a new draft copies the previous version's
  * purposes (or the central notice's), and an existing draft keeps its own.</p>
  */
@@ -49,7 +49,7 @@ public record DraftRequest(
 		@Valid GrievanceInput grievance,
 		@Size(min = 1, max = 50) List<@NotNull @Pattern(regexp = ConsentPatterns.PURPOSE_CODE) String> purposeCodes) {
 
-	/** A draft that keeps the purposes as they are (the A7 body before feature 013). */
+	/** A draft that keeps the purposes as they are (older clients send no purpose codes). */
 	public DraftRequest(String languageCode, String body, String dataItems, String retention, String recipients,
 			String withdrawalInfo, String grievanceInfo, String declaration, String representativeDeclaration,
 			GrievanceInput grievance) {

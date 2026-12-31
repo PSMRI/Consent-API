@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import com.iemr.consent.model.notice.admin.MessageEntry;
 import com.iemr.consent.model.notice.admin.PublishRequest;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** Admin authoring of a project's consent message: list (A6), draft (A7) and publish (A8), feature 006. */
+/** Admin authoring of a project's consent message: list, draft and publish. */
 public interface NoticeAuthoringService {
 
 	List<MessageEntry> list(Integer projectId);

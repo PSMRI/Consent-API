@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,8 +28,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Provides the single {@link Clock} used for all time logic, so tests can fix the time
- * (constitution Principle VI).
+ * Provides the single {@link Clock} used for all time logic, so tests can fix the time.
  */
 @Configuration
 public class ClockConfig {

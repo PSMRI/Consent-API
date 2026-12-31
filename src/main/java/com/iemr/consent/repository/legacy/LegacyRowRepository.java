@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import org.springframework.stereotype.Repository;
 import com.iemr.consent.data.legacy.LegacyRow;
 import com.iemr.consent.data.legacy.LegacyRowStatus;
 
-/** Rows of legacy consent files ({@code cm_legacy_row}, feature 008). */
+/** Rows of legacy consent files ({@code cm_legacy_row}). */
 @Repository
 public interface LegacyRowRepository extends JpaRepository<LegacyRow, Long> {
 

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,16 +22,16 @@
 
 package com.iemr.consent.service.audit;
 
-/** Appends to the tamper-evident consent audit log, inside the caller's transaction (FR-013). */
+/** Appends to the tamper-evident consent audit log, inside the caller's transaction. */
 public interface AuditLogService {
 
 	/** Audit action for a saved consent. */
 	String CONSENT_CAPTURED = "CONSENT_CAPTURED";
 
-	/** Audit action for a preference change (API 10). */
+	/** Audit action for a preference change. */
 	String PREFERENCE_CHANGED = "PREFERENCE_CHANGED";
 
-	/** Audit action for a withdrawal (API 11). */
+	/** Audit action for a withdrawal. */
 	String CONSENT_WITHDRAWN = "CONSENT_WITHDRAWN";
 
 	/**
@@ -47,7 +47,7 @@ public interface AuditLogService {
 	String ACCESS_REVOKED = "ACCESS_REVOKED";
 
 	/**
-	 * Audit action for unlinked evidence removed by the clean-up job (feature 004). Its {@code consentId} is
+	 * Audit action for unlinked evidence removed by the clean-up job. Its {@code consentId} is
 	 * null and its purpose summary is {@code evidence:<evidenceId>}; no personal data.
 	 */
 	String EVIDENCE_PURGED = "EVIDENCE_PURGED";
@@ -59,54 +59,70 @@ public interface AuditLogService {
 	String EVIDENCE_ACCESSED = "EVIDENCE_ACCESSED";
 
 	/**
-	 * Audit action for a consent read in full (API 17). Summary {@code P-REG:GRANTED,…}, status VIEWED; no
+	 * Audit action for a consent read in full. Summary {@code P-REG:GRANTED,…}, status VIEWED; no
 	 * personal data.
 	 */
 	String CONSENT_VIEWED = "CONSENT_VIEWED";
 
-	/** The beneficiary read their consent on the portal after an OTP (feature 020); no staff initiator. */
+	/** The beneficiary read their consent on the portal after an OTP; no staff initiator. */
 	String BENEFICIARY_VIEWED = "BENEFICIARY_VIEWED";
 
 	/**
-	 * Audit action for a published notice (feature 006). Its {@code consentId} is null and its purpose summary is
+	 * Audit action for a published notice. Its {@code consentId} is null and its purpose summary is
 	 * {@code notice:<id>;project:<id>;context:<ctx>;v:<n>;langs:<codes>;material:<bool>}; no notice text.
 	 */
 	String NOTICE_PUBLISHED = "NOTICE_PUBLISHED";
 
 	/**
-	 * Audit action for a saved notice draft (feature 006). Summary
+	 * Audit action for a saved notice draft. Summary
 	 * {@code notice:<id>;project:<id>;context:<ctx>;v:<n>}; no notice text.
 	 */
 	String NOTICE_DRAFT_SAVED = "NOTICE_DRAFT_SAVED";
 
 	/**
-	 * Audit action for a checked legacy file (A9, feature 008). Its {@code consentId} and patient are null and its
+	 * Audit action for a checked legacy file. Its {@code consentId} and patient are null and its
 	 * summary is {@code batch:<id>;rows:<n>;valid:<v>}; no names, remarks or Beneficiary IDs.
 	 */
 	String LEGACY_CHECKED = "LEGACY_CHECKED";
 
 	/**
-	 * Audit action for an imported legacy consent (A10, feature 008). Summary
+	 * Audit action for an imported legacy consent. Summary
 	 * {@code P-REG:GRANTED,…;batch:<id>;row:<n>}; no names, remarks or Beneficiary IDs.
 	 */
 	String LEGACY_IMPORTED = "LEGACY_IMPORTED";
 
 	/**
-	 * Audit action for a new rights request (feature 021): the review of a withdrawal or an erasure request. Summary
+	 * Audit action for a new rights request: the review of a withdrawal or an erasure request. Summary
 	 * {@code ref:<referenceNo>;type:<type>;channel:<channel>}; no remarks.
 	 */
 	String RIGHTS_REQUEST_RAISED = "RIGHTS_REQUEST_RAISED";
 
-	/** Audit action for a reviewer reading a rights request in full (A12). Summary {@code ref:<referenceNo>}. */
+	/** Audit action for a reviewer reading a rights request in full. Summary {@code ref:<referenceNo>}. */
 	String RIGHTS_REQUEST_VIEWED = "RIGHTS_REQUEST_VIEWED";
 
-	/** Audit action for a review decision (A13). Summary {@code ref:<referenceNo>;decision:<decision>}; no notes. */
+	/** Audit action for a review decision. Summary {@code ref:<referenceNo>;decision:<decision>}; no notes. */
 	String RIGHTS_REQUEST_DECIDED = "RIGHTS_REQUEST_DECIDED";
 
-	/** Audit action for a completed anonymisation or deletion (A14). Summary {@code ref:<referenceNo>}; no notes. */
+	/** Audit action for a completed anonymisation or deletion. Summary {@code ref:<referenceNo>}; no notes. */
 	String RIGHTS_REQUEST_COMPLETED = "RIGHTS_REQUEST_COMPLETED";
 
 	/**
+<<<<<<< Updated upstream
+	 * Audit action for a DPO export of one patient's records (feature 023). Summary
+=======
+<<<<<<< Updated upstream
+=======
+	 * Audit action for a DPO export of one patient's records. Summary
+>>>>>>> Stashed changes
+	 * {@code reason:<reason>;consents:<n>;proofs:<n>;entries:<n>;intact:<bool>}, status EXPORTED; no personal data.
+	 */
+	String DPO_EXPORTED = "DPO_EXPORTED";
+
+	/**
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 	 * @param purposeSummary purpose codes with statuses, e.g. {@code P-REG:GRANTED,P-REM:DENIED}; no
 	 *                       personal values
 	 */

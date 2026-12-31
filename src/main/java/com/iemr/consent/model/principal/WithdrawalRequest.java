@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,13 +35,13 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * Withdraw purposes or {@code ALL} (front-end API 11; contract {@code WithdrawalRequest}).
+ * Withdraw purposes or {@code ALL}.
  *
  * @param purposeCodes the purposes, or {@code "ALL"}
  * @param versions     version last seen per purpose; must cover every purpose that will change
  * @param reason       optional reason code chosen by the user, for example {@code PATIENT_REQUEST}
  * @param remarks      optional free-text remarks; stored encrypted
- * @param capturedAt   device capture time, set only by the FLW mobile sync (feature 012); never read from JSON;
+ * @param capturedAt   device capture time, set only by the FLW mobile sync; never read from JSON;
  *                     {@code null} records the withdrawal at server time, as before
  */
 public record WithdrawalRequest(@NotNull PurposeSelection purposeCodes,

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -52,7 +52,7 @@ import jakarta.annotation.PreDestroy;
 /**
  * Runs {@code SELECT 1} on the {@code db_identity} datasource and a Redis {@code PING} in
  * parallel, each bounded by {@code consent.health.check-timeout-ms}, so {@code /health} answers
- * within 2 s even when a dependency hangs (SC-006, research R7).
+ * within 2 s even when a dependency hangs.
  *
  * <p>Mirrors Common-API's {@code service/health/HealthService}, without its extra diagnostics.
  * Checks run on a small private pool with no queue: a check still running after the timeout is

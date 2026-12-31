@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,8 +38,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Writes one summary line per request: method, path, status, error code, trace id and user id
- * (FR-020, research R13).
+ * Writes one summary line per request: method, path, status, error code, trace id and user id.
  *
  * <p>It wraps the origin, size and authentication filters, so their refusals are logged too.
  * It never logs the query string, headers, cookies or body, which may hold tokens or personal

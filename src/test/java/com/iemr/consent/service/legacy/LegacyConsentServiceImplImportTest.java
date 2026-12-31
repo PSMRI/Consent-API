@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -59,7 +59,7 @@ import com.iemr.consent.utils.crypto.FieldEncryptor;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** Feature 008, US2 (A10): a batch is claimed once, then its valid rows are imported. */
+/** A batch is claimed once, then its valid rows are imported. */
 class LegacyConsentServiceImplImportTest {
 
 	private static final String KEY = "k-import";

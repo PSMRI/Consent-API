@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -139,7 +139,7 @@ class WithdrawalWriterTest {
 	}
 
 	@Test
-	@DisplayName("C11 / H10: withdrawing one purpose records a WITHDRAWAL event at the next version")
+	@DisplayName("Withdrawing one purpose records a WITHDRAWAL event at the next version")
 	void withdrawsOnePurposeAtTheNextVersion() {
 		ConsentPurpose rem = PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.GRANTED, 2, TestFixtures.NOW.plusSeconds(60));
 		current(rem, PrincipalFixtures.row("c-1", "P-REG", PurposeStatus.GRANTED, 1, null));
@@ -169,7 +169,7 @@ class WithdrawalWriterTest {
 	}
 
 	@Test
-	@DisplayName("C12: a mandatory purpose can be withdrawn with the others")
+	@DisplayName("A mandatory purpose can be withdrawn with the others")
 	void mandatoryPurposesCanBeWithdrawn() {
 		current(PrincipalFixtures.row("c-1", "P-REG", PurposeStatus.GRANTED, 1, null),
 				PrincipalFixtures.row("c-1", "P-TRT", PurposeStatus.GRANTED, 1, null));
@@ -184,7 +184,7 @@ class WithdrawalWriterTest {
 	}
 
 	@Test
-	@DisplayName("C20: a stale version changes nothing")
+	@DisplayName("A stale version changes nothing")
 	void staleVersionChangesNothing() {
 		current(PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.GRANTED, 2, null));
 		assertRefused(named(Map.of("P-REM", 1), "P-REM"), ErrorCode.STALE_VERSION, null);
@@ -197,7 +197,7 @@ class WithdrawalWriterTest {
 	}
 
 	@Test
-	@DisplayName("C16: an expired grant has nothing left to withdraw")
+	@DisplayName("An expired grant has nothing left to withdraw")
 	void anExpiredPurposeCannotBeWithdrawn() {
 		current(PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.GRANTED, 1, TestFixtures.NOW.minusSeconds(1)));
 		assertRefused(named(Map.of("P-REM", 1), "P-REM"), ErrorCode.STATE_CONFLICT, "P-REM");
@@ -210,7 +210,7 @@ class WithdrawalWriterTest {
 	}
 
 	@Test
-	@DisplayName("C11: ALL withdraws every granted purpose, mandatory ones included, and nothing else")
+	@DisplayName("ALL withdraws every granted purpose, mandatory ones included, and nothing else")
 	void allWithdrawsEveryGrantedPurpose() {
 		current(PrincipalFixtures.row("c-1", "P-REG", PurposeStatus.GRANTED, 1, null),
 				PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.GRANTED, 2, null),
@@ -236,7 +236,7 @@ class WithdrawalWriterTest {
 	}
 
 	@Test
-	@DisplayName("C9: the withdrawal is the guardian's while the guardian link is valid")
+	@DisplayName("The withdrawal is the guardian's while the guardian link is valid")
 	void consentingPartyFollowsTheGuardianLink() {
 		source.setConsentingParty(ConsentingParty.GUARDIAN);
 		when(links.findFirstByConsentIdAndDeletedFalse("c-1")).thenReturn(Optional.of(new GuardianLink()));

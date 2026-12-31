@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import org.springframework.stereotype.Component;
 import com.iemr.consent.config.SecurityProperties;
 
 /**
- * Decides whether a browser origin is on {@code cors.allowed-origins} (FR-004, research R3).
+ * Decides whether a browser origin is on {@code cors.allowed-origins}.
  *
  * <p>Mirrors Common-API's {@code JwtUserIdValidationFilter#isOriginAllowed}: comma-separated
  * patterns, {@code *} as a wildcard, and an empty list allows nothing (fail closed). Unlike

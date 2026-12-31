@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import com.iemr.consent.data.notice.NoticeTranslation;
 import com.iemr.consent.utils.crypto.Sha256;
 
 /**
- * Feature 018: the version 2 hash equals MySQL SHA2(CONCAT_WS('\n', ...), 256) over the six sections, the patient
+ * The version 2 hash equals MySQL SHA2(CONCAT_WS('\n', ...), 256) over the six sections, the patient
  * declaration and the guardian message, skipping nulls.
  */
 class NoticeTextHashTest {
@@ -63,7 +63,7 @@ class NoticeTextHashTest {
 	void applySetsTheHashAndVersionTwo() {
 		NoticeTranslation t = new NoticeTranslation();
 		t.setBody("a");
-		assertThat(t.getTextHashVersion()).as("default for rows written before feature 018").isEqualTo(1);
+		assertThat(t.getTextHashVersion()).as("default for rows written before version 2").isEqualTo(1);
 
 		NoticeTextHash.apply(t);
 

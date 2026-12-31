@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -50,7 +50,7 @@ import com.iemr.consent.support.TestTokens;
 
 import jakarta.servlet.http.Cookie;
 
-/** User Story 1 acceptance scenarios end to end through the real filter chain. */
+/** Login scenarios end to end through the real filter chain. */
 @FullChainWebTest
 class AuthenticationFlowTest {
 
@@ -87,7 +87,7 @@ class AuthenticationFlowTest {
 	}
 
 	@Test
-	@DisplayName("US1-1: web UI login token is accepted and the user is available")
+	@DisplayName("Web UI login token is accepted and the user is available")
 	void webLoginIsAccepted() throws Exception {
 		String token = TestTokens.valid("42", "asha", "jti-42");
 		mvc.perform(get(ME).header("JwtToken", token)).andExpect(status().isOk())
@@ -99,7 +99,7 @@ class AuthenticationFlowTest {
 	}
 
 	@Test
-	@DisplayName("US1-2: mobile app login is accepted the same way")
+	@DisplayName("Mobile app login is accepted the same way")
 	void mobileLoginIsAccepted() throws Exception {
 		when(sessions.get(SESSION_KEY)).thenReturn("{\"userID\":\"77\",\"userName\":\"mobile\"}");
 
@@ -110,7 +110,7 @@ class AuthenticationFlowTest {
 	}
 
 	@Test
-	@DisplayName("US1-3: missing, malformed, bad-signature and logged-out tokens are UNAUTHENTICATED")
+	@DisplayName("Missing, malformed, bad-signature and logged-out tokens are UNAUTHENTICATED")
 	void invalidLoginsAreUnauthenticated() throws Exception {
 		when(tokenDenylist.isDenylisted("jti-out")).thenReturn(true);
 
@@ -121,7 +121,7 @@ class AuthenticationFlowTest {
 	}
 
 	@Test
-	@DisplayName("US1-4: expired token or timed-out session is SESSION_EXPIRED")
+	@DisplayName("Expired token or timed-out session is SESSION_EXPIRED")
 	void expiredLoginsAreSessionExpired() throws Exception {
 		refused(get(ME).header("JwtToken", TestTokens.expired("42")), 401, "SESSION_EXPIRED");
 		refused(get(ME).header("User-Agent", "okhttp/4.9.0").header("Authorization", SESSION_KEY), 401,
@@ -131,7 +131,7 @@ class AuthenticationFlowTest {
 	}
 
 	@Test
-	@DisplayName("US1-5: disallowed origin is refused, including pre-flight")
+	@DisplayName("Disallowed origin is refused, including pre-flight")
 	void disallowedOriginIsRefused() throws Exception {
 		String token = TestTokens.valid("42", "asha", "jti-42");
 		refused(get(ME).header("Origin", "https://evil.example").header("JwtToken", token), 403,
@@ -142,7 +142,7 @@ class AuthenticationFlowTest {
 	}
 
 	@Test
-	@DisplayName("US1-6: allowed pre-flight succeeds and lists the AMRIT headers")
+	@DisplayName("Allowed pre-flight succeeds and lists the AMRIT headers")
 	void allowedPreflightSucceeds() throws Exception {
 		mvc.perform(options(ME).header("Origin", "https://amrit.piramalswasthya.org")
 				.header("Access-Control-Request-Method", "POST")).andExpect(status().isOk())

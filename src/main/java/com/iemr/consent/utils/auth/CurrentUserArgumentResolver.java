@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,8 +35,8 @@ import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
  * Supplies the logged-in {@link AuthenticatedUser} to controller parameters annotated
- * {@link CurrentUser} (FR-005). The user is a request attribute, not a static
- * {@code ThreadLocal}, so nothing leaks between requests (research R2).
+ * {@link CurrentUser}. The user is a request attribute, not a static
+ * {@code ThreadLocal}, so nothing leaks between requests.
  */
 @Component
 public class CurrentUserArgumentResolver implements HandlerMethodArgumentResolver {

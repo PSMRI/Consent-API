@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -45,7 +45,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Refuses request bodies larger than {@code consent.request.max-body-bytes} with 413
- * {@code PAYLOAD_TOO_LARGE} (research R6).
+ * {@code PAYLOAD_TOO_LARGE}.
  *
  * <p>A declared {@code Content-Length} over the limit is refused at once. Otherwise the body
  * stream is wrapped and counted, so a chunked body that grows past the limit throws
@@ -56,7 +56,7 @@ public class RequestSizeLimitFilter extends OncePerRequestFilter {
 
 	static final String EVIDENCE_PATH = "/consent/v1/evidence";
 
-	/** Evidence files pushed by vans at sync (feature 011): same limit as the upload. */
+	/** Evidence files pushed by vans at sync: same limit as the upload. */
 	static final String SYNC_EVIDENCE_PREFIX = "/consent/v1/sync/evidence/";
 
 	static final long MULTIPART_ENVELOPE_BYTES = 65536;

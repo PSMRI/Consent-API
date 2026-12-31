@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -37,7 +37,7 @@ import com.iemr.consent.data.notify.NotificationStatus;
 import com.iemr.consent.model.consent.ConsentDetail;
 import com.iemr.consent.model.consent.NotificationResult;
 
-/** Consents read in full, for the portal tests (feature 020). */
+/** Consents read in full, for the portal tests. */
 public final class PortalFixtures {
 
 	public static final Instant AT = Instant.parse("2026-12-22T05:30:00Z");

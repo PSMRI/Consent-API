@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -180,7 +180,7 @@ class MobileSyncServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("A consent row is saved through API 7's service as field capture under FLW, after the M8 check")
+	@DisplayName("A consent row is saved through the consent save service as field capture under FLW, after the conflict check")
 	void consentRowIsSavedAsFlw() {
 		UUID id = UUID.randomUUID();
 		MobileSyncRow row = consentRow(id, ConsentFixtures.request().build());
@@ -259,7 +259,7 @@ class MobileSyncServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Turning a purpose off is saved at the device time under FLW, against the versions M8 allows")
+	@DisplayName("Turning a purpose off is saved at the device time under FLW, against the versions the conflict rule allows")
 	void preferenceRowIsSaved() {
 		UUID id = UUID.randomUUID();
 		savesAs(id, "26120700003");
@@ -293,7 +293,7 @@ class MobileSyncServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("A refusal from M8 or the reused services is that row's answer only")
+	@DisplayName("A refusal from the conflict rule or the reused services is that row's answer only")
 	void refusalsStayOnTheirRow() {
 		UUID stale = UUID.randomUUID();
 		UUID fine = UUID.randomUUID();

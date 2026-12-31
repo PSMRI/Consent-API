@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -52,7 +52,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
-/** Saves the consent dialog's Accept or Decline (front-end API 7; FR-009 – FR-017) and reads one back (API 17). */
+/** Saves the consent dialog's Accept or Decline and reads one back. */
 @RestController
 @RequestMapping(value = "/consent/v1/consents", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ConsentController {

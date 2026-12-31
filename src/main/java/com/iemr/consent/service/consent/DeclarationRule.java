@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,7 +35,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Checks the declaration of a save (feature 004, FR-011 to FR-013): required on an accept, absent on a decline, for
+ * Checks the declaration of a save: required on an accept, absent on a decline, for
  * the consent's notice version and language, worded for the consenting party, and equal to the published text when
  * one is published.
  */

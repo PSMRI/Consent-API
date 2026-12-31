@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.service.version;
 
-/** Supplies the running build's information for {@code GET /version} (FR-018). */
+/** Supplies the running build's information for {@code GET /version}. */
 public interface VersionService {
 
 	BuildInfo getBuildInfo();

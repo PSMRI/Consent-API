@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.iemr.consent.data.evidence.EvidenceType;
 import com.iemr.consent.data.notice.NoticeContext;
 
 /**
- * One consent event in full (front-end API 17, {@code GET /consent/v1/consents/{consentId}}): the patient, what
+ * One consent event in full ({@code GET /consent/v1/consents/{consentId}}): the patient, what
  * they were told (the notice in the language shown), what they decided per purpose, who consented, how it was
  * captured and proved, and the confirmation SMS. Phones are masked; guardian and witness names are decrypted.
  *
@@ -100,7 +100,7 @@ public record ConsentDetail(String consentId, Long beneficiaryRegId, EventType e
 
 	/**
 	 * One proof row. Files ({@code isFile}) are played with
-	 * {@code GET /consent/v1/evidence/{evidenceId}/content}. An {@code AUDIO_PLAYBACK} row (feature 019) has
+	 * {@code GET /consent/v1/evidence/{evidenceId}/content}. An {@code AUDIO_PLAYBACK} row has
 	 * {@code audioType}, the device times play started and ended, {@code playedToEnd} and the seconds played in
 	 * {@code durationSec}.
 	 */

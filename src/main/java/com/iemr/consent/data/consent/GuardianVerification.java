@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.data.consent;
 
-/** How the guardian was verified; anything but OTP needs follow-up (C7, D-03). */
+/** How the guardian was verified; anything but OTP needs follow-up. */
 public enum GuardianVerification {
 	OTP, ID_SIGHTED, UNVERIFIED
 }

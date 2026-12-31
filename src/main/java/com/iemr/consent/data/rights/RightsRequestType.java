@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.data.rights;
 
-/** Kind of rights request (feature 021): the review of a withdrawal (C13) or an erasure request (C21). */
+/** Kind of rights request: the review of a withdrawal or an erasure request. */
 public enum RightsRequestType {
 	WITHDRAWAL_REVIEW, ERASURE
 }

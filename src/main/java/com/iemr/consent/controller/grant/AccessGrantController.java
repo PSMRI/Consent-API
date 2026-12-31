@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -63,9 +63,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 /**
- * Doctor access grants: the doctor's request, and the patient's list, approval and cancellation (front-end
- * APIs 12 – 14). Writes need an {@code Idempotency-Key}; approve and revoke hash the grant id with the body
- * (research R2).
+ * Doctor access grants: the doctor's request, and the patient's list, approval and cancellation. Writes
+ * need an {@code Idempotency-Key}; approve and revoke hash the grant id with the body.
  */
 @RestController
 public class AccessGrantController {
@@ -96,7 +95,7 @@ public class AccessGrantController {
 				.body(ApiResponse.created(grant, TraceIdFilter.currentTraceId(request), clock));
 	}
 
-	@Operation(summary = "Patient's access grants, optionally by status (front-end API 12)")
+	@Operation(summary = "Patient's access grants, optionally by status")
 	@GetMapping(value = "/consent/v1/principals/{benRegId}/access-grants",
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<List<AccessGrantView>> list(@PathVariable @Positive Long benRegId,
@@ -105,7 +104,7 @@ public class AccessGrantController {
 				clock);
 	}
 
-	@Operation(summary = "Approve a pending grant by OTP (front-end API 13; needs Idempotency-Key)")
+	@Operation(summary = "Approve a pending grant by OTP (needs Idempotency-Key)")
 	@PostMapping(value = "/consent/v1/access-grants/{grantId}/approve", consumes = MediaType.APPLICATION_JSON_VALUE,
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<AccessGrantView> approve(@PathVariable @Pattern(regexp = UUID) String grantId,
@@ -117,7 +116,7 @@ public class AccessGrantController {
 		return ApiResponse.ok(grant, TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "Cancel a pending or active grant (front-end API 14; needs Idempotency-Key)")
+	@Operation(summary = "Cancel a pending or active grant (needs Idempotency-Key)")
 	@PostMapping(value = "/consent/v1/access-grants/{grantId}/revoke", consumes = MediaType.APPLICATION_JSON_VALUE,
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<AccessGrantView> revoke(@PathVariable @Pattern(regexp = UUID) String grantId,

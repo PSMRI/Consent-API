@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -63,7 +63,7 @@ import com.iemr.consent.utils.crypto.Sha256;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** Feature 020: the beneficiary portal's OTP and view token. */
+/** The beneficiary portal's OTP and view token. */
 class PortalServiceImplTest {
 
 	private static final String ID = "26122212345";
@@ -123,7 +123,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P1: the SMS phone gets an OTP; the challenge keeps it encrypted")
+	@DisplayName("The SMS phone gets an OTP; the challenge keeps it encrypted")
 	void matchingPhoneGetsAnOtp() {
 		smsSentTo(PHONE);
 
@@ -141,7 +141,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P1: another phone, no SMS phone or no SMS: no OTP, the same answer")
+	@DisplayName("Another phone, no SMS phone or no SMS: no OTP, the same answer")
 	void otherPhonesGetTheSameAnswerAndNoOtp() {
 		smsSentTo("9123456789");
 		assertThat(service.requestOtp(ID, PHONE, null).challengeId()).isNotBlank();
@@ -158,7 +158,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P1: a malformed consent ID or too many requests are refused")
+	@DisplayName("A malformed consent ID or too many requests are refused")
 	void refusals() {
 		assertCode(() -> service.requestOtp("not-an-id", PHONE, IP), ErrorCode.VALIDATION_FAILED);
 		when(store.count(anyString(), any())).thenReturn(21L);
@@ -170,7 +170,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P2: a right code ends the challenge and gives a token kept only as its hash")
+	@DisplayName("A right code ends the challenge and gives a token kept only as its hash")
 	void rightCodeGivesAToken() {
 		when(store.findChallenge("c1"))
 				.thenReturn(Optional.of(new PortalChallenge("c1", ID, encryptor.encrypt(PHONE), 0)));
@@ -187,7 +187,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P2: wrong code, unmatched phone, another consent's or a used-up challenge")
+	@DisplayName("Wrong code, unmatched phone, another consent's or a used-up challenge")
 	void wrongCodes() {
 		PortalChallenge real = new PortalChallenge("c1", ID, encryptor.encrypt(PHONE), 0);
 		when(store.findChallenge("c1")).thenReturn(Optional.of(real));
@@ -211,7 +211,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P3: the token opens only its own consent")
+	@DisplayName("The token opens only its own consent")
 	void viewNeedsTheTokenOfThatConsent() {
 		when(store.tokenConsent(Sha256.hex("tok"))).thenReturn(Optional.of(ID));
 		ConsentDetail detail = PortalFixtures.detail(ID);
@@ -229,7 +229,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P3: shows the beneficiary's full name from identity, blank parts left out")
+	@DisplayName("Shows the beneficiary's full name from identity, blank parts left out")
 	void viewShowsTheBeneficiaryName() {
 		when(store.tokenConsent(Sha256.hex("tok"))).thenReturn(Optional.of(ID));
 		ConsentDetail detail = PortalFixtures.detail(ID);
@@ -244,7 +244,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P4: the token of that consent withdraws, then the consent is shown again")
+	@DisplayName("The token of that consent withdraws, then the consent is shown again")
 	void withdrawNeedsTheTokenOfThatConsent() {
 		when(store.tokenConsent(Sha256.hex("tok"))).thenReturn(Optional.of(ID));
 		ConsentDetail detail = PortalFixtures.detail(ID);
@@ -259,7 +259,7 @@ class PortalServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("P5: the token of that consent raises an erasure request")
+	@DisplayName("The token of that consent raises an erasure request")
 	void erasureNeedsTheTokenOfThatConsent() {
 		when(store.tokenConsent(Sha256.hex("tok"))).thenReturn(Optional.of(ID));
 

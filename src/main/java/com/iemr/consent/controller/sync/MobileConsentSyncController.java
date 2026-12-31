@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -52,15 +52,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 /**
- * Feature 012: the FLW mobile app's consent upsync (API 20) and downsync (API 21), shaped like FLW-API's
- * {@code saveAll}/{@code getAll} pairs. API 20 needs no {@code Idempotency-Key} header: each row carries its own
- * {@code localId}. API 21 is a read.
+ * The FLW mobile app's consent upsync and downsync, shaped like FLW-API's
+ * {@code saveAll}/{@code getAll} pairs. The upsync needs no {@code Idempotency-Key} header: each row carries its own
+ * {@code localId}. The downsync is a read.
  */
 @RestController
 @RequestMapping(value = "/consent/v1/sync/mobile", produces = MediaType.APPLICATION_JSON_VALUE)
 public class MobileConsentSyncController {
 
-	/** The most rows in one upsync call (the same limit as API 15). */
+	/** The most rows in one upsync call (the same limit as the pending-actions batch). */
 	static final int MAX_ROWS = 100;
 
 	private final MobileSyncService syncService;
@@ -73,7 +73,7 @@ public class MobileConsentSyncController {
 	}
 
 	@Operation(summary = "FLW mobile upsync: 1 to 100 consent, preference or withdrawal rows; one result per row "
-			+ "(front-end API 20)")
+			+ "")
 	@PostMapping(value = "/saveAll", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<List<MobileSyncRowResult>> saveAll(@RequestBody List<MobileSyncRow> rows,
 			@CurrentUser AuthenticatedUser user, HttpServletRequest request) {
@@ -87,7 +87,7 @@ public class MobileConsentSyncController {
 	}
 
 	@Operation(summary = "FLW mobile downsync: consent changes between fromDate and toDate for the ASHA's patients, "
-			+ "with current decisions and pending actions (front-end API 21)")
+			+ "with current decisions and pending actions")
 	@PostMapping(value = "/getAll", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<List<MobilePatientConsents>> getAll(@Valid @RequestBody MobileGetAllRequest body,
 			@CurrentUser AuthenticatedUser user, HttpServletRequest request) {

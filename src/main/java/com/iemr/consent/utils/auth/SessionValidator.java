@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
  *
  * <p>The key is the header value (a {@code Bearer } prefix is removed). A missing or unreadable
  * session, or a login from another IP when {@code enableIPValidation=true}, is
- * {@code SESSION_EXPIRED} (research R1). A found session's lifetime is extended by
+ * {@code SESSION_EXPIRED}. A found session's lifetime is extended by
  * {@code iemr.session.expiry.time} when {@code iemr.extend.expiry.time=true}.</p>
  */
 @Component

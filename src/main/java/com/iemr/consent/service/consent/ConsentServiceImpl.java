@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
 /**
- * Saves a consent exactly once per request key (C18, research R4): a repeat with the same key and
+ * Saves a consent exactly once per request key: a repeat with the same key and
  * the same request returns the original answer; a different request is {@code STATE_CONFLICT}.
  * When two identical requests race, the database's unique key lets one win and the other replays
  * it. Validation runs before the write; the write is one transaction ({@link ConsentWriter}).

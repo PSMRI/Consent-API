@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,7 +31,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * The common AMRIT audit and sync columns every cm_ table carries (features 009 and 011). The van sync owns
+ * The common AMRIT audit and sync columns every cm_ table carries. The van sync owns
  * {@code VanSerialNo}, {@code SyncedBy} and {@code SyncedDate}; {@link AuditColumnsListener} stamps the van columns on
  * insert and sets {@code Processed='N'} on every update, so changed rows are uploaded again.
  */

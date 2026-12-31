@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /**
- * API 25 body: may this patient's data be used for these purposes now?
+ * Consent check request: may this patient's data be used for these purposes now?
  *
  * @param beneficiaryRegId the patient
  * @param purposeCodes     1 to 20 purpose codes, e.g. {@code P-REM} before an SMS reminder

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,7 +35,7 @@ import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * One playback of a recording of the notice shown, sent with the consent (feature 019): play pressed until it stopped
+ * One playback of a recording of the notice shown, sent with the consent: play pressed until it stopped
  * or ended; a replay is a new entry. Times are device time, like {@code capturedAt}.
  *
  * @param audioType     which recording was played

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,7 +23,7 @@
 package com.iemr.consent.service.portal;
 
 /**
- * A portal OTP request kept in Redis (feature 020). {@code phoneEnc} is {@code null} when the phone entered was not
+ * A portal OTP request kept in Redis. {@code phoneEnc} is {@code null} when the phone entered was not
  * the one the consent SMS went to: no OTP was sent and every code is refused, so the answer never tells whether the
  * phone matched.
  *

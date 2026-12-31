@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -191,7 +191,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("H3: a valid decision for every purpose needs nothing")
+	@DisplayName("A valid decision for every purpose needs nothing")
 	void validDecisionsNeedNothing() {
 		event("c-1", EventType.NEW, ConsentingParty.SELF);
 		current(PrincipalFixtures.row("c-1", "P-REG", PurposeStatus.GRANTED, 1, null),
@@ -200,7 +200,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C4 / H4: no consent at all needs every purpose of the active notice")
+	@DisplayName("No consent at all needs every purpose of the active notice")
 	void noConsentNeedsEveryPurpose() {
 		current();
 		assertThat(pending()).containsExactly(
@@ -218,7 +218,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 016: the purposes mapped to the caller's service line are the ones needed")
+	@DisplayName("The purposes mapped to the caller's service line are the ones needed")
 	void serviceLinePurposesAreTheOnesNeeded() {
 		when(purposes.findCodesForServiceLine("TM")).thenReturn(List.of("P-TELE", "P-REG"));
 		event("c-1", EventType.NEW, ConsentingParty.SELF);
@@ -233,7 +233,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010 (UAT 10695536): a consent on project 3's notice is checked against that notice")
+	@DisplayName("A consent on project 3's notice is checked against that notice")
 	void projectConsentIsCheckedAgainstItsProjectNotice() {
 		centralAsksSix();
 		projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
@@ -247,7 +247,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010: a newer project version asks only its new purpose")
+	@DisplayName("A newer project version asks only its new purpose")
 	void newerProjectVersionAddsOnlyItsNewPurpose() {
 		centralAsksSix();
 		Notice old = projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
@@ -261,7 +261,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010, R1: the latest event decides the project; equal times use the greater consent ID")
+	@DisplayName("The latest event decides the project; equal times use the greater consent ID")
 	void latestEventDecidesTheProject() {
 		centralAsksSix();
 		projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
@@ -286,7 +286,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010: a project without a published notice falls back to the central notice")
+	@DisplayName("A project without a published notice falls back to the central notice")
 	void projectWithoutPublishedNoticeFallsBackToCentral() {
 		centralAsksSix();
 		projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
@@ -300,7 +300,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010, US2: the caller's project wins over the latest event")
+	@DisplayName("The caller's project wins over the latest event")
 	void callerProjectWinsOverTheLatestEvent() {
 		centralAsksSix();
 		projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
@@ -313,7 +313,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 010, US2: with a project, a patient without consent needs that project's purposes")
+	@DisplayName("With a project, a patient without consent needs that project's purposes")
 	void callerProjectForAPatientWithoutConsent() {
 		centralAsksSix();
 		projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
@@ -344,7 +344,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C5: decisions from a legacy event need fresh consent")
+	@DisplayName("Decisions from a legacy event need fresh consent")
 	void legacyDecisionsAreReported() {
 		Consent legacy = event("c-0", EventType.LEGACY, ConsentingParty.SELF);
 		current(PrincipalFixtures.row("c-0", "P-REM", PurposeStatus.GRANTED, 1, null),
@@ -355,7 +355,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 008: an imported PAPER legacy consent is LEGACY pending; ungranted P-REM is missing")
+	@DisplayName("An imported PAPER legacy consent is LEGACY pending; ungranted P-REM is missing")
 	void importedPaperLegacyConsentIsPending() {
 		Consent legacy = event("c-legacy", EventType.LEGACY, ConsentingParty.SELF);
 		legacy.setMode(ConsentMode.PAPER);
@@ -368,7 +368,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C14 / C15 / C16: re-consent is due when marked, expired or after a material notice change")
+	@DisplayName("Re-consent is due when marked, expired or after a material notice change")
 	void reconsentReasons() {
 		Consent source = event("c-1", EventType.NEW, ConsentingParty.SELF);
 		Instant expiredAt = TestFixtures.NOW.minusSeconds(10);
@@ -394,7 +394,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("Feature 006, R8: a material version retired by a later publish still asks for re-consent")
+	@DisplayName("A material version retired by a later publish still asks for re-consent")
 	void retiredMaterialVersionStillCounts() {
 		Notice retired = ConsentFixtures.notice(NoticeStatus.RETIRED);
 		retired.setMaterial(true);
@@ -408,7 +408,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C16: an expired purpose is due from its end date")
+	@DisplayName("An expired purpose is due from its end date")
 	void expiredIsDueFromItsEndDate() {
 		event("c-1", EventType.NEW, ConsentingParty.SELF);
 		Instant end = TestFixtures.NOW.minusSeconds(10);
@@ -420,7 +420,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C9: a guardian's consent for someone now an adult must be taken again from the patient")
+	@DisplayName("A guardian's consent for someone now an adult must be taken again from the patient")
 	void guardianToSelfWhenTheLinkHasEnded() {
 		event("c-1", EventType.NEW, ConsentingParty.GUARDIAN);
 		Instant eighteenth = TestFixtures.NOW.minusSeconds(3600);
@@ -457,7 +457,7 @@ class PendingActionServiceImplTest {
 	}
 
 	@Nested
-	@DisplayName("API 15 (feature 007): the batch gives API 9's answer for every patient")
+	@DisplayName("The batch gives the single-patient answer for every patient")
 	class Batch {
 
 		private static final long NONE = 1L;
@@ -484,7 +484,7 @@ class PendingActionServiceImplTest {
 		}
 
 		@Test
-		@DisplayName("each patient's list equals API 9's, keys in request order")
+		@DisplayName("each patient's list equals the single-patient answer, keys in request order")
 		void sameAnswerAsApi9() {
 			List<ConsentPurpose> rows = threePatients();
 
@@ -553,7 +553,7 @@ class PendingActionServiceImplTest {
 		}
 
 		@Test
-		@DisplayName("Feature 010: a page mixing project, central and no-consent patients equals API 9 per patient")
+		@DisplayName("A page mixing project, central and no-consent patients equals the single-patient answers")
 		void mixedProjectsOnOnePageEqualApi9() {
 			centralAsksSix();
 			projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");
@@ -585,7 +585,7 @@ class PendingActionServiceImplTest {
 		}
 
 		@Test
-		@DisplayName("Feature 010: a page reads each notice and each project's notice once")
+		@DisplayName("A page reads each notice and each project's notice once")
 		void projectLookupsAreShared() {
 			centralAsksSix();
 			projectNotice(PROJECT_NOTICE, "P-REG", "P-REM", "P-TRT");

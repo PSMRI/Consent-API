@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -115,8 +115,8 @@ public class ConsentEvidence extends AuditColumns {
 	@Column(name = "DeclarationAppDefault")
 	private Boolean declarationAppDefault;
 
-	/** Van only (feature 011): the file has reached central. Not uploaded with the row. */
-	/** AUDIO_PLAYBACK: which recording was played (feature 019). */
+	/** Van only: the file has reached central. Not uploaded with the row. */
+	/** AUDIO_PLAYBACK: which recording was played. */
 	@Enumerated(EnumType.STRING)
 	@Column(name = "AudioType")
 	private AudioType audioType;

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
- * Redis state of the beneficiary portal (feature 020): OTP challenges, view tokens (only their SHA-256 is a key) and
+ * Redis state of the beneficiary portal: OTP challenges, view tokens (only their SHA-256 is a key) and
  * rate-limit counters. Nothing here is written to the database.
  */
 @Component

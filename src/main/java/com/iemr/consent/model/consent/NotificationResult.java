@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.model.consent;
 import com.iemr.consent.data.notify.NotificationStatus;
 
 /**
- * Outcome of the consent SMS in the save answer (feature 004).
+ * Outcome of the consent SMS in the save answer.
  *
  * @param status      SENT, QUEUED, FAILED or NOT_REQUESTED
  * @param maskedPhone e.g. {@code 98******10}; {@code null} when not requested

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.service.evidence;
 
-/** Protected file storage for proof files; never the database (constitution IX, research R2). */
+/** Protected file storage for proof files; never the database. */
 public interface EvidenceStorage {
 
 	/** Stores the file and returns its storage reference. */

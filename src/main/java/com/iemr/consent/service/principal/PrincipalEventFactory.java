@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -58,7 +58,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Shared steps of a preference change or withdrawal (research R1, R3): lock the current decisions and
+ * Shared steps of a preference change or withdrawal: lock the current decisions and
  * check their versions, find the source event, write the new event and replace a decision with a new
  * version. The caller's transaction holds the locks.
  */
@@ -78,7 +78,7 @@ public class PrincipalEventFactory {
 
 	private final Clock clock;
 
-	/** A device capture time further than this from server time is flagged (as for API 7). */
+	/** A device capture time further than this from server time is flagged (as for a consent save). */
 	private final Duration maxSkew;
 
 	public PrincipalEventFactory(ConsentRepository consentRepository, ConsentPurposeRepository purposeRepository,
@@ -133,13 +133,13 @@ public class PrincipalEventFactory {
 				.filter(link -> link.getValidUntil() == null || !link.getValidUntil().isBefore(now));
 	}
 
-	/** @return GUARDIAN while the source event's guardian link is valid, else SELF (R1) */
+	/** @return GUARDIAN while the source event's guardian link is valid, else SELF */
 	public ConsentingParty partyFor(Consent source) {
 		return activeGuardian(source).isPresent() ? ConsentingParty.GUARDIAN : ConsentingParty.SELF;
 	}
 
 	/**
-	 * @return SHA-256 of the guardian's phone, for matching an OTP challenge (T9)
+	 * @return SHA-256 of the guardian's phone, for matching an OTP challenge
 	 * @throws ConsentApiException {@code OTP_INVALID} when the guardian has no phone
 	 */
 	public String guardianPhoneHash(GuardianLink link) {
@@ -150,7 +150,7 @@ public class PrincipalEventFactory {
 	}
 
 	/**
-	 * Saves the new event, copying notice, language and fingerprint from the source event (R1). A withdrawal's
+	 * Saves the new event, copying notice, language and fingerprint from the source event. A withdrawal's
 	 * reason is stored as sent and its remarks encrypted (blank remarks are not stored).
 	 */
 	public Consent saveEvent(Long benRegId, EventType type, ConsentMode mode, Consent source, ConsentingParty party,

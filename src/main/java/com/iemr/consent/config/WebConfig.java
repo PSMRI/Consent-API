@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -74,7 +74,7 @@ public class WebConfig implements WebMvcConfigurer {
 		this.serviceKeyInterceptor = serviceKeyInterceptor;
 	}
 
-	/** Admin endpoints also need Common-API's service key (feature 006). */
+	/** Admin endpoints also need Common-API's service key. */
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
 		registry.addInterceptor(serviceKeyInterceptor).addPathPatterns("/consent/v1/admin/**");

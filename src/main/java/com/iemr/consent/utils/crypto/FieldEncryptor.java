@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import org.springframework.stereotype.Component;
 import com.iemr.consent.config.ConsentProperties;
 
 /**
- * The constitution's "one shared, configurable encryption component" (research R3): AES-256-GCM
+ * The one shared, configurable encryption component: AES-256-GCM
  * with a random 12-byte IV per value and a 128-bit tag.
  *
  * <p>Used for personal fields in {@code cm_} tables (guardian and witness names and phones), the

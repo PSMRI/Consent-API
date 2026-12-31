@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,7 +35,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * A language a consent notice can be shown in ({@code cm_language}, AMRIT-DB V46, feature 018): English and the 22
+ * A language a consent notice can be shown in ({@code cm_language}, AMRIT-DB V46): English and the 22
  * scheduled languages; {@code en} and {@code hi} are mandatory in every project. Written by Admin-API seed data only.
  */
 @Getter

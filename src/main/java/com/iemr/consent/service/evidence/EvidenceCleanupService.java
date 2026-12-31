@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -43,8 +43,8 @@ import com.iemr.consent.service.audit.AuditLogService;
 import com.iemr.consent.utils.http.AfterCommit;
 
 /**
- * Removes evidence that no consent linked within {@code unlinked-retention-hours} (default 24, TODO-DPO) of upload
- * (feature 004, FR-009, research R8): the row is soft-deleted and the purge audited in one transaction per file, then
+ * Removes evidence that no consent linked within {@code unlinked-retention-hours} (default 24, TODO-DPO) of upload:
+ * the row is soft-deleted and the purge audited in one transaction per file, then
  * the encrypted file is deleted after commit. Idempotent and safe on several nodes (conditional update).
  */
 @Service

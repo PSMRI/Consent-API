@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -56,7 +56,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 /**
- * Admin authoring of a project's consent message (feature 006). Called only by Common-API's A6 to A8: besides the
+ * Admin authoring of a project's consent message. Called only by Common-API: besides the
  * user's login, every call needs {@code X-Consent-Service-Key} ({@code ServiceKeyInterceptor}). Writes need an
  * {@code Idempotency-Key}; the actor is always the logged-in user.
  */
@@ -76,14 +76,14 @@ public class AdminNoticeController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "A6: a project's consent messages, one entry per context and language")
+	@Operation(summary = "A project's consent messages, one entry per context and language")
 	@GetMapping
 	public ApiResponse<List<MessageEntry>> list(@PathVariable Integer projectId,
 			HttpServletRequest request) {
 		return ApiResponse.ok(service.list(positive(projectId)), TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "A7: save the English draft (needs Idempotency-Key)")
+	@Operation(summary = "Save the English draft (needs Idempotency-Key)")
 	@PutMapping(value = "/{context}/draft", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<MessageEntry> saveDraft(@PathVariable Integer projectId,
 			@PathVariable NoticeContext context, @Valid @RequestBody DraftRequest body,
@@ -94,7 +94,7 @@ public class AdminNoticeController {
 		return ApiResponse.ok(entry, TraceIdFilter.currentTraceId(request), clock);
 	}
 
-	@Operation(summary = "A8: publish the draft, translated into the requested languages (needs Idempotency-Key)")
+	@Operation(summary = "Publish the draft, translated into the requested languages (needs Idempotency-Key)")
 	@PostMapping(value = "/{context}/publish", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<MessageEntry> publish(@PathVariable Integer projectId,
 			@PathVariable NoticeContext context, @Valid @RequestBody PublishRequest body,

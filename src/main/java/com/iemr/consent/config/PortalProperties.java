@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
 /**
- * Settings of the beneficiary portal ({@code consent.portal.*}, feature 020).
+ * Settings of the beneficiary portal ({@code consent.portal.*}).
  *
  * @param challengeMinutes       how long an OTP challenge can be verified
  * @param viewTokenMinutes       how long a verified beneficiary can read the consent

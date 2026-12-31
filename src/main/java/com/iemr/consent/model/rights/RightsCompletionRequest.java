@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.model.rights;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-/** A14 body: what was anonymised or deleted, by whom and where; stored encrypted. */
+/** Completion of a request: what was anonymised or deleted, by whom and where; stored encrypted. */
 public record RightsCompletionRequest(@NotBlank @Size(max = 1000) String note) {
 
 	@Override

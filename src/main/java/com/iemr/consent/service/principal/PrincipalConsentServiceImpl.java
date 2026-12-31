@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -44,8 +44,8 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Reads a patient's consents (API 8) and applies preference changes and withdrawals (APIs 10, 11) exactly
- * once per request key, as API 7 does (research R2): a repeat with the same key and request changes nothing
+ * Reads a patient's consents and applies preference changes and withdrawals exactly
+ * once per request key, as a consent save does: a repeat with the same key and request changes nothing
  * and returns the current consents; the same key with another request, or for another patient, is
  * {@code STATE_CONFLICT}. When two identical requests race, the database's unique key lets one win.
  */

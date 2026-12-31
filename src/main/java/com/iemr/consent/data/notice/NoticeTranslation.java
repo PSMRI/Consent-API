@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -78,7 +78,7 @@ public class NoticeTranslation extends AuditColumns {
 	private String textHash;
 
 	/**
-	 * How {@link #textHash} was computed (feature 018): 1 = the six notice sections (older rows), 2 = also the
+	 * How {@link #textHash} was computed: 1 = the six notice sections (older rows), 2 = also the
 	 * patient declaration and the guardian message.
 	 */
 	@Column(name = "TextHashVersion")
@@ -88,11 +88,11 @@ public class NoticeTranslation extends AuditColumns {
 	@Column(name = "AudioRef")
 	private String audioRef;
 
-	/** Recording of the patient declaration (feature 018). */
+	/** Recording of the patient declaration. */
 	@Column(name = "DeclarationAudioRef")
 	private String declarationAudioRef;
 
-	/** Recording of the guardian message (feature 018). */
+	/** Recording of the guardian message. */
 	@Column(name = "RepresentativeDeclarationAudioRef")
 	private String representativeDeclarationAudioRef;
 

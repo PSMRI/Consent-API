@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,9 +36,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 /**
- * One row of an FLW mobile upsync (feature 012, API 20): something an ASHA recorded on the device, with the
- * device-generated {@code localId} that makes a resend safe. The row carries exactly the body of its type: API 7's
- * for {@code CONSENT}, API 10's for {@code PREFERENCE}, API 11's for {@code WITHDRAWAL}.
+ * One row of an FLW mobile upsync: something an ASHA recorded on the device, with the
+ * device-generated {@code localId} that makes a resend safe. The row carries exactly the body of its type: a save
+ * for {@code CONSENT}, a preference change for {@code PREFERENCE}, a withdrawal for {@code WITHDRAWAL}.
  *
  * @param localId          device-generated id; the row's idempotency key
  * @param type             what the row records

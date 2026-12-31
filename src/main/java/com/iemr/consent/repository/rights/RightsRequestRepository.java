@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ import com.iemr.consent.data.rights.RightsStatus;
 
 import jakarta.persistence.LockModeType;
 
-/** Rights requests: withdrawal reviews and erasure requests (feature 021). */
+/** Rights requests: withdrawal reviews and erasure requests. */
 @Repository
 public interface RightsRequestRepository extends JpaRepository<RightsRequest, Long> {
 

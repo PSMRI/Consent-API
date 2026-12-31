@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -139,7 +139,7 @@ import com.iemr.consent.utils.exception.ErrorResponseWriter;
 import com.iemr.consent.utils.idempotency.RequestHasher;
 
 /**
- * The MMU consent dialog end to end (feature 002): real filters, controllers, services, validator,
+ * The MMU consent dialog end to end: real filters, controllers, services, validator,
  * rules and writers; repositories, Redis, Common-API and file storage mocked. Named by scenario.
  */
 @WebMvcTest(controllers = { NoticeController.class, ConsentController.class, OtpController.class,
@@ -306,7 +306,7 @@ class CaptureFlowTest {
 
 	private static final String REPRESENTATIVE = "\"REPRESENTATIVE\"";
 
-	/** 004: every accept carries the declaration shown (the app's default wording; the fixture notice has none). */
+	/** Every accept carries the declaration shown (the app's default wording; the fixture notice has none). */
 	private static final String DECLARATION = ",\"declaration\":{\"text\":\"" + ConsentFixtures.DEFAULT_DECLARATION
 			+ "\",\"languageCode\":\"hi\",\"noticeVersionId\":11,\"wording\":\"PATIENT\"}";
 
@@ -320,7 +320,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C1 / H1: language, notice, self-read accept of everything")
+	@DisplayName("Language, notice, self-read accept of everything")
 	void c1AcceptAll() throws Exception {
 		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION").header("JwtToken",
 				TOKEN)).andExpect(status().isOk()).andExpect(jsonPath("$.data[0].languageCode").value("en"));
@@ -339,21 +339,21 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C2: partial consent")
+	@DisplayName("Partial consent")
 	void c2Partial() throws Exception {
 		mvc.perform(save(body("\"SELF_READ\"", "GRANT", "DENY", ""))).andExpect(status().isCreated())
 				.andExpect(jsonPath("$.data.purposes[1].status").value("DENIED"));
 	}
 
 	@Test
-	@DisplayName("C3: decline with no mode")
+	@DisplayName("Decline with no mode")
 	void c3Decline() throws Exception {
 		mvc.perform(save(body("null", "DENY", "DENY", ""))).andExpect(status().isCreated())
 				.andExpect(jsonPath("$.data.purposes[0].status").value("DENIED"));
 	}
 
 	@Test
-	@DisplayName("C4: closing the dialog saves nothing")
+	@DisplayName("Closing the dialog saves nothing")
 	void c4NothingSavedWithoutAnExplicitSave() throws Exception {
 		mvc.perform(get("/consent/v1/notices/active").param("context", "REGISTRATION").param("lang", "hi")
 				.header("JwtToken", TOKEN)).andExpect(status().isOk());
@@ -361,14 +361,14 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C17: the save must name the text actually shown")
+	@DisplayName("The save must name the text actually shown")
 	void c17LanguageAndTextMustMatch() throws Exception {
 		mvc.perform(save(body("\"SELF_READ\"", "GRANT", "GRANT", "").replace("\"hi\"", "\"en\"")))
 				.andExpect(status().isConflict()).andExpect(jsonPath("$.error.code").value("STALE_VERSION"));
 	}
 
 	@Test
-	@DisplayName("C18: a retry with the same key saves once and answers the same")
+	@DisplayName("A retry with the same key saves once and answers the same")
 	void c18Retry() throws Exception {
 		String key = UUID.randomUUID().toString();
 		String body = body("\"SELF_READ\"", "GRANT", "DENY", "");
@@ -386,7 +386,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C18: the browser may send Idempotency-Key")
+	@DisplayName("The browser may send Idempotency-Key")
 	void preflightAllowsTheRequestKey() throws Exception {
 		mvc.perform(options("/consent/v1/consents").header("Origin", "http://localhost:4200")
 				.header("Access-Control-Request-Method", "POST")
@@ -401,7 +401,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C6: guardian consents with a verified OTP")
+	@DisplayName("Guardian consents with a verified OTP")
 	void c6GuardianOtp() throws Exception {
 		String challenge = UUID.randomUUID().toString();
 		verifiedChallenge(challenge, OtpReason.GUARDIAN, ConsentFixtures.GUARDIAN_PHONE);
@@ -421,7 +421,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C7 / C8: guardian without OTP is flagged for follow-up")
+	@DisplayName("Guardian without OTP is flagged for follow-up")
 	void c7GuardianFallback() throws Exception {
 		String guardian = ",\"guardian\":{\"guardianType\":\"DISABILITY_GUARDIAN\",\"name\":\"Ravi Kumar\","
 				+ "\"relationship\":\"Brother\",\"verification\":\"ID_SIGHTED\",\"witnessName\":\"Gita Bai\"}";
@@ -446,7 +446,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("M3: read aloud with the patient's recorded agreement, uploaded then linked")
+	@DisplayName("Read aloud with the patient's recorded agreement, uploaded then linked")
 	void m3VoiceClip() throws Exception {
 		byte[] clip = "synthetic-clip".getBytes();
 		String evidenceId = new com.fasterxml.jackson.databind.ObjectMapper().readTree(mvc.perform(
@@ -456,7 +456,7 @@ class CaptureFlowTest {
 				.andExpect(status().isCreated()).andReturn().getResponse().getContentAsString())
 				.at("/data/evidenceId").asText();
 
-		// 004: reviewed list - the recording is part of READ_ALOUD, not a VOICE_CLIP mode
+		// Reviewed list - the recording is part of READ_ALOUD, not a VOICE_CLIP mode
 		mvc.perform(save(body("\"READ_ALOUD\"", "GRANT", "GRANT",
 				",\"proof\":{\"workerConfirmed\":true},\"evidenceIds\":[\"" + evidenceId + "\"]")))
 				.andExpect(status().isCreated());
@@ -464,14 +464,14 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("M3: witnessed mode without a witness is refused")
+	@DisplayName("Witnessed mode without a witness is refused")
 	void m3WitnessRequired() throws Exception {
 		mvc.perform(save(body("\"WITNESSED\"", "GRANT", "GRANT", ""))).andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.error.details[0].field").value("proof.witnessName"));
 	}
 
 	@Test
-	@DisplayName("H2: read aloud with the worker's confirmation")
+	@DisplayName("Read aloud with the worker's confirmation")
 	void h2ReadAloud() throws Exception {
 		mvc.perform(save(body("\"READ_ALOUD\"", "GRANT", "GRANT", ",\"proof\":{\"workerConfirmed\":true}")))
 				.andExpect(status().isCreated());
@@ -485,10 +485,10 @@ class CaptureFlowTest {
 				.andExpect(status().isUnauthorized());
 	}
 
-	// ---- Feature 004: front-end review changes (T047; kept here to reuse this slice's set-up) ----
+	// ---- Front-end review changes (kept here to reuse this slice's set-up) ----
 
 	@Test
-	@DisplayName("C1 (004): accept with notify answers 201 with the SMS QUEUED and the phone masked")
+	@DisplayName("Accept with notify answers 201 with the SMS QUEUED and the phone masked")
 	void c1NotifyIsQueued() throws Exception {
 		List<ConsentNotification> rows = new ArrayList<>();
 		when(notificationRepository.save(any())).thenAnswer(i -> {
@@ -497,7 +497,7 @@ class CaptureFlowTest {
 		});
 		when(notificationRepository.findByConsentId(anyString())).thenAnswer(i -> rows.stream()
 				.filter(r -> r.getConsentId().equals(i.getArgument(0))).findFirst());
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(true);
 
 		mvc.perform(save(body("\"SELF_READ\"", "GRANT", "GRANT",
 				",\"notify\":{\"channel\":\"SMS\",\"phone\":\"9876543210\"}")))
@@ -513,9 +513,9 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C1 (004): a failing SMS never fails the save")
+	@DisplayName("A failing SMS never fails the save")
 	void c1FailedSmsStillSaves() throws Exception {
-		when(smsClient.send(anyString(), anyString(), any(), any(), anyString(), any())).thenReturn(false);
+		when(smsClient.send(anyString(), any(), anyString(), any(), any(), anyString(), any())).thenReturn(false);
 
 		mvc.perform(save(body("\"SELF_READ\"", "GRANT", "GRANT",
 				",\"notify\":{\"channel\":\"SMS\",\"phone\":\"9876543210\"}")))
@@ -524,7 +524,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C3 (004): decline without a declaration answers NOT_REQUESTED; with one it is refused")
+	@DisplayName("Decline without a declaration answers NOT_REQUESTED; with one it is refused")
 	void c3DeclineHasNoDeclaration() throws Exception {
 		mvc.perform(save(body("null", "DENY", "DENY", ""))).andExpect(status().isCreated())
 				.andExpect(jsonPath("$.data.notification.status").value("NOT_REQUESTED"));
@@ -534,7 +534,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C2 (004): a declaration that differs from the published text is stale")
+	@DisplayName("A declaration that differs from the published text is stale")
 	void c2StaleDeclarationIs409() throws Exception {
 		NoticeTranslation published = ConsentFixtures.translation("hi", null);
 		published.setDeclaration("Published declaration");
@@ -548,7 +548,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("C6 (004): a guardian agrees as representative in WITNESSED mode")
+	@DisplayName("A guardian agrees as representative in WITNESSED mode")
 	void c6GuardianWitnessed() throws Exception {
 		String challenge = UUID.randomUUID().toString();
 		verifiedChallenge(challenge, OtpReason.GUARDIAN, ConsentFixtures.GUARDIAN_PHONE);
@@ -565,7 +565,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("US3 (004): mode VOICE_CLIP is refused")
+	@DisplayName("Mode VOICE_CLIP is refused")
 	void voiceClipModeIsRefused() throws Exception {
 		mvc.perform(save(body("\"VOICE_CLIP\"", "GRANT", "GRANT", ""))).andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.success").value(false)).andExpect(jsonPath("$.statusCode").value(400))
@@ -574,7 +574,7 @@ class CaptureFlowTest {
 	}
 
 	@Test
-	@DisplayName("US1 (004): the project's notice is returned for projectId, the central one without it")
+	@DisplayName("The project's notice is returned for projectId, the central one without it")
 	void projectNotice() throws Exception {
 		Notice project = ConsentFixtures.notice(NoticeStatus.PUBLISHED);
 		project.setNoticeVersionId(77L);

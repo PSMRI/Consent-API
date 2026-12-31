@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -167,7 +167,7 @@ class PreferenceChangeWriterTest {
 	}
 
 	@Test
-	@DisplayName("C10: granting with a verified OTP gives the next version, a new end date and OTP proof")
+	@DisplayName("Granting with a verified OTP gives the next version, a new end date and OTP proof")
 	void grantWithOtpRecordsTheNextVersionAndProof() {
 		current(PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.DENIED, 1, null));
 
@@ -236,7 +236,7 @@ class PreferenceChangeWriterTest {
 	}
 
 	@Test
-	@DisplayName("T9: a guardian's consent needs the guardian's OTP from the guardian's phone")
+	@DisplayName("A guardian's consent needs the guardian's OTP from the guardian's phone")
 	void guardianGrantNeedsTheGuardiansOtp() {
 		source.setConsentingParty(ConsentingParty.GUARDIAN);
 		GuardianLink link = new GuardianLink();
@@ -271,7 +271,7 @@ class PreferenceChangeWriterTest {
 	}
 
 	@Test
-	@DisplayName("C14 / C16: a purpose needing re-consent goes back to the consent screen")
+	@DisplayName("A purpose needing re-consent goes back to the consent screen")
 	void grantRefusedWhenReconsentIsNeeded() {
 		current(PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.RECONSENT_REQUIRED, 1, null));
 		assertRefused(request(Decision.GRANT, "P-REM", 1), ErrorCode.BUSINESS_RULE_VIOLATION, "P-REM");
@@ -315,7 +315,7 @@ class PreferenceChangeWriterTest {
 	}
 
 	@Test
-	@DisplayName("C20: a stale version changes nothing")
+	@DisplayName("A stale version changes nothing")
 	void staleVersionChangesNothing() {
 		current(PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.DENIED, 2, null));
 		assertRefused(request(Decision.GRANT, "P-REM", 1), ErrorCode.STALE_VERSION, null);

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -34,14 +34,14 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * The guardian giving consent for a child or a person with a disability (C6, C7, C8). Name and
+ * The guardian giving consent for a child or a person with a disability. Name and
  * phone are personal data: stored encrypted, never logged.
  *
  * @param guardianType   PARENT or DISABILITY_GUARDIAN
  * @param name           guardian name
  * @param relationship   relationship to the patient
  * @param phone          10-digit mobile; required for OTP verification
- * @param verification   OTP, ID_SIGHTED or UNVERIFIED (D-03)
+ * @param verification   OTP, ID_SIGHTED or UNVERIFIED
  * @param otpChallengeId verified GUARDIAN challenge, for OTP
  * @param witnessName    optional: a person confirming the guardian when OTP is not used (the consent is
  *                       flagged for follow-up either way)

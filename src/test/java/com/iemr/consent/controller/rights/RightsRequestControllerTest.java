@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -53,7 +53,7 @@ import com.iemr.consent.utils.exception.ErrorResponseWriter;
 import com.iemr.consent.utils.exception.GlobalExceptionHandler;
 import com.iemr.consent.utils.http.TraceIdFilter;
 
-/** APIs 24 and 26: staff erasure requests and a patient's requests. */
+/** Staff erasure requests and a patient's requests. */
 class RightsRequestControllerTest {
 
 	private static final String KEY = "3f2504e0-4f89-11d3-9a0c-0305e82c3301";

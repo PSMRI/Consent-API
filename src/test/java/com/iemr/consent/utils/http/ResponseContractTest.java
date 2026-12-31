@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -47,7 +47,7 @@ import com.iemr.consent.support.TestFixtures;
 import com.iemr.consent.support.TestTokens;
 import com.iemr.consent.utils.auth.TokenDenylist;
 
-/** User Story 2 through the full filter chain: trace id, content type and body shape on every route. */
+/** Standard response through the full filter chain: trace id, content type and body shape on every route. */
 @FullChainWebTest
 class ResponseContractTest {
 
@@ -76,7 +76,7 @@ class ResponseContractTest {
 	}
 
 	@Test
-	@DisplayName("US2-8: every route's body traceId equals the X-Trace-Id header")
+	@DisplayName("Every route's body traceId equals the X-Trace-Id header")
 	void everyRouteCarriesTheTraceId() throws Exception {
 		assertContract(get(BASE + "/ok"), 200);
 		assertContract(get(BASE + "/me"), 200);

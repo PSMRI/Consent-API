@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.data.consent;
 
-/** Type of guardian (C6, C8). */
+/** Type of guardian. */
 public enum GuardianType {
 	PARENT, DISABILITY_GUARDIAN
 }

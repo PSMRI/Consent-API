@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -48,13 +48,13 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Writes one withdrawal (front-end API 11; FR-009 – FR-012) in a single transaction: lock and check the
+ * Writes one withdrawal in a single transaction: lock and check the
  * named decisions, record a WITHDRAWAL event with each purpose WITHDRAWN at the next version, end every
  * pending or active access grant covering a withdrawn purpose, audit it, and open its review for the admin or
- * grievance officer (feature 021, C13).
+ * grievance officer.
  *
  * <p>The patient may withdraw any purpose they granted, mandatory ones included: the mandatory flag applies
- * only when consent is taken. Checks run in this order (research R3): no current decision (422), stale
+ * only when consent is taken. Checks run in this order: no current decision (422), stale
  * version (409), purpose not currently granted (409).</p>
  */
 @Component

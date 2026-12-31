@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
- * Result of a health check (data-model.md): overall {@code UP} only when every component is
+ * Result of a health check: overall {@code UP} only when every component is
  * {@code UP}. Holds no host, port, URL or exception text.
  *
  * @param status     {@code UP} or {@code DOWN}

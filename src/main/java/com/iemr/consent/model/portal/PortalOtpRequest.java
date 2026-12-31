@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,7 +28,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Ask for an OTP to open a consent (portal API P1, feature 020). Never logged.
+ * Ask for an OTP to open a consent in the portal. Never logged.
  *
  * @param phone the 10-digit mobile number the consent SMS was sent to
  */

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,8 +33,7 @@ import com.iemr.consent.utils.response.FieldErrorDetail;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * Reads the client request key that every write must carry (FR-017, constitution Consent-API
- * constraints, research R4). A missing or non-UUID key is {@code VALIDATION_FAILED}.
+ * Reads the client request key that every write must carry. A missing or non-UUID key is {@code VALIDATION_FAILED}.
  */
 public final class IdempotencyKey {
 

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,14 +32,14 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 /**
- * The FLW mobile downsync request (feature 012, API 21): the fields of FLW-API's {@code GetBenRequestHandler} that
+ * The FLW mobile downsync request: the fields of FLW-API's {@code GetBenRequestHandler} that
  * consent needs, read the same way (dates as epoch milliseconds or ISO-8601). Other fields the app sends with every
  * {@code getAll} ({@code villageID}, {@code pageNo}, ...) are ignored.
  *
  * @param ashaId   optional; when sent it must be the logged-in user
  * @param fromDate start of the window (inclusive), on when the server received the events ({@code ServerReceivedAt})
  * @param toDate   end of the window (inclusive)
- * @param projectId optional project, for the pending actions (as API 15); otherwise the project of each patient's
+ * @param projectId optional project, for the pending actions; otherwise the project of each patient's
  *                  latest consent, else central
  */
 @JsonIgnoreProperties(ignoreUnknown = true)

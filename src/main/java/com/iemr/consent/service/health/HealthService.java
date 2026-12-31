@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.service.health;
 
-/** Checks the service's dependencies for {@code GET /health} (FR-017). */
+/** Checks the service's dependencies for {@code GET /health}. */
 public interface HealthService {
 
 	/** Checks the database and the cache; answers within the configured timeout. */

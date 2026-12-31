@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -40,7 +40,7 @@ import lombok.Setter;
 
 /**
  * The SMS sent after one consent ({@code cm_consent_notification}). The phone is stored encrypted only; the masked
- * form is derived when read (Principle IX).
+ * form is derived when read.
  */
 @Getter
 @Setter

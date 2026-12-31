@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -40,7 +40,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 /**
- * The consent check (API 25, feature 021): service lines ask before using a patient's data for a purpose (SMS
+ * The consent check: service lines ask before using a patient's data for a purpose (SMS
  * reminders, sharing, teleconsultation). Read only: no {@code Idempotency-Key}.
  */
 @RestController
@@ -55,7 +55,7 @@ public class ConsentCheckController {
 		this.clock = clock;
 	}
 
-	@Operation(summary = "API 25: may this patient's data be used for these purposes now?")
+	@Operation(summary = "May this patient's data be used for these purposes now?")
 	@PostMapping(value = "/consent/v1/check", consumes = MediaType.APPLICATION_JSON_VALUE,
 			produces = MediaType.APPLICATION_JSON_VALUE)
 	public ApiResponse<ConsentCheckResult> check(@Valid @RequestBody ConsentCheckRequest body,

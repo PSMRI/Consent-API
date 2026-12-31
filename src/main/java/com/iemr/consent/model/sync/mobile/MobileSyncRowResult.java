@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,12 +29,12 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 /**
- * The answer for one FLW mobile sync row (feature 012, API 20).
+ * The answer for one FLW mobile sync row.
  *
  * @param localId     the row's device id, as sent
  * @param status      saved, already saved, or refused
  * @param consentId   the server consent id of the event, when saved or already saved
- * @param errorCode   the refusal's error code (the same codes as APIs 7, 10 and 11), when refused
+ * @param errorCode   the refusal's error code (the same codes as the online APIs), when refused
  * @param message     a safe message, when refused
  * @param purposeCode the purpose the refusal is about, if any
  * @param details     field errors, when refused for invalid fields

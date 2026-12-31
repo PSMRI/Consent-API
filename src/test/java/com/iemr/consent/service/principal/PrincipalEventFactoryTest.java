@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -124,7 +124,7 @@ class PrincipalEventFactoryTest {
 	}
 
 	@Test
-	@DisplayName("C20: a version that is not the current one, or is missing, is stale")
+	@DisplayName("A version that is not the current one, or is missing, is stale")
 	void lockCurrentRefusesStaleOrMissingVersions() {
 		current(PrincipalFixtures.row("c-1", "P-REM", PurposeStatus.GRANTED, 2, null));
 		assertThatThrownBy(() -> factory.lockCurrent(BEN, List.of("P-REM"), Map.of("P-REM", 1)))
@@ -145,7 +145,7 @@ class PrincipalEventFactoryTest {
 	}
 
 	@Test
-	@DisplayName("C9 / T9: a guardian's consent counts as the guardian's only while the link is valid")
+	@DisplayName("A guardian's consent counts as the guardian's only while the link is valid")
 	void guardianLinkDecidesTheConsentingParty() {
 		Consent self = PrincipalFixtures.event("c-1", TestFixtures.NOW);
 		assertThat(factory.partyFor(self)).isEqualTo(ConsentingParty.SELF);
@@ -173,7 +173,7 @@ class PrincipalEventFactoryTest {
 	}
 
 	@Test
-	@DisplayName("R1: the new event copies the source notice and takes the worker from the login")
+	@DisplayName("The new event copies the source notice and takes the worker from the login")
 	void saveEventCopiesTheSourceNoticeAndUsesServerTime() {
 		Consent source = PrincipalFixtures.event("c-1", TestFixtures.NOW.minusSeconds(3600));
 		WithdrawalRequest change = new WithdrawalRequest(PurposeSelection.of(List.of("P-REM")), Map.of("P-REM", 1),
@@ -211,7 +211,7 @@ class PrincipalEventFactoryTest {
 	}
 
 	@Test
-	@DisplayName("Feature 012: a change with a device time is recorded at that time, flagged outside the allowed skew")
+	@DisplayName("A change with a device time is recorded at that time, flagged outside the allowed skew")
 	void saveEventUsesTheDeviceTimeWhenGiven() {
 		Consent source = PrincipalFixtures.event("c-1", TestFixtures.NOW.minusSeconds(7200));
 		WithdrawalRequest offline = new WithdrawalRequest(PurposeSelection.of(List.of("P-REM")), Map.of("P-REM", 1),

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,7 +36,7 @@ import lombok.Setter;
 
 /**
  * A purpose's name and description in one language, for one purpose version ({@code cm_purpose_translation},
- * AMRIT-DB V46, feature 018). English stays in {@code cm_purpose}. Written by Admin-API; read by API 3.
+ * AMRIT-DB V46). English stays in {@code cm_purpose}. Written by Admin-API; read with the active notice.
  */
 @Getter
 @Setter

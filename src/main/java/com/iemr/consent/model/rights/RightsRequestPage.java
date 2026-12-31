@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -24,6 +24,6 @@ package com.iemr.consent.model.rights;
 
 import java.util.List;
 
-/** A page of the review queue (A11). */
+/** A page of the review queue. */
 public record RightsRequestPage(List<RightsRequestSummary> items, int page, int size, long total) {
 }

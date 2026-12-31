@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -60,7 +60,7 @@ import com.iemr.consent.utils.exception.GlobalExceptionHandler;
 import com.iemr.consent.utils.http.TraceIdFilter;
 import com.iemr.consent.utils.idempotency.RequestHasher;
 
-/** Feature 006: the admin notice endpoints (contract consent-api-admin-notices.openapi.yaml). */
+/** The admin notice endpoints. */
 class AdminNoticeControllerTest {
 
 	private static final String BASE = "/consent/v1/admin/projects/3/notices";
@@ -169,7 +169,7 @@ class AdminNoticeControllerTest {
 	}
 
 	@Test
-	@DisplayName("018: an old client's translateTo is ignored (no machine translation)")
+	@DisplayName("An old client's translateTo is ignored (no machine translation)")
 	void translateToIsIgnored() throws Exception {
 		when(service.publish(any(), any(), any(), any(), any(), any(), any())).thenReturn(ENTRY);
 

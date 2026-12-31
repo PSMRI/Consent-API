@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -26,14 +26,14 @@ import com.iemr.consent.model.legacy.LegacyBatchView;
 import com.iemr.consent.model.legacy.LegacyCheckRequest;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** Admin legacy consent upload (A9–A10, feature 008). */
+/** Admin legacy consent upload. */
 public interface LegacyConsentService {
 
-	/** A9: checks every row and stores the batch; no consent is written. Replays come from the stored batch. */
+	/** Checks every row and stores the batch; no consent is written. Replays come from the stored batch. */
 	LegacyBatchView check(LegacyCheckRequest request, String requestKey, String requestHash, AuthenticatedUser user,
 			String sourceIp);
 
-	/** A10: imports the valid rows of a checked batch, once. Replays come from the stored batch. */
+	/** Imports the valid rows of a checked batch, once. Replays come from the stored batch. */
 	LegacyBatchView importBatch(String batchId, String requestKey, String requestHash, AuthenticatedUser user,
 			String sourceIp);
 }

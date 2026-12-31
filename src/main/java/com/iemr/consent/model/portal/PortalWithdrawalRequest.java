@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,11 +30,11 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * P4 body: the beneficiary withdraws {@code "ALL"} the granted purposes of the consent in the SMS, or the codes
+ * Portal withdrawal request: the beneficiary withdraws {@code "ALL"} the granted purposes of the consent in the SMS, or the codes
  * listed. {@code remarks} are stored encrypted and never shown on the portal.
  *
  * @param purposeCodes {@code "ALL"} or a list of this consent's purpose codes
- * @param reason       optional reason code, as in API 11
+ * @param reason       optional reason code, as in a staff-recorded withdrawal
  * @param remarks      optional free text
  */
 public record PortalWithdrawalRequest(@NotNull PurposeSelection purposeCodes,

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import com.iemr.consent.model.consent.SaveConsentResult;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
-/** Saving consent decisions (FR-009 – FR-017). */
+/** Saving consent decisions. */
 public interface ConsentService {
 
 	/**

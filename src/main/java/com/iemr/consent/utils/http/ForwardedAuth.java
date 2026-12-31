@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * The caller's own AMRIT login, forwarded on server-to-server calls to Common-API so Common-API
- * applies its usual login checks (research R11). Never logged.
+ * applies its usual login checks. Never logged.
  *
  * @param jwt           {@code Jwttoken} cookie or {@code JwtToken} header, or {@code null}
  * @param authorization {@code Authorization} header, or {@code null}

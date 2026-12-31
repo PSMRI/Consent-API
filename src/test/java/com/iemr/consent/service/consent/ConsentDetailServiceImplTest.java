@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -72,7 +72,7 @@ import com.iemr.consent.utils.crypto.FieldEncryptor;
 import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
-/** API 17: one consent in full, by consent id. */
+/** One consent in full, by consent id. */
 class ConsentDetailServiceImplTest {
 
 	private static final String ID = "26102948271";

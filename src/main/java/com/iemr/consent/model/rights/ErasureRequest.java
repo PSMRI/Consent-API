@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /**
- * API 24 body: staff raise an erasure request for a beneficiary at the desk or on a call (C21).
+ * Staff raise an erasure request for a beneficiary at the desk or on a call.
  *
  * @param beneficiaryRegId     the patient
  * @param purposeCodes         the data of these purposes; empty or {@code null} = all of the beneficiary's data

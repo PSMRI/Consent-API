@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -63,7 +63,7 @@ import com.iemr.consent.utils.http.PayloadTooLargeException;
 import com.iemr.consent.utils.http.TraceIdFilter;
 import com.iemr.consent.utils.response.ApiResponse;
 
-/** User Story 2: every outcome maps to its status and code in the standard body. */
+/** Every outcome maps to its status and code in the standard body. */
 class GlobalExceptionHandlerTest {
 
 	private static final String BASE = "/consent/v1/_test";
@@ -94,7 +94,7 @@ class GlobalExceptionHandlerTest {
 	}
 
 	@Test
-	@DisplayName("US2-1: successful read is 200 with data and no error")
+	@DisplayName("Successful read is 200 with data and no error")
 	void okRead() throws Exception {
 		mvc.perform(get(BASE + "/ok")).andExpect(status().isOk()).andExpect(jsonPath("$.success").value(true))
 				.andExpect(jsonPath("$.statusCode").value(200)).andExpect(jsonPath("$.data.value").value("ok"))
@@ -103,7 +103,7 @@ class GlobalExceptionHandlerTest {
 	}
 
 	@Test
-	@DisplayName("US2-2: creation is 201 with the new record")
+	@DisplayName("Creation is 201 with the new record")
 	void created() throws Exception {
 		mvc.perform(post(BASE + "/created").contentType(MediaType.APPLICATION_JSON).content("{\"decision\":\"YES\"}"))
 				.andExpect(status().isCreated()).andExpect(jsonPath("$.statusCode").value(201))
@@ -111,7 +111,7 @@ class GlobalExceptionHandlerTest {
 	}
 
 	@Test
-	@DisplayName("US2-3: invalid fields are 400 VALIDATION_FAILED listing each field, never the value")
+	@DisplayName("Invalid fields are 400 VALIDATION_FAILED listing each field, never the value")
 	void invalidBody() throws Exception {
 		MvcResult result = expectError(post(BASE + "/created").contentType(MediaType.APPLICATION_JSON)
 				.content("{\"note\":\"xxxxxxxxxxxxxxx\"}"), 400, "VALIDATION_FAILED")
@@ -131,7 +131,7 @@ class GlobalExceptionHandlerTest {
 	@ParameterizedTest
 	@EnumSource(value = ErrorCode.class, names = { "CONSENT_NOT_FOUND", "CONSENT_DENIED", "CONSENT_WITHDRAWN",
 		"CONSENT_EXPIRED", "RECONSENT_REQUIRED", "GUARDIAN_REQUIRED" })
-	@DisplayName("US2-4: consent refusals are 403 with the reason and purpose code")
+	@DisplayName("Consent refusals are 403 with the reason and purpose code")
 	void consentRefusal(ErrorCode code) throws Exception {
 		expectError(get(BASE + "/consent/" + code.name()), 403, code.name())
 				.andExpect(jsonPath("$.error.purposeCode").value("P-SHR"));
@@ -140,7 +140,7 @@ class GlobalExceptionHandlerTest {
 	@ParameterizedTest
 	@CsvSource({ "ACCESS_DENIED,403", "NOT_FOUND,404", "STALE_VERSION,409", "STATE_CONFLICT,409",
 		"BUSINESS_RULE_VIOLATION,422", "UNAUTHENTICATED,401", "SESSION_EXPIRED,401" })
-	@DisplayName("US2-5/6: typed failures keep their status; ACCESS_DENIED has no purpose code")
+	@DisplayName("Typed failures keep their status; ACCESS_DENIED has no purpose code")
 	void typedFailures(String code, int status) throws Exception {
 		expectError(get(BASE + "/fail/" + code), status, code)
 				.andExpect(jsonPath("$.error.purposeCode").value(nullValue()));
@@ -153,7 +153,7 @@ class GlobalExceptionHandlerTest {
 	}
 
 	@Test
-	@DisplayName("US2-7: unexpected error is 500 with a generic message and no internals")
+	@DisplayName("Unexpected error is 500 with a generic message and no internals")
 	void unexpectedError() throws Exception {
 		MvcResult result = expectError(get(BASE + "/boom"), 500, "INTERNAL_ERROR")
 				.andExpect(jsonPath("$.message").value("An unexpected error occurred")).andReturn();

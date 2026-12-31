@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
- * A legacy consent file to check (A9, feature 008): 1 to {@value #MAX_ROWS} rows. The uploader is the logged-in
+ * A legacy consent file to check: 1 to {@value #MAX_ROWS} rows. The uploader is the logged-in
  * user, never a body field.
  */
 public record LegacyCheckRequest(Integer serviceProviderId, @Size(max = 255) String fileName,

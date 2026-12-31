@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -60,8 +60,8 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Table;
 
 /**
- * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V44} (data-model.md); every cm_ entity,
- * append-only ones included, carries the 12 standard AMRIT columns (feature 009). Checked by reflection, no
+ * Entities must map exactly the columns of AMRIT-DB {@code V33}–{@code V44}; every cm_ entity,
+ * append-only ones included, carries the 12 standard AMRIT columns. Checked by reflection, no
  * database needed.
  */
 class EntityMappingTest {

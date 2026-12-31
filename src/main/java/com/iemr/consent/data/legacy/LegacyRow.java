@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * One row of a legacy file ({@code cm_legacy_row}, feature 008, AMRIT-DB V37) with its check result. The
+ * One row of a legacy file ({@code cm_legacy_row}, AMRIT-DB V37) with its check result. The
  * representative's name and the remarks are stored encrypted ({@code FieldEncryptor}); {@code toString} shows
  * neither.
  */

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,7 +29,9 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.time.Clock;
 import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -91,7 +93,7 @@ class AuditLogServiceImplTest {
 		entry.setModifiedBy("ignored");
 
 		assertThat(AuditLogServiceImpl.entryHash("0".repeat(64), entry))
-				.as("golden value from before feature 009; the standard columns are not hashed")
+				.as("golden value from before the standard columns were added; they are not hashed")
 				.isEqualTo("bd84464a852bac9cb6e4f6bd239e125d4799337206246b83c384340c23d53081");
 	}
 
@@ -150,5 +152,22 @@ class AuditLogServiceImplTest {
 		} finally {
 			SyncOrigin.use(null);
 		}
+	}
+
+	@Test
+	void timesAreCutToMillisecondsBeforeHashingSoTheStoredRowGivesTheSameHash() {
+		AuditLogEntry last = new AuditLogEntry();
+		last.setEntryHash("a".repeat(64));
+		when(repository.findTopByVanIdIsNullOrderByIdDesc()).thenReturn(Optional.of(last));
+		AuditLogServiceImpl precise = new AuditLogServiceImpl(repository,
+				Clock.fixed(Instant.parse("2026-10-29T10:00:00.123456789Z"), ZoneOffset.UTC));
+
+		precise.append("X", null, null, null, null, 1L, null);
+
+		ArgumentCaptor<AuditLogEntry> saved = ArgumentCaptor.forClass(AuditLogEntry.class);
+		verify(repository).save(saved.capture());
+		assertThat(saved.getValue().getCreatedAt()).isEqualTo(Instant.parse("2026-10-29T10:00:00.123Z"));
+		assertThat(saved.getValue().getEntryHash()).isEqualTo(AuditLogServiceImpl.entryHash("a".repeat(64),
+				saved.getValue()));
 	}
 }

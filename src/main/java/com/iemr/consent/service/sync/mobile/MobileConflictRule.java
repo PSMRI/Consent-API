@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * The offline conflict rule (proposal M8) for FLW mobile sync rows (feature 012). A row recorded offline arrives
+ * The offline conflict rule for FLW mobile sync rows. A row recorded offline arrives
  * late, so it is compared by capture time with each purpose's current decision: a later decision stays current and
  * the row is refused. On equal times a withdrawal (or turning a purpose off) wins over a consent, and a consent does
  * not win over a withdrawal. Applied only to mobile rows; the online APIs are unchanged.

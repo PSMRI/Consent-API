@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -26,7 +26,7 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * One consent action still needed (front-end API 9).
+ * One consent action still needed.
  *
  * @param purposeCodes the purposes involved, sorted
  * @param dueSince     when it became due, or null when unknown (e.g. consent never taken)

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,7 +41,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
-/** Feature 019, FR-003: the audio playbacks sent with a consent. */
+/** The audio playbacks sent with a consent. */
 class AudioPlaybackRuleTest {
 
 	private final AudioPlaybackRule rule = new AudioPlaybackRule();

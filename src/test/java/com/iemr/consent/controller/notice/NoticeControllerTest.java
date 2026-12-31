@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -92,7 +92,7 @@ class NoticeControllerTest {
 	}
 
 	@Test
-	@DisplayName("US1: projectId is passed through to both endpoints, with the new notice fields")
+	@DisplayName("ProjectId is passed through to both endpoints, with the new notice fields")
 	void projectIdIsPassedThrough() throws Exception {
 		when(service.languages(NoticeContext.REGISTRATION, 3, null)).thenReturn(List.of(new NoticeLanguage("hi", "h", false, "h", "LTR")));
 		when(service.activeNotice(NoticeContext.REGISTRATION, "hi", 3, "MMU")).thenReturn(new ActiveNotice(77L, "hi",
@@ -115,7 +115,7 @@ class NoticeControllerTest {
 	}
 
 	@Test
-	@DisplayName("US1: projectId must be a positive number")
+	@DisplayName("ProjectId must be a positive number")
 	void badProjectIdIs400() throws Exception {
 		mvc.perform(get("/consent/v1/notices/active/languages").param("context", "REGISTRATION")
 				.param("projectId", "0")).andExpect(status().isBadRequest())
@@ -126,7 +126,7 @@ class NoticeControllerTest {
 	}
 
 	@Test
-	@DisplayName("018: the configured languages are passed to the service as a list; bad codes are 400")
+	@DisplayName("The configured languages are passed to the service as a list; bad codes are 400")
 	void configuredLanguagesArePassedThrough() throws Exception {
 		when(service.languages(NoticeContext.REGISTRATION, 3, List.of("en", "hi", "bn")))
 				.thenReturn(List.of(new NoticeLanguage("bn", "Bengali", false, "বাংলা", "LTR")));

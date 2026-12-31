@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -29,12 +29,12 @@ import com.iemr.consent.model.principal.CurrentDecisionView;
 import com.iemr.consent.model.principal.PendingAction;
 
 /**
- * One patient in the FLW mobile downsync (feature 012, API 21), in the shapes of API 8.
+ * One patient in the FLW mobile downsync, in the shapes of the patient's consents view.
  *
  * @param beneficiaryRegId the patient
  * @param current          the patient's current decision per purpose (from all of their events)
  * @param events           the patient's events created in the window, by anyone, oldest first
- * @param pendingActions   consent still needed at registration (API 9's answer; {@code []} when none)
+ * @param pendingActions   consent still needed at registration ({@code []} when none)
  */
 public record MobilePatientConsents(Long beneficiaryRegId, List<CurrentDecisionView> current,
 		List<ConsentEventView> events, List<PendingAction> pendingActions) {

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -39,7 +39,7 @@ import lombok.Setter;
 /**
  * One hash-chained, append-only audit entry ({@code cm_audit_log}): {@code EntryHash} =
  * SHA-256 of {@code PrevHash} and the entry's content. Holds IDs and codes only, no personal
- * values. Carries the standard columns of {@link AuditColumns}, which are not part of the hash (feature 009).
+ * values. Carries the standard columns of {@link AuditColumns}, which are not part of the hash.
  */
 @Getter
 @Setter

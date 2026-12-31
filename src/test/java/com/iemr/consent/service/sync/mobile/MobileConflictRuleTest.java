@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -88,7 +88,7 @@ class MobileConflictRuleTest {
 	}
 
 	@Test
-	@DisplayName("M8: a decision captured after the row stays current; the row is refused for that purpose")
+	@DisplayName("A decision captured after the row stays current; the row is refused for that purpose")
 	void newerDecisionRefusesTheRow() {
 		events(ROW_TIME.minusSeconds(60), EventType.NEW, ROW_TIME.plusSeconds(1));
 
@@ -98,7 +98,7 @@ class MobileConflictRuleTest {
 	}
 
 	@Test
-	@DisplayName("M8 on equal times: a withdrawal wins over a consent, a consent does not win over a withdrawal")
+	@DisplayName("On equal times, a withdrawal wins over a consent, a consent does not win over a withdrawal")
 	void equalTimes() {
 		events(ROW_TIME, EventType.WITHDRAWAL, ROW_TIME);
 

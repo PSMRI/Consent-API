@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import com.iemr.consent.data.evidence.EvidenceType;
 import com.iemr.consent.model.consent.SaveConsentRequest;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** SIGNATURE_PHOTO mode: exactly one signed-form photo (M3; reviewed list, feature 004: no patient photo). */
+/** SIGNATURE_PHOTO mode: exactly one signed-form photo (no patient photo). */
 @Component
 public class SignaturePhotoProofRule implements ModeProofRule {
 

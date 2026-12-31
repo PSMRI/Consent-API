@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -141,7 +141,7 @@ class AccessGrantControllerTest {
 	}
 
 	@Test
-	@DisplayName("API 12: list by comma-separated status; no filter = all")
+	@DisplayName("List by comma-separated status; no filter = all")
 	void listFiltersByStatus() throws Exception {
 		when(service.list(eq(1001L), any())).thenReturn(List.of(grant));
 		mvc.perform(get("/consent/v1/principals/1001/access-grants").param("status", "ACTIVE, PENDING"))
@@ -156,7 +156,7 @@ class AccessGrantControllerTest {
 	}
 
 	@Test
-	@DisplayName("H6 / I1: approval hashes the grant id with the body")
+	@DisplayName("Approval hashes the grant id with the body")
 	void approveIs200() throws Exception {
 		when(service.approve(eq(GRANT), any(), eq(KEY), anyString(), any(), anyString())).thenReturn(grant);
 		mvc.perform(write("/consent/v1/access-grants/" + GRANT + "/approve", "{\"otpChallengeId\":\"" + OTP + "\"}"))
@@ -187,7 +187,7 @@ class AccessGrantControllerTest {
 	}
 
 	@Test
-	@DisplayName("I1: the same empty revoke body for two grants gives two different hashes")
+	@DisplayName("The same empty revoke body for two grants gives two different hashes")
 	void revokeIs200AndHashesTheGrantId() throws Exception {
 		when(service.revoke(anyString(), eq(KEY), anyString(), any(), anyString())).thenReturn(grant);
 		mvc.perform(write("/consent/v1/access-grants/" + GRANT + "/revoke", "{}")).andExpect(status().isOk());

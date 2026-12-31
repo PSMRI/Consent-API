@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,15 +33,15 @@ import org.springframework.stereotype.Repository;
 
 import com.iemr.consent.data.legacy.LegacyBatch;
 
-/** Legacy consent files ({@code cm_legacy_batch}, feature 008). */
+/** Legacy consent files ({@code cm_legacy_batch}). */
 @Repository
 public interface LegacyBatchRepository extends JpaRepository<LegacyBatch, String> {
 
-	/** An earlier check by the same user with the same {@code Idempotency-Key} (A9 replay). */
+	/** An earlier check by the same user with the same {@code Idempotency-Key}. */
 	Optional<LegacyBatch> findByUploadedByUserIdAndRequestKey(Long uploadedByUserId, String requestKey);
 
 	/**
-	 * Claims a checked, unexpired batch for import (A10, research R5); 0 means it is unknown, expired or already
+	 * Claims a checked, unexpired batch for import; 0 means it is unknown, expired or already
 	 * imported, so two imports of one batch can never both run.
 	 */
 	@Modifying(flushAutomatically = true, clearAutomatically = true)

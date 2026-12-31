@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,8 +28,8 @@ import java.util.List;
 import com.iemr.consent.model.notice.GrievanceContact;
 
 /**
- * The unpublished English draft of a message entry (A6, feature 006). The text is never printed. {@code purposeCodes}
- * are the purposes the draft covers, in display order (feature 013).
+ * The unpublished English draft of a message entry. The text is never printed. {@code purposeCodes}
+ * are the purposes the draft covers, in display order.
  */
 public record DraftView(String body, String dataItems, String retention, String recipients, String withdrawalInfo,
 		String grievanceInfo, String declaration, String representativeDeclaration, GrievanceContact grievance,

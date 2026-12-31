@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.data.legacy;
 
-/** State of a legacy file ({@code cm_legacy_batch.status}, feature 008): checked (A9), then imported once (A10). */
+/** State of a legacy file ({@code cm_legacy_batch.status}): checked, then imported once. */
 public enum LegacyBatchStatus {
 	CHECKED, IMPORTED
 }

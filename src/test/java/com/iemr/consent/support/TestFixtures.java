@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -59,9 +59,16 @@ public final class TestFixtures {
 
 	public static final long PHOTO_MAX_BYTES = 512L;
 
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
 	public static final String SMS_TEMPLATE = "Consent ID: {consentId}. Grievance: {grievance}";
 
+>>>>>>> Stashed changes
 	/** Test value of the admin service key (feature 006). */
+=======
+	/** Test value of the admin service key. */
+>>>>>>> Stashed changes
 	public static final String SERVICE_KEY = "test-service-key-0123456789";
 
 	public static ConsentProperties consentProperties(long maxBodyBytes) {
@@ -79,7 +86,7 @@ public final class TestFixtures {
 				new ConsentProperties.Capture(1440L), new ConsentProperties.CommonApi(COMMON_API_URL, 3000),
 				new ConsentProperties.Notice(audioBaseUrl), new ConsentProperties.Otp(300L, 30L, 5),
 				new ConsentProperties.Encryption(ENCRYPTION_KEY), new ConsentProperties.AccessGrant(30, 24),
-				new ConsentProperties.Sms(SMS_TEMPLATE, 2000), new ConsentProperties.Admin(SERVICE_KEY),
+				new ConsentProperties.Sms(2000), new ConsentProperties.Admin(SERVICE_KEY),
 				new ConsentProperties.Legacy(30));
 	}
 

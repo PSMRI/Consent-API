@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -26,6 +26,6 @@ import java.util.UUID;
 
 import jakarta.validation.constraints.NotNull;
 
-/** API 13 body: an API 4 challenge with purpose ACCESS_GRANT and {@code refId} = the grant id, verified. */
+/** Approve a grant: an OTP challenge with purpose ACCESS_GRANT and {@code refId} = the grant id, verified. */
 public record ApproveRequest(@NotNull UUID otpChallengeId) {
 }

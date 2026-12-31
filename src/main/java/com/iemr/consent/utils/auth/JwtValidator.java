@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -43,8 +43,8 @@ import io.jsonwebtoken.security.Keys;
  * HS signature with the shared {@code jwt.secret}, expiry, and the logout denylist.
  *
  * <p>Unlike Common-API it tells an expired token ({@code SESSION_EXPIRED}) apart from an
- * invalid one ({@code UNAUTHENTICATED}) (clarification 3). The token and parser exception
- * messages are never logged (research R13).</p>
+ * invalid one ({@code UNAUTHENTICATED}). The token and parser exception
+ * messages are never logged.</p>
  */
 @Component
 public class JwtValidator {

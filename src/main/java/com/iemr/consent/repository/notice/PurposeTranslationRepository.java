@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,7 +30,7 @@ import org.springframework.stereotype.Repository;
 
 import com.iemr.consent.data.notice.PurposeTranslation;
 
-/** Purpose names and descriptions per language ({@code cm_purpose_translation}, feature 018). */
+/** Purpose names and descriptions per language ({@code cm_purpose_translation}). */
 @Repository
 public interface PurposeTranslationRepository extends JpaRepository<PurposeTranslation, Long> {
 

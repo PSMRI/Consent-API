@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -41,10 +41,10 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 /**
- * Save consent (front-end API 7, contract {@code SaveConsentRequest}). {@code capturedBy} is
- * accepted for compatibility but ignored: the logged-in user is recorded (FR-015).
+ * Save consent request. {@code capturedBy} is
+ * accepted for compatibility but ignored: the logged-in user is recorded.
  *
- * @param beneficiaryRegId     registered patient's beneficiary registration ID; required (feature 009)
+ * @param beneficiaryRegId     registered patient's beneficiary registration ID; required
  * @param eventType            NEW, UPDATE or RENEWAL
  * @param consentingParty      SELF or GUARDIAN
  * @param noticeVersionId      from the active notice
@@ -65,9 +65,9 @@ import jakarta.validation.constraints.Size;
  * @param guardian             for GUARDIAN
  * @param projectId            configuration in force (deviation 2)
  * @param configVersion        configuration version
- * @param declaration          declaration agreed to; required on an accept, absent on a decline (feature 004)
+ * @param declaration          declaration agreed to; required on an accept, absent on a decline
  * @param notifyRequest        JSON {@code notify}: where to send the Consent ID by SMS, or {@code null} (004)
- * @param audioPlaybacks       each playback of a recording of the notice shown, or {@code null} (feature 019)
+ * @param audioPlaybacks       each playback of a recording of the notice shown, or {@code null}
  */
 public record SaveConsentRequest(@NotNull @Positive Long beneficiaryRegId, @NotNull EventType eventType,
 		@NotNull ConsentingParty consentingParty, @NotNull Long noticeVersionId,

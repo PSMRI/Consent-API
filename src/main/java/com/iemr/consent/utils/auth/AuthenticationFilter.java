@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -44,11 +44,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Accepts only requests carrying a valid AMRIT login, before any controller runs (FR-001,
- * FR-002).
+ * Accepts only requests carrying a valid AMRIT login, before any controller runs.
  *
  * <p>The credential is chosen in Common-API's {@code JwtUserIdValidationFilter} order, and only
- * the first one found is used (clarification 2):</p>
+ * the first one found is used:</p>
  * <ol>
  * <li>{@code Jwttoken} cookie, 2. {@code JwtToken} header. From a web client an {@code Authorization}
  * header sent with them must also be a live session, as in Common-API's interceptor; from a mobile

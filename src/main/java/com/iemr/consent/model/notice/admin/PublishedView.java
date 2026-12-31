@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,9 +28,9 @@ import java.util.List;
 import com.iemr.consent.model.notice.GrievanceContact;
 
 /**
- * The published text of one language of a message entry (A6, feature 006). Every language of a version shares its
+ * The published text of one language of a message entry. Every language of a version shares its
  * {@code noticeVersionId}. The text is never printed.
- * {@code purposeCodes} are the purposes the version covers, in display order (feature 013).
+ * {@code purposeCodes} are the purposes the version covers, in display order.
  */
 public record PublishedView(String body, String dataItems, String retention, String recipients,
 		String withdrawalInfo, String grievanceInfo, String declaration, String representativeDeclaration,

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -32,7 +32,7 @@ import com.iemr.consent.data.consent.PurposeStatus;
 import com.iemr.consent.data.consent.SyncStatus;
 
 /**
- * One consent event in a patient's history (API 8 {@code history[]}). {@code withdrawalReason} and
+ * One consent event in a patient's history ({@code history[]}). {@code withdrawalReason} and
  * {@code withdrawalRemarks} (decrypted) are set only on WITHDRAWAL events that carried them.
  */
 public record ConsentEventView(String consentId, EventType eventType, ConsentingParty consentingParty,

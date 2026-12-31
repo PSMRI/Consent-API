@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -33,7 +33,7 @@ import com.iemr.consent.model.grant.AccessRequest;
 import com.iemr.consent.model.grant.ApproveRequest;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** A doctor's time-limited access to a patient: request, list (API 12), approve (13), revoke (14). */
+/** A doctor's time-limited access to a patient: request, list, approve (13), revoke (14). */
 public interface AccessGrantService {
 
 	/** Creates a PENDING grant for the logged-in user; a repeat with the same key returns the original. */
@@ -51,8 +51,8 @@ public interface AccessGrantService {
 			String sourceIp);
 
 	/**
-	 * Revokes, inside the caller's transaction, each pending or active grant that covers a withdrawn purpose
-	 * (FR-012); grants already past their end date are left as they are.
+	 * Revokes, inside the caller's transaction, each pending or active grant that covers a withdrawn purpose;
+	 * grants already past their end date are left as they are.
 	 */
 	void revokeForWithdrawal(List<AccessGrant> grants, Collection<String> withdrawnCodes, AuthenticatedUser user,
 			String sourceIp);

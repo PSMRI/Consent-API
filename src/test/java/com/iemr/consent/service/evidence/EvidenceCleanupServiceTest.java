@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -54,7 +54,7 @@ import com.iemr.consent.service.audit.AuditLogService;
 import com.iemr.consent.support.LogCapture;
 import com.iemr.consent.support.TestFixtures;
 
-/** Removal of evidence no consent linked within 24 hours (feature 004, FR-009, R8). */
+/** Removal of evidence no consent linked within 24 hours. */
 class EvidenceCleanupServiceTest {
 
 	@RegisterExtension
@@ -89,7 +89,7 @@ class EvidenceCleanupServiceTest {
 	}
 
 	@Test
-	@DisplayName("US4: files older than 24 h are soft-deleted, audited and removed from storage")
+	@DisplayName("Files older than 24 h are soft-deleted, audited and removed from storage")
 	void purgesOldUnlinkedFiles() {
 		when(repository.findPurgeCandidates(any(), any(), any())).thenReturn(List.of(unlinked("e1"), unlinked("e2")));
 		when(repository.markPurged(anyString(), eq("evidence-cleanup"))).thenReturn(1);
@@ -112,7 +112,7 @@ class EvidenceCleanupServiceTest {
 	}
 
 	@Test
-	@DisplayName("US4: a file linked or purged by another node meanwhile is left alone")
+	@DisplayName("A file linked or purged by another node meanwhile is left alone")
 	void linkedMeanwhileIsKept() {
 		when(repository.findPurgeCandidates(any(), any(), any())).thenReturn(List.of(unlinked("e1")));
 		when(repository.markPurged("e1", "evidence-cleanup")).thenReturn(0);
@@ -123,7 +123,7 @@ class EvidenceCleanupServiceTest {
 	}
 
 	@Test
-	@DisplayName("US4: a storage failure is logged by class name only and does not stop the batch")
+	@DisplayName("A storage failure is logged by class name only and does not stop the batch")
 	void storageFailureDoesNotStopTheBatch() {
 		when(repository.findPurgeCandidates(any(), any(), any())).thenReturn(List.of(unlinked("e1"), unlinked("e2")));
 		when(repository.markPurged(anyString(), anyString())).thenReturn(1);
@@ -136,7 +136,7 @@ class EvidenceCleanupServiceTest {
 	}
 
 	@Test
-	@DisplayName("US4: full batches are fetched again until a short batch")
+	@DisplayName("Full batches are fetched again until a short batch")
 	void fetchesUntilAShortBatch() {
 		List<ConsentEvidence> full = new ArrayList<>();
 		IntStream.range(0, EvidenceCleanupService.BATCH).forEach(i -> full.add(unlinked("f" + i)));

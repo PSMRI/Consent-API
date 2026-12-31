@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -34,7 +34,7 @@ import com.iemr.consent.utils.auth.AuthenticatedUser;
 
 /**
  * WITNESSED mode ("Guardian / Representative"): with consenting party SELF, the representative's name and
- * relationship in the witness fields (proposal §3.1, M3). With consenting party GUARDIAN the guardian is the
+ * relationship in the witness fields. With consenting party GUARDIAN the guardian is the
  * representative: the guardian block ({@link GuardianRule}) carries the name and relationship, and the witness
  * fields are optional.
  */

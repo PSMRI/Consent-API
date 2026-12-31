@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,7 +35,7 @@ import com.iemr.consent.repository.grant.AccessGrantRepository;
 import com.iemr.consent.service.audit.AuditLogService;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 
-/** Saves a new PENDING access grant and its audit entry in one transaction (FR-017, FR-021). */
+/** Saves a new PENDING access grant and its audit entry in one transaction. */
 @Component
 public class AccessGrantWriter {
 

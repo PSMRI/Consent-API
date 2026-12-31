@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,7 +31,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Settings {@code consent.rights.*} (feature 021): when a review or erasure decision is due, how often central opens
+ * Settings {@code consent.rights.*}: when a review or erasure decision is due, how often central opens
  * the reviews of uploaded van withdrawals, and how long a consent check answer is cached.
  *
  * @param dueDays            days to decide a request (the DPDP Rules allow at most 90 for a grievance)

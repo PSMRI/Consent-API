@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,7 +23,7 @@
 package com.iemr.consent.model.sync;
 
 /**
- * Outcome of one evidence push run on a van (feature 011).
+ * Outcome of one evidence push run on a van.
  *
  * @param pushed  files that reached central in this run
  * @param failed  files whose push failed in this run (retried at the next sync)

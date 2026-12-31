@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -145,7 +145,7 @@ public final class ConsentFixtures {
 
 		private List<AudioPlayback> playbacks;
 
-		/** Audio playbacks sent with the consent (feature 019). */
+		/** Audio playbacks sent with the consent. */
 		public RequestBuilder playbacks(List<AudioPlayback> value) {
 			playbacks = value;
 			return this;

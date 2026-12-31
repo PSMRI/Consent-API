@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -60,7 +60,7 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import com.iemr.consent.utils.response.FieldErrorDetail;
 
 /**
- * Admin legacy consent upload (A9–A10, feature 008, research R4, R5). A check stores the batch and its rows, with
+ * Admin legacy consent upload. A check stores the batch and its rows, with
  * the representative's name and the remarks encrypted, and writes no consent; an import claims the batch with a
  * conditional update, so it runs once, then {@link LegacyImporter} stores the valid rows. Both are audited in their
  * transaction and replayed from the stored batch for the same {@code Idempotency-Key}.

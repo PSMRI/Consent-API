@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -31,11 +31,11 @@ import com.iemr.consent.model.sync.mobile.MobileSyncRowResult;
 import com.iemr.consent.utils.auth.AuthenticatedUser;
 import com.iemr.consent.utils.http.ForwardedAuth;
 
-/** FLW mobile consent sync (feature 012): upsync (API 20) and downsync (API 21), shaped like FLW-API's pairs. */
+/** FLW mobile consent sync: upsync and downsync, shaped like FLW-API's pairs. */
 public interface MobileSyncService {
 
 	/**
-	 * Saves each row on its own through the APIs 7, 10 and 11 services, in capture-time order.
+	 * Saves each row on its own through the save, preference and withdrawal services, in capture-time order.
 	 *
 	 * @return one result per row, in the order sent
 	 */

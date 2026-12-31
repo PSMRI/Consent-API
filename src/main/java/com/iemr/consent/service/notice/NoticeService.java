@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -34,24 +34,24 @@ import com.iemr.consent.model.notice.LanguageView;
 import com.iemr.consent.model.notice.NoticeLanguage;
 import com.iemr.consent.model.notice.NoticePurposeView;
 
-/** Published notices (FR-001 – FR-003). */
+/** Published notices. */
 public interface NoticeService {
 
 	/**
 	 * Languages of the notice that applies ({@link #applicableNotice}): the project's own published notice when it
-	 * has one, otherwise the central notice; never a mix of both (feature 018). Empty when none is published.
+	 * has one, otherwise the central notice; never a mix of both. Empty when none is published.
 	 */
 	List<NoticeLanguage> languages(NoticeContext context, Integer projectId);
 
 	/**
 	 * {@link #languages(NoticeContext, Integer)}, keeping only the codes in {@code configured}: the project's
-	 * configured languages (Common-API {@code fetchConsentConfig}, feature 018). {@code null} or empty = no filter.
+	 * configured languages (Common-API {@code fetchConsentConfig}). {@code null} or empty = no filter.
 	 */
 	List<NoticeLanguage> languages(NoticeContext context, Integer projectId, Collection<String> configured);
 
 	/**
 	 * The notice that applies ({@link #applicableNotice}) in that language: a project with its own published notice
-	 * never falls back to the central text of another language (feature 018). {@code NOT_FOUND} when there is no
+	 * never falls back to the central text of another language. {@code NOT_FOUND} when there is no
 	 * notice or it is not published in that language. Its purposes are those of {@link #purposesFor(Notice, String)}.
 	 */
 	ActiveNotice activeNotice(NoticeContext context, String languageCode, Integer projectId, String serviceLine);
@@ -63,7 +63,7 @@ public interface NoticeService {
 	Optional<PublishedNotice> findPublished(Long noticeVersionId, String languageCode, String serviceLine);
 
 	/**
-	 * The purposes a consent screen shows (latest active version of each), mandatory first (feature 016): those
+	 * The purposes a consent screen shows (latest active version of each), mandatory first: those
 	 * mapped to the service line in Admin-UI ({@code cm_purpose_serviceline}); the notice's own purposes only when
 	 * no service line is given or none is mapped to it yet, so screens not yet sending one keep working.
 	 */
@@ -71,17 +71,17 @@ public interface NoticeService {
 
 	/**
 	 * The latest published notice of the project for the context, else the latest published central notice;
-	 * empty when neither exists. Same rule as the active notice, without a language (feature 010).
+	 * empty when neither exists. Same rule as the active notice, without a language.
 	 */
 	Optional<Notice> applicableNotice(NoticeContext context, Integer projectId);
 
 	/**
-	 * Every active purpose (the latest version of each), mandatory first, then in the order they were added (feature
-	 * 013, API 22): what a project may choose for its consent configuration and its own notice, whether or not a
+	 * Every active purpose (the latest version of each), mandatory first, then in the order they were added:
+	 * what a project may choose for its consent configuration and its own notice, whether or not a
 	 * central notice covers it (for example the TM purpose {@code P-TELE}).
 	 */
 	List<NoticePurposeView> purposes();
 
-	/** Every active language of the consent language master, in display order (feature 018, API 23). */
+	/** Every active language of the consent language master, in display order. */
 	List<LanguageView> languageMaster();
 }

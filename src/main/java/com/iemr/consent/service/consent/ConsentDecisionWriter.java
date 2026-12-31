@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -35,8 +35,8 @@ import com.iemr.consent.model.consent.PurposeResult;
 import com.iemr.consent.repository.consent.ConsentPurposeRepository;
 
 /**
- * Writes one purpose decision of a saved consent event (research R6 of feature 008), shared by a save (API 7,
- * {@link ConsentWriter}) and the legacy import, both of which always name the patient. The patient's current
+ * Writes one purpose decision of a saved consent event, shared by a save
+ * ({@link ConsentWriter}) and the legacy import, both of which always name the patient. The patient's current
  * decision for the purpose is marked {@code SUPERSEDED} and the new one gets the next version (the current row is
  * locked by {@code findCurrent}); a granted purpose with validity days is valid until the capture time plus those
  * days. Append-only otherwise.

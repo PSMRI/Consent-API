@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,28 +30,28 @@ import com.iemr.consent.model.portal.PublicConsentView;
 import com.iemr.consent.model.rights.RightsRequestView;
 
 /**
- * The beneficiary portal (feature 020): the beneficiary opens the consent link from the SMS, proves the phone the SMS
+ * The beneficiary portal: the beneficiary opens the consent link from the SMS, proves the phone the SMS
  * went to with an OTP, and reads that consent. No staff login.
  */
 public interface PortalService {
 
-	/** P1: sends an OTP if {@code phone} is the phone the consent SMS went to; the same answer either way. */
+	/** Sends an OTP if {@code phone} is the phone the consent SMS went to; the same answer either way. */
 	PortalChallengeView requestOtp(String consentId, String phone, String clientIp);
 
-	/** P2: checks the code and returns a view token for that consent. */
+	/** Checks the code and returns a view token for that consent. */
 	PortalTokenView verify(String consentId, String challengeId, String otp, String clientIp);
 
-	/** P3: the consent, for a valid view token of that consent. */
+	/** The consent, for a valid view token of that consent. */
 	PublicConsentView view(String consentId, String viewToken, String clientIp);
 
 	/**
-	 * P4: the beneficiary withdraws purposes of that consent (recorded like API 11, nothing deleted) and gets the
+	 * The beneficiary withdraws purposes of that consent (recorded like a staff withdrawal, nothing deleted) and gets the
 	 * consent back with each purpose's state today.
 	 */
 	PublicConsentView withdraw(String consentId, String viewToken, PortalWithdrawalRequest body, String requestKey,
 			String clientIp);
 
-	/** P5: the beneficiary asks for their data to be erased; returns the reference number to quote. */
+	/** The beneficiary asks for their data to be erased; returns the reference number to quote. */
 	RightsRequestView requestErasure(String consentId, String viewToken, PortalErasureRequest body, String requestKey,
 			String clientIp);
 }

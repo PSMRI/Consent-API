@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -36,7 +36,7 @@ import com.iemr.consent.utils.exception.ConsentApiException;
 import com.iemr.consent.utils.exception.ErrorCode;
 
 /**
- * Guardian consent (C6, C7, C8, D-03): OTP needs a verified, unused GUARDIAN challenge for the same
+ * Guardian consent: OTP needs a verified, unused GUARDIAN challenge for the same
  * phone; ID_SIGHTED and UNVERIFIED need a witness and are flagged for follow-up when saved.
  */
 @Component

@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -28,7 +28,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Where to send the Consent ID and grievance contact after a save (feature 004).
+ * Where to send the Consent ID and grievance contact after a save.
  *
  * @param channel SMS
  * @param phone   10-digit mobile number; stored encrypted, never logged

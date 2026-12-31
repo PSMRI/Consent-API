@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -37,8 +37,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * One admin draft save or publish ({@code cm_notice_request}, feature 006). A repeat of the same
- * {@code Idempotency-Key} by the same user is answered from this row (research R6). Append-only.
+ * One admin draft save or publish ({@code cm_notice_request}). A repeat of the same
+ * {@code Idempotency-Key} by the same user is answered from this row. Append-only.
  */
 @Getter
 @Setter

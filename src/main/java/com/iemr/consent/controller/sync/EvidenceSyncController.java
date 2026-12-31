@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -49,7 +49,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.Pattern;
 
 /**
- * Evidence files in the offline sync (feature 011). Evidence rows travel with the existing AMRIT table sync; these
+ * Evidence files in the offline sync. Evidence rows travel with the existing AMRIT table sync; these
  * two calls move the files, which are never stored in the database:
  * <ul>
  * <li>{@code PUT /consent/v1/sync/evidence/{evidenceId}} (central): a van or the mobile app sends the file of an

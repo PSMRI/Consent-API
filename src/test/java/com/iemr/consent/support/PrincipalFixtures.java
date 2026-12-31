@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -38,7 +38,7 @@ import com.iemr.consent.data.grant.AccessGrant;
 import com.iemr.consent.data.grant.GrantStatus;
 import com.iemr.consent.data.grant.GrantType;
 
-/** Synthetic stored decisions, events and access grants for patient-level (feature 003) tests. */
+/** Synthetic stored decisions, events and access grants for patient-level tests. */
 public final class PrincipalFixtures {
 
 	public static final long BEN = 1001L;

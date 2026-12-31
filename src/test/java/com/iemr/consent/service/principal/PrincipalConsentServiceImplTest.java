@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -116,7 +116,7 @@ class PrincipalConsentServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("API 8: current decisions and the full history, read with two queries plus the purpose names")
+	@DisplayName("Current decisions and the full history, read with two queries plus the purpose names")
 	void consentsShowCurrentDecisionsAndHistory() {
 		stored();
 
@@ -146,7 +146,7 @@ class PrincipalConsentServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C18: a repeat with the same key changes nothing and returns the current consents")
+	@DisplayName("A repeat with the same key changes nothing and returns the current consents")
 	void aRepeatChangesNothing() {
 		stored();
 		when(consents.findByCapturedByAndRequestKey(42L, KEY)).thenReturn(Optional.of(keyed("hash-1")));
@@ -158,7 +158,7 @@ class PrincipalConsentServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C18 / I1: the same key with another request, or for another patient, is a conflict")
+	@DisplayName("The same key with another request, or for another patient, is a conflict")
 	void aKeyReusedForAnotherRequestOrPatientIsAConflict() {
 		when(consents.findByCapturedByAndRequestKey(42L, KEY)).thenReturn(Optional.of(keyed("hash-of-patient-2002")));
 		assertThatThrownBy(() -> service.changePreference(BEN, preference, KEY, "hash-1", ConsentFixtures.WORKER, IP))
@@ -182,7 +182,7 @@ class PrincipalConsentServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C11: every granted purpose can be withdrawn, so notWithdrawn is always empty")
+	@DisplayName("Every granted purpose can be withdrawn, so notWithdrawn is always empty")
 	void withdrawalReportsWhatAllLeftUnchanged() {
 		stored();
 		WithdrawalRequest all = new WithdrawalRequest(PurposeSelection.everything(), Map.of(), null, null, null,

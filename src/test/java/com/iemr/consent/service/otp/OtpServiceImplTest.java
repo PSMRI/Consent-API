@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -125,7 +125,7 @@ class OtpServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("C18: a repeated send replays the first answer and sends no second SMS")
+	@DisplayName("A repeated send replays the first answer and sends no second SMS")
 	void sendReplay() {
 		OtpChallengeView first = new OtpChallengeView("c1", "******3210", TestFixtures.NOW);
 		when(store.findSendReplay(42L, "k")).thenReturn(Optional.of(new SendReplay("h", first)));
@@ -206,7 +206,7 @@ class OtpServiceImplTest {
 	}
 
 	@Test
-	@DisplayName("T9: requireUsableFor binds the challenge to its reason, reference and (guardian) phone")
+	@DisplayName("RequireUsableFor binds the challenge to its reason, reference and (guardian) phone")
 	void requireUsableForChecksReasonRefIdAndPhone() {
 		Set<OtpReason> consentOrGuardian = Set.of(OtpReason.CONSENT, OtpReason.GUARDIAN);
 		stored(refChallenge(OtpReason.GUARDIAN, "1001", TestFixtures.NOW, false));

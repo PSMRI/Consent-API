@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -23,7 +23,7 @@
 package com.iemr.consent.utils.exception;
 
 /**
- * The one shared way to refuse an action for lack of consent (FR-009): HTTP 403 with one of
+ * The one shared way to refuse an action for lack of consent: HTTP 403 with one of
  * the six consent reason codes and the purpose code.
  */
 public class ConsentDeniedException extends ConsentApiException {

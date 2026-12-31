@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -50,12 +50,12 @@ import com.iemr.consent.utils.exception.ErrorCode;
 import jakarta.persistence.EntityManager;
 
 /**
- * Publishes a project's draft (A8, feature 006, FR-006 to FR-009, research R5, R8). In one transaction the draft
- * becomes the published version (only if it is still a draft, FR-013), the previous version is retired, and the
+ * Publishes a project's draft. In one transaction the draft
+ * becomes the published version (only if it is still a draft), the previous version is retired, and the
  * publish is audited and recorded for replay. Any refusal changes nothing. {@code requireReconsent} only marks the
- * version material: re-consent is derived from it (C14); no consent row is written.
+ * version material: re-consent is derived from it; no consent row is written.
  * <p>
- * Feature 018: the draft is published in English and in every language saved from Admin-UI (Admin-API), as saved;
+ * The draft is published in English and in every language saved from Admin-UI (Admin-API), as saved;
  * each must have its message and patient declaration. There is no machine translation. Before publishing, every row
  * of the draft gets the version 2 {@link NoticeTextHash}.
  */
@@ -125,7 +125,7 @@ public class NoticePublisher {
 
 	/**
 	 * Checks that the English row exists with a declaration, and every other saved language has its message and
-	 * patient declaration (feature 018).
+	 * patient declaration.
 	 */
 	private static void checkTexts(List<NoticeTranslation> rows) {
 		NoticeTranslation english = rows.stream()
@@ -142,7 +142,7 @@ public class NoticePublisher {
 		}
 	}
 
-	/** Every saved language of the draft gets the version 2 hash of its final text (feature 018). */
+	/** Every saved language of the draft gets the version 2 hash of its final text. */
 	private void rehash(List<NoticeTranslation> rows, AuthenticatedUser user) {
 		for (NoticeTranslation row : rows) {
 			NoticeTextHash.apply(row);

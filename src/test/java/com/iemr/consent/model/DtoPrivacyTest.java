@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -49,7 +49,7 @@ import com.iemr.consent.model.otp.OtpSendRequest;
 import com.iemr.consent.model.otp.OtpVerifyRequest;
 import com.iemr.consent.support.ConsentFixtures;
 
-/** SC-005: request objects never print personal values, so they cannot leak through logs. */
+/** Request objects never print personal values, so they cannot leak through logs. */
 class DtoPrivacyTest {
 
 	@Test

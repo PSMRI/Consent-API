@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -47,7 +47,7 @@ public interface ConsentPurposeRepository extends JpaRepository<ConsentPurpose, 
 	/** A patient's current decisions, one per purpose (not locked; reads only). */
 	List<ConsentPurpose> findByBeneficiaryRegIdAndCurrentTrue(Long beneficiaryRegId);
 
-	/** The current decisions of many patients in one query (API 15 batch, feature 007). */
+	/** The current decisions of many patients in one query (pending-actions batch). */
 	List<ConsentPurpose> findByBeneficiaryRegIdInAndCurrentTrue(Collection<Long> beneficiaryRegIds);
 
 	/** The current decision for a patient and purpose, locked until the transaction ends. */

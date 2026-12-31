@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -25,7 +25,7 @@ package com.iemr.consent.model.notice.admin;
 import com.iemr.consent.data.notice.NoticeContext;
 
 /**
- * One project, context and language of the Admin "Consent message" tab (A6, feature 006).
+ * One project, context and language of the Admin "Consent message" tab.
  *
  * @param draft     the English draft, or {@code null} (only English has drafts)
  * @param published the published text in this language, or {@code null} when never published

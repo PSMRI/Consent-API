@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -58,7 +58,7 @@ import com.iemr.consent.utils.exception.GlobalExceptionHandler;
 import com.iemr.consent.utils.http.TraceIdFilter;
 import com.iemr.consent.utils.idempotency.RequestHasher;
 
-/** Feature 008: the legacy upload endpoints (contract consent-api-legacy.openapi.yaml). */
+/** The legacy upload endpoints. */
 class LegacyConsentControllerTest {
 
 	private static final String BASE = "/consent/v1/admin/legacy/batches";

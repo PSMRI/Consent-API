@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -22,7 +22,7 @@
 
 package com.iemr.consent.model.consent;
 
-/** Allowed characters for free-text request fields (input sanitising, constitution IX). */
+/** Allowed characters for free-text request fields (input sanitising). */
 public final class ConsentPatterns {
 
 	/** Names and relationships: letters in any script, spaces and {@code .'-}. */

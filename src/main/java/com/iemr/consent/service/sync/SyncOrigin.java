@@ -1,5 +1,5 @@
 /*
- * AMRIT – Accessible Medical Records via Integrated Technology
+ * AMRIT – Accessible Medical Records via Integrated Technologies
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,7 +27,7 @@ import org.springframework.stereotype.Component;
 import com.iemr.consent.config.SyncProperties;
 
 /**
- * Where this server sits in the offline sync (feature 011): central, or a van with its van values. Published to a
+ * Where this server sits in the offline sync: central, or a van with its van values. Published to a
  * static holder because JPA creates entity listeners itself ({@code AuditColumnsListener}) and consent ids are drawn
  * by a static helper ({@code ConsentIds}). Until the application has started, the origin is central.
  */
