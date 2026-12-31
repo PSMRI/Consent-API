@@ -59,16 +59,7 @@ public final class TestFixtures {
 
 	public static final long PHOTO_MAX_BYTES = 512L;
 
-<<<<<<< Updated upstream
-=======
-<<<<<<< Updated upstream
-	public static final String SMS_TEMPLATE = "Consent ID: {consentId}. Grievance: {grievance}";
-
->>>>>>> Stashed changes
-	/** Test value of the admin service key (feature 006). */
-=======
 	/** Test value of the admin service key. */
->>>>>>> Stashed changes
 	public static final String SERVICE_KEY = "test-service-key-0123456789";
 
 	public static ConsentProperties consentProperties(long maxBodyBytes) {

@@ -46,18 +46,9 @@ public interface ConsentEvidenceRepository extends JpaRepository<ConsentEvidence
 	/** Evidence linked to a consent and not purged, oldest first (evidence retrieval). */
 	List<ConsentEvidence> findByConsentIdAndDeletedFalseOrderByCreatedAtAsc(String consentId);
 
-<<<<<<< Updated upstream
-	/** DPO export (feature 023): the proof rows of several consent events, oldest first. */
-	List<ConsentEvidence> findByConsentIdInAndDeletedFalseOrderByCreatedAtAsc(Collection<String> consentIds);
-
-=======
-<<<<<<< Updated upstream
-=======
 	/** DPO export: the proof rows of several consent events, oldest first. */
 	List<ConsentEvidence> findByConsentIdInAndDeletedFalseOrderByCreatedAtAsc(Collection<String> consentIds);
 
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 	/**
 	 * Links evidence to a consent only if it is still unlinked and not removed by the clean-up job.
 	 *

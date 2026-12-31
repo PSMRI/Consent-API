@@ -138,15 +138,7 @@ public record ConsentProperties(@Valid @DefaultValue Request request, @Valid @De
 	}
 
 	/**
-<<<<<<< Updated upstream
-	 * Consent SMS through Common-API (feature 004); its text is the project's SMS template in Common-API.
-=======
-<<<<<<< Updated upstream
-	 * Consent SMS through Common-API (feature 004).
-=======
 	 * Consent SMS through Common-API; its text is the project's SMS template in Common-API.
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 	 *
 	 * @param timeoutMs connect and read timeout of the SMS call; when reached the status is FAILED (TODO-DPO)
 	 */

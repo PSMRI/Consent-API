@@ -1,9 +1,5 @@
 /*
-<<<<<<< Updated upstream
- * AMRIT – Accessible Medical Records via Integrated Technology
-=======
  * AMRIT – Accessible Medical Records via Integrated Technologies
->>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -27,11 +23,7 @@
 package com.iemr.consent.model.audit;
 
 /**
-<<<<<<< Updated upstream
- * Why the DPO exports a patient's records (feature 023). A fixed list, because the audit log can never be changed and
-=======
  * Why the DPO exports a patient's records. A fixed list, because the audit log can never be changed and
->>>>>>> Stashed changes
  * must hold no personal data, which free text could bring in.
  */
 public enum ExportReason {

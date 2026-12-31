@@ -1,9 +1,5 @@
 /*
-<<<<<<< Updated upstream
- * AMRIT – Accessible Medical Records via Integrated Technology
-=======
  * AMRIT – Accessible Medical Records via Integrated Technologies
->>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -30,11 +26,7 @@ import java.time.Instant;
 import java.util.List;
 
 /**
-<<<<<<< Updated upstream
- * The result of the audit-log integrity check (feature 023).
-=======
  * The result of the audit-log integrity check.
->>>>>>> Stashed changes
  *
  * @param intact            true when every entry checked is unchanged and linked to its predecessor
  * @param entriesChecked    how many entries were checked

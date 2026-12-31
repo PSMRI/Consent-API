@@ -1,9 +1,5 @@
 /*
-<<<<<<< Updated upstream
- * AMRIT – Accessible Medical Records via Integrated Technology
-=======
  * AMRIT – Accessible Medical Records via Integrated Technologies
->>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -59,11 +55,7 @@ import com.iemr.consent.utils.exception.ErrorResponseWriter;
 import com.iemr.consent.utils.exception.GlobalExceptionHandler;
 import com.iemr.consent.utils.http.TraceIdFilter;
 
-<<<<<<< Updated upstream
-/** A15–A16: the DPO's audit tools behind the service key. */
-=======
 /** The DPO's audit tools behind the service key. */
->>>>>>> Stashed changes
 class AdminAuditControllerTest {
 
 	private DpoAuditService service;

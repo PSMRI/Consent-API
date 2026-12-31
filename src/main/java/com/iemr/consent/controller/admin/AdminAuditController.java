@@ -1,9 +1,5 @@
 /*
-<<<<<<< Updated upstream
- * AMRIT – Accessible Medical Records via Integrated Technology
-=======
  * AMRIT – Accessible Medical Records via Integrated Technologies
->>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -51,11 +47,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.Positive;
 
 /**
-<<<<<<< Updated upstream
- * The DPO's audit tools (feature 023, A15–A16): the audit-log integrity check and one patient's export for an audit or
-=======
  * The DPO's audit tools: the audit-log integrity check and one patient's export for an audit or
->>>>>>> Stashed changes
  * a regulator request. Called only by Common-API, which checks the DPO role: besides the user's login, every call
  * needs {@code X-Consent-Service-Key}.
  */
@@ -73,21 +65,13 @@ public class AdminAuditController {
 		this.clock = clock;
 	}
 
-<<<<<<< Updated upstream
-	@Operation(summary = "A15: check every audit-log entry is unchanged and linked to the one before it")
-=======
 	@Operation(summary = "Check every audit-log entry is unchanged and linked to the one before it")
->>>>>>> Stashed changes
 	@GetMapping("/audit-log/integrity")
 	public ApiResponse<AuditIntegrityReport> integrity(HttpServletRequest request) {
 		return ApiResponse.ok(service.verifyAuditLog(), TraceIdFilter.currentTraceId(request), clock);
 	}
 
-<<<<<<< Updated upstream
-	@Operation(summary = "A16: one patient's consent history, proofs, audit entries and integrity check; audited with the reason")
-=======
 	@Operation(summary = "One patient's consent history, proofs, audit entries and integrity check; audited with the reason")
->>>>>>> Stashed changes
 	@GetMapping("/principals/{benRegId}/export")
 	public ApiResponse<DpoExport> export(@PathVariable @Positive Long benRegId, @RequestParam ExportReason reason,
 			@CurrentUser AuthenticatedUser user, HttpServletRequest request) {

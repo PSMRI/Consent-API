@@ -1,9 +1,5 @@
 /*
-<<<<<<< Updated upstream
- * AMRIT – Accessible Medical Records via Integrated Technology
-=======
  * AMRIT – Accessible Medical Records via Integrated Technologies
->>>>>>> Stashed changes
  * Integrated EHR (Electronic Health Records) Solution
  *
  * Copyright (C) "Piramal Swasthya Management and Research Institute"
@@ -52,11 +48,7 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 
 /**
-<<<<<<< Updated upstream
- * Feature 022. Each entry is validated and inserted on its own (one insert, its own transaction), so one bad entry
-=======
  * Each entry is validated and inserted on its own (one insert, its own transaction), so one bad entry
->>>>>>> Stashed changes
  * never loses the others. The client event ID is the idempotency key per user: a resend with the same content is a
  * DUPLICATE with the first stored time and sequence; with other content it is refused ({@code STATE_CONFLICT}). Two
  * calls racing with the same entry meet at the unique key and the loser answers DUPLICATE. Nothing is ever updated.

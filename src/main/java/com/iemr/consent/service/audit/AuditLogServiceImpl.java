@@ -89,22 +89,11 @@ public class AuditLogServiceImpl implements AuditLogService {
 
 	/** SHA-256 of {@code prevHash} followed by the canonical content of the entry. */
 	static String entryHash(String prevHash, AuditLogEntry entry) {
-<<<<<<< Updated upstream
-=======
-<<<<<<< Updated upstream
-		Instant createdAt = entry.getCreatedAt();
-		String content = String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),
-=======
->>>>>>> Stashed changes
 		return entryHash(prevHash, entry, entry.getCreatedAt());
 	}
 
 	/**
-<<<<<<< Updated upstream
-	 * The same, with {@code createdAt} given: the integrity check (feature 023) recomputes entries written before
-=======
 	 * The same, with {@code createdAt} given: the integrity check recomputes entries written before
->>>>>>> Stashed changes
 	 * times were cut to milliseconds, whose stored time was rounded by the database.
 	 */
 	static String entryHash(String prevHash, AuditLogEntry entry, Instant createdAt) {
@@ -114,10 +103,6 @@ public class AuditLogServiceImpl implements AuditLogService {
 	/** The hashed content up to the time, which comes last. */
 	static String contentBeforeTime(AuditLogEntry entry) {
 		return String.join("|", entry.getAction(), Objects.toString(entry.getConsentId(), ""),
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 				Objects.toString(entry.getBeneficiaryRegId(), ""),
 				Objects.toString(entry.getPurpose(), ""), Objects.toString(entry.getStatus(), ""),
 				Objects.toString(entry.getInitiator(), ""), Objects.toString(entry.getSourceIp(), ""), "");
